@@ -1,0 +1,142 @@
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell {
+  --dock-glass: color-mix(in srgb, var(--mobile-surface) 90%, transparent);
+  --dock-shadow: 0 4px 18px rgb(16 24 40 / 10%), inset 0 0 0 1px var(--mobile-separator);
+  --dock-action: var(--mobile-ink);
+  --dock-action-text: var(--mobile-surface);
+}
+html[data-mobile-theme="black"] .app-shell.mobile-app-shell {
+  --dock-action: var(--mobile-accent);
+  --dock-action-text: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mobile-theme="system"] .app-shell.mobile-app-shell {
+    --dock-action: var(--mobile-accent);
+    --dock-action-text: #fff;
+  }
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell > .mobile-navigation-footer:has(.mobile-split-dock) {
+  inset-inline: 11px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell:has(.cloud-agents.is-mobile.has-navigation-dock) > .footer-bar.mobile-navigation-footer {
+  display: none;
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell:not(.mobile-keyboard-open) .main-content-override:has(.cloud-agents.has-navigation-dock) {
+  padding-bottom: 0;
+}
+.mobile-split-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell .mobile-split-dock .mobile-tab-bar {
+  flex: 1;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  padding: 4px 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-radius: 26px;
+  background: var(--dock-glass);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: var(--dock-shadow);
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell .mobile-split-dock .mobile-tab-bar button {
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 22px;
+}
+html[data-runtime-platform="android"] .app-shell.mobile-app-shell .mobile-split-dock .mobile-dock-ai {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 52px;
+  min-width: 52px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--dock-action);
+  color: var(--dock-action-text);
+  box-shadow: 0 5px 16px rgb(16 24 40 / 16%);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+}
+.mobile-split-dock .mobile-dock-ai[data-compact] { width: 52px; }
+.mobile-split-dock .mobile-dock-ai[data-compact] span { display: none; }
+@media (max-width: 310px) {
+  .mobile-split-dock .mobile-dock-ai { width: 52px; }
+  .mobile-split-dock .mobile-dock-ai span { display: none; }
+}
+.mobile-agent-dock {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin-top: auto;
+  padding: 6px 11px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.mobile-keyboard-open .mobile-agent-dock { padding-bottom: 4px; }
+.app-shell .cloud-agents.is-mobile .mobile-agent-dock .cloud-agents-compose.bw-composer-dock {
+  position: static;
+  margin: 0;
+  padding: 0;
+  max-height: min(45dvh, 260px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app-shell .cloud-agents.is-mobile .mobile-agent-dock .bw-composer-row {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--dock-glass);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px var(--mobile-separator);
+}
+.app-shell .cloud-agents.is-mobile .mobile-agent-dock .bw-composer-row button { border-radius: 22px; }
+.app-shell .cloud-agents.is-mobile .mobile-dock-back { width: 44px; color: var(--mobile-secondary); }
+.app-shell .cloud-agents.is-mobile .mobile-agent-dock .bw-compose-mode { color: var(--mobile-secondary); }
+.app-shell .cloud-agents.is-mobile .mobile-agent-dock .bw-composer-row .cloud-agents-primary {
+  background: var(--dock-action);
+  color: var(--dock-action-text);
+}
+.app-shell .cloud-agents.is-mobile .mobile-dock-latest {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--mobile-separator);
+  border-radius: 50%;
+  background: var(--mobile-surface);
+  color: var(--mobile-ink);
+  box-shadow: var(--dock-shadow);
+}

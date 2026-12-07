@@ -1,0 +1,62 @@
+.axis-md-edit-grid {
+  position: relative;
+  --table-focus: var(--axis-table-focus, #3f6ce1);
+}
+.axis-markdown-document > [data-kind="table"].ProseMirror-selectednode { outline: none; }
+.axis-markdown-document > [data-kind="table"] > .axis-markdown-grip {
+  width: 26px; height: 18px;
+}
+.axis-md-edit-grid :is(th, td) { cursor: text; position: relative; }
+.axis-md-edit-grid :is(th, td)[data-editing]::after {
+  position: absolute; inset: 0; border: 2px solid var(--table-focus); border-radius: 4px;
+  content: ""; pointer-events: none;
+}
+.axis-table-cell-measure { visibility: hidden; }
+.axis-md-edit-grid :is(th, td) input {
+  position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%;
+  border: 0; border-radius: 4px; padding: 0 19px 0 .42em; margin: 0;
+  font: inherit; color: inherit; text-align: inherit; outline: 0; background: var(--axis-doc-paper, Canvas);
+}
+.axis-md-edit-grid button {
+  font: inherit; cursor: pointer; color: inherit;
+}
+.axis-md-edit-grid .axis-table-cell-more {
+  position: absolute; z-index: 1; inset-inline-end: 2px; top: 2px; bottom: 2px; display: grid; place-items: center;
+  width: 16px; padding: 0; background: none; border: 0; color: var(--hub-text-muted, #b5b6b7);
+}
+.axis-table-cell-more svg { width: 15px; height: 18px; }
+.axis-table-col-mark, .axis-table-row-mark, .axis-table-grow {
+  position: absolute; z-index: 1;
+}
+.axis-table-col-mark, .axis-table-row-mark {
+  display: block; border-radius: 1px; background: color-mix(in srgb, var(--table-focus) 56%, var(--axis-doc-paper, white));
+  outline: 1px solid var(--axis-doc-paper, white); pointer-events: none;
+}
+.axis-table-col-mark { top: 0; left: var(--cell-x); width: 14px; height: 2px; transform: translate(-50%, -50%); }
+.axis-table-row-mark { left: 0; top: var(--cell-y); width: 2px; height: 12px; transform: translate(-50%, -50%); }
+.axis-md-edit-grid .axis-table-grow {
+  display: grid; place-items: center; padding: 0; width: 16px; height: 16px; border: 0; border-radius: 50%; background: transparent;
+}
+.axis-table-grow::before {
+  content: ""; border-radius: 50%; width: 4px; height: 4px; outline: 2px solid var(--axis-doc-paper, white);
+  background: color-mix(in srgb, var(--table-focus) 58%, var(--axis-doc-paper, white));
+}
+.axis-table-grow:hover::before, .axis-table-grow:focus-visible::before { background: var(--table-focus); width: 7px; height: 7px; }
+.axis-table-grow.row { bottom: 0; left: var(--cell-x); transform: translate(-50%,50%); }
+.axis-table-grow.col { right: 0; top: var(--cell-y); transform: translate(50%,-50%); }
+.axis-md-edit-grid:not([data-column-visible]) :is(.axis-table-col-mark,.axis-table-grow.row) { visibility: hidden; }
+.axis-table-more,.axis-table-actions {
+  position: absolute; z-index: 2; background: var(--axis-doc-paper,Canvas);
+  border: 1px solid var(--axis-md-rule,#e6e7e7); border-radius: 9px; box-shadow: 0 3px 6px rgb(0 0 0 / 10%);
+}
+.axis-md-edit-grid .axis-table-more {
+  inset-inline-start: calc(100% + 4px); top: 0; padding: 0; width: 30px; height: 32px; display: grid; place-items: center;
+}
+.axis-table-more svg { width: 17px; }
+.axis-table-actions { top: 5px; inset-inline-end: 3px; display: grid; min-width: 130px; padding: 4px; }
+.axis-table-actions button { padding: 5px 8px; text-align: start; border: 0; border-radius: 4px; background: transparent; }
+.axis-table-actions button:not(:disabled):is(:hover,:focus-visible) { background: var(--hub-control-fill,#f2f3f4); }
+.axis-table-actions button:disabled { opacity: .45; }
+@container(max-width: 620px) {
+  .axis-md-edit-grid .axis-table-more { inset-inline-start: auto; inset-inline-end: 0; top: -28px; height: 25px; }
+}

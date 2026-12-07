@@ -1,0 +1,32 @@
+.axis-markdown-host {
+  display: block;
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  overflow: visible;
+}
+.axis-markdown-host[data-expanded="true"] {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  overflow: auto;
+  background: var(--hub-content-surface, Canvas);
+  padding: clamp(16px, 3vw, 48px);
+}
+.axis-markdown-host[data-expanded="true"] .preview-block-editor,
+.axis-markdown-host .axis-markdown-title {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.axis-markdown-host .preview-edit-document:has(.axis-editor-input) { padding-inline: 0; }
+.axis-markdown-host[data-expanded="true"] .preview-block-editor:has(.axis-editor-input),
+.axis-markdown-host[data-expanded="true"]:has(.axis-editor-input) .axis-markdown-title {
+  max-width: 1020px;
+}

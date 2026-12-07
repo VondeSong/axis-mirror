@@ -1,0 +1,33 @@
+.axis-md-page-node { position: relative; border-radius: 5px; }
+.axis-markdown-document .axis-md-page-node.ProseMirror-selectednode { outline: none; }
+.axis-md-page-node:has(.axis-markdown-grip:focus-visible) { outline: 1px solid var(--hub-accent, #5276cc); }
+.axis-md-page-node .axis-md-page-link, .axis-md-page-link[data-child-page] {
+  gap: 12px; padding: 5px 6px; min-height: 52px; text-decoration: none;
+}
+.axis-md-page-link .axis-md-page-paper {
+  width: 29px; height: 40px; box-sizing: border-box;
+  background: var(--hub-content-surface, white); color: var(--hub-text-secondary, #939597);
+}
+.axis-md-page-paper::before { box-shadow: 0 5px currentColor, 0 10px currentColor; }
+.axis-md-page-paper::after { top: 64%; }
+.axis-md-page-link[data-empty-title] .axis-md-page-copy > strong { color: var(--hub-text-muted, #a5a6a8); }
+.axis-md-page-link[data-empty-title] .axis-md-page-paper, .axis-md-page-link[data-empty-title] .axis-md-page-copy > span {
+  color: var(--hub-text-muted, #b4b5b7);
+}
+.axis-md-page-node:is(:hover, :focus-within) { background: var(--hub-control-fill, #f7f7f7); }
+.axis-md-page-node .axis-markdown-grip { top: 5px; }
+.axis-page-options { position: absolute; z-index: 2; inset-inline-end: -25px; top: 2px; padding-inline-start: 4px; }
+.axis-page-options button { cursor: pointer; font: inherit; color: var(--hub-text-primary, #222); }
+.axis-page-more, .axis-page-dropdown {
+  background: var(--hub-content-surface, #fff); border: 1px solid var(--hub-hairline, #ededed);
+  box-shadow: 0 2px 5px rgb(0 0 0 / 10%); border-radius: 8px;
+}
+.axis-page-more { display: grid; place-items: center; width: 25px; height: 30px; padding: 0; }
+.axis-md-page-node:not(:hover,:focus-within) .axis-page-options:not([data-open]) { opacity: 0; pointer-events: none; }
+.axis-page-dropdown { position: absolute; inset-inline-end: 0; top: 100%; min-width: 110px; display: grid; padding: 4px; }
+.axis-page-dropdown button { text-align: start; padding: 6px; border: 0; border-radius: 4px; background: transparent; }
+.axis-page-dropdown button:is(:hover,:focus-visible) { background: var(--hub-control-fill, #f3f3f3); }
+@container (max-width: 440px) {
+  .axis-page-options { inset-inline-end: 0; }
+  .axis-md-page-node .axis-md-page-link { padding-inline-end: 30px; }
+}

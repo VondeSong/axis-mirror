@@ -1,0 +1,35 @@
+/* Keep the list's scroll track on its side of the draggable divider. */
+html:not([data-runtime-platform="android"]) :is(
+  .desktop-workspace .results-pane,
+  .collections-workspace .reading-browse-paper > .collection-database
+) {
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track,
+  &::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--hub-text-tertiary, #878b92);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: var(--hub-text-secondary, #60646b);
+  }
+}
+
+/* Let the database viewport own both axes, including wide tables. */
+html:not([data-runtime-platform="android"]) .reading-browse-paper .collection-table-wrap {
+  overflow: visible;
+}

@@ -1,0 +1,269 @@
+.agent-conversations.agent-history-popover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: min(500px, calc(var(--agent-header-popover-room, 58dvh) - 18px));
+  color: var(--hub-text-primary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.agent-history-container > .agent-conversations.agent-history-popover {
+  width: min(256px, 88%);
+  height: 100%;
+  max-height: none;
+  box-sizing: border-box;
+  border-inline-end: 1px solid var(--agent-chat-border);
+  background: var(--agent-chat-surface);
+  box-shadow: 0 12px 38px #1c191717;
+  color: var(--agent-chat-ink);
+  font-family: var(--agent-chat-font);
+}
+.agent-conversations.agent-history-popover .agent-history-heading.agent-history-toolbar {
+  flex: 0 0 auto;
+  gap: 4px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0 10px 0 14px;
+  border-block-end: 1px solid var(--agent-chat-border);
+}
+.agent-conversations.agent-history-popover .agent-history-toolbar > strong {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--agent-chat-ink);
+}
+.agent-conversations.agent-history-popover .agent-history-heading.agent-history-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: var(--hub-text-secondary);
+  background: transparent;
+}
+.agent-conversations.agent-history-popover .agent-history-search {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin: 8px 8px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--hub-separator);
+  border-radius: 9px;
+  color: var(--hub-text-secondary);
+  background: var(--hub-content-surface);
+}
+.agent-conversations.agent-history-popover .agent-history-search:focus-within {
+  border-color: color-mix(in srgb, var(--hub-accent) 45%, var(--hub-separator));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--hub-accent) 9%, transparent);
+}
+.agent-conversations.agent-history-popover .agent-history-search > input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--hub-text-primary);
+  font: inherit;
+}
+.agent-conversations.agent-history-popover input[type="search"]::-webkit-search-cancel-button { display: none; }
+.agent-conversations.agent-history-popover .agent-history-search > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+}
+.agent-conversations.agent-history-popover .agent-history-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px;
+}
+.agent-conversations.agent-history-popover .agent-history-group > h3 {
+  margin: 12px 9px 5px;
+  color: var(--hub-text-secondary);
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.agent-conversations.agent-history-popover .agent-history-group:first-child > h3 { margin-top: 4px; }
+.agent-conversations.agent-history-popover .agent-history-list .agent-history-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  padding: 0 4px 0 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+.agent-conversations.agent-history-popover .agent-history-row:is(:hover, :focus-within, [data-current="true"], [data-actions-open="true"]) {
+  background: color-mix(in srgb, var(--hub-text-primary) 4%, transparent);
+}
+.agent-conversations.agent-history-popover .agent-history-row .agent-history-open {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  gap: 2px 8px;
+  padding: 8px 5px 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--hub-text-primary);
+  text-align: start;
+  font: inherit;
+}
+.agent-conversations.agent-history-popover .agent-history-open > svg { flex: 0 0 auto; color: var(--hub-text-secondary); stroke-width: 1.6; }
+.agent-conversations.agent-history-popover .agent-history-open > .agent-history-title {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-line-clamp: unset;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.agent-conversations.agent-history-popover .agent-history-open time {
+  grid-area: 2 / 1;
+  max-width: 7.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--hub-text-secondary);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.agent-conversations.agent-history-popover .agent-history-open .agent-history-current { grid-area: 1 / 2 / span 2; color: var(--hub-accent); }
+.agent-conversations.agent-history-popover .agent-history-actions {
+  display: flex;
+  flex: 0 0 26px;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.agent-conversations.agent-history-popover .agent-history-row:is(:hover, :focus-within, [data-actions-open="true"]) .agent-history-actions { opacity: 1; }
+.agent-conversations.agent-history-popover .agent-history-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--hub-text-secondary);
+  background: transparent;
+}
+.agent-conversations.agent-history-popover button:not(:disabled):is(:hover, :focus-visible) { cursor: pointer; }
+.agent-conversations.agent-history-popover :is(.agent-history-actions, .agent-history-search, .agent-history-toolbar) > button:hover { background: var(--hub-control-fill); }
+.agent-conversations.agent-history-popover button:focus-visible { outline: 2px solid color-mix(in srgb, var(--hub-accent) 60%, transparent); outline-offset: -2px; }
+.agent-conversations.agent-history-popover button:disabled { opacity: .45; cursor: default; }
+.agent-conversations.agent-history-popover button.agent-history-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: calc(100% - 8px);
+  min-height: 34px;
+  margin: 7px 4px 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hub-text-secondary);
+  font: inherit;
+}
+.agent-conversations.agent-history-popover button.agent-history-more::before { display: none; }
+.agent-conversations.agent-history-popover .agent-history-footer {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-top: 1px solid var(--hub-separator);
+}
+.agent-conversations.agent-history-popover .agent-history-footer > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 35px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hub-text-secondary);
+  font: inherit;
+  text-align: start;
+}
+.agent-conversations.agent-history-popover .agent-history-footer > button > span { flex: 1; }
+.agent-conversations.agent-history-popover .agent-history-footer > button:hover { background: var(--hub-control-fill); }
+.agent-conversations.agent-history-popover .agent-history-empty { padding: 27px 12px 33px; color: var(--hub-text-secondary); text-align: center; }
+.agent-conversations.agent-history-popover .agent-history-empty > svg { opacity: .6; stroke-width: 1.5; }
+.agent-conversations.agent-history-popover .agent-history-empty > p { margin: 10px 0 5px; font-size: 13px; }
+.agent-conversations.agent-history-popover .agent-history-empty > small { display: block; font-size: 12px; }
+.agent-conversations.agent-history-popover .agent-history-notice { margin: 12px 9px; color: var(--hub-text-secondary); font-size: 12px; }
+.agent-conversations.agent-history-popover .agent-history-error { padding: 6px 8px; font-size: 12px; }
+.agent-conversations.agent-history-popover .agent-history-error > p { margin: 0 0 5px; overflow-wrap: anywhere; }
+.agent-conversations.agent-history-popover .agent-history-action-menu {
+  position: absolute;
+  z-index: 20;
+  width: min(188px, calc(100% - 8px));
+  box-sizing: border-box;
+  padding: 5px;
+  border: 1px solid var(--hub-separator);
+  border-radius: 11px;
+  background: var(--hub-content-surface);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--hub-text-primary) 12%, transparent), 0 2px 5px color-mix(in srgb, var(--hub-text-primary) 4%, transparent);
+}
+.agent-conversations.agent-history-popover .agent-history-action-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hub-text-primary);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+}
+.agent-conversations.agent-history-popover .agent-history-action-menu > button:hover { background: var(--hub-control-fill); }
+.agent-conversations.agent-history-popover .agent-history-menu-divider { height: 1px; margin: 4px 5px; background: var(--hub-separator); }
+.agent-conversations.agent-history-popover .agent-history-action-menu > .agent-history-delete { color: var(--hub-danger, #b44a4a); }
+@media (hover: none) { .agent-conversations.agent-history-popover .agent-history-actions { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .agent-conversations.agent-history-popover .agent-history-actions { transition: none; } }

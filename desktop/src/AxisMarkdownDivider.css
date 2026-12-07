@@ -1,0 +1,13 @@
+hr[data-axis-rule="dividerDots"] {
+  border: 0 !important; height: 6px; background: radial-gradient(circle, currentColor 1.5px, transparent 2px) center / 14px 6px repeat-x;
+  width: 42px; margin-inline: auto;
+}
+hr[data-axis-rule="dividerDotted"] { border: 0 !important; border-top: 2px dotted currentColor !important; }
+hr[data-axis-rule="dividerBold"] { border: 0 !important; border-top: 3px solid currentColor !important; }
+hr[data-axis-rule="pageBreak"] {
+  border: 0 !important; border-block-start: 1px dashed currentColor !important; opacity: .45;
+  break-after: page;
+}
+@media print {
+  hr[data-axis-rule="pageBreak"] { visibility: hidden; height: 0; }
+}

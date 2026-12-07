@@ -1,0 +1,148 @@
+/* Variant C uses the application's active accent and reading surfaces in paper/dark themes. */
+.cloud-agents.is-mobile .cloud-agents-sheet-layer:has(.mobile-session-list) {
+  background: rgb(15 23 42 / 22%);
+  backdrop-filter: blur(2.5px);
+}
+.cloud-agents.is-mobile .cloud-agents-sheet-layer:has(.mobile-session-list)::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.cloud-agents.is-mobile .cloud-agents-sheet.is-compact:has(.mobile-session-list) {
+  --session-ink: var(--mobile-ink, #0f172a);
+  --session-secondary: var(--mobile-secondary, #475569);
+  --session-muted: #8a96a8;
+  --session-surface: var(--mobile-surface, #fff);
+  --session-well: #f7f8fa;
+  --session-fill: #f2f4f7;
+  --session-accent: var(--mobile-accent, #2563eb);
+  --session-accent-ink: color-mix(in srgb, var(--session-accent) 90%, #101e45);
+  --session-press: color-mix(in srgb, var(--session-accent) 9%, transparent);
+  --session-on-accent: #fff;
+  --session-danger: #dc2626;
+  --session-line: color-mix(in srgb, var(--session-ink) 8%, transparent);
+  --session-safe-bottom: env(safe-area-inset-bottom, 0px);
+  width: 100%; max-height: 76dvh; height: auto; padding: 0; gap: 0; overflow: hidden;
+  border: 0; border-radius: 24px 24px 0 0; background: var(--session-surface); color: var(--session-ink);
+  box-shadow: 0 -10px 36px rgb(15 23 42 / 14%);
+}
+html:is([data-mobile-theme="paper"], [data-mobile-theme="black"]) .cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) {
+  --session-muted: var(--mobile-secondary);
+  --session-fill: var(--mobile-fill);
+  --session-well: var(--mobile-canvas);
+}
+html[data-mobile-theme="black"] .cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) {
+  --session-accent: color-mix(in srgb, var(--mobile-accent, #2563eb) 72%, white);
+  --session-on-accent: #0f172a;
+  --session-accent-ink: color-mix(in srgb, var(--session-accent) 55%, white);
+  --session-danger: #fca5a5;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-mobile-theme="system"] .cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) {
+    --session-muted: var(--mobile-secondary);
+    --session-fill: var(--mobile-fill);
+    --session-well: var(--mobile-canvas);
+    --session-accent: color-mix(in srgb, var(--mobile-accent, #2563eb) 72%, white);
+    --session-on-accent: #0f172a;
+    --session-accent-ink: color-mix(in srgb, var(--session-accent) 55%, white);
+    --session-danger: #fca5a5;
+  }
+}
+.cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list)::before {
+  width: 36px; height: 4px; margin: 10px auto 2px; border-radius: 999px;
+  background: color-mix(in srgb, var(--session-ink) 14%, transparent);
+}
+.cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) > header {
+  justify-content: flex-start; gap: 2px; padding: 2px 8px 6px 18px;
+}
+.cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) > header h2 {
+  flex: none; font-size: 15.5px; font-weight: 600; color: var(--session-ink);
+}
+/* Android Back and Escape still unwind the active row or archive view through CloudAgentSheet. */
+.cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) > header .cloud-sheet-back { display: none; }
+.cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) > header .cloud-sheet-close,
+.cloud-agents.is-mobile button.mobile-session-icon {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px;
+  background: transparent; color: var(--session-secondary); box-shadow: none;
+}
+.mobile-session-count { margin-inline: 6px auto; font-size: 13px; color: var(--session-muted); font-variant-numeric: tabular-nums; }
+.cloud-agents.is-mobile .mobile-session-archive, .cloud-agents.is-mobile .mobile-session-restore {
+  flex: none; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--session-secondary); font-size: 13px;
+}
+.cloud-agents.is-mobile .mobile-session-archive[aria-pressed="true"] { color: var(--session-accent-ink); background: var(--session-press); }
+.cloud-agents.is-mobile .mobile-session-restore { padding-inline: 12px; color: var(--session-accent-ink); font-weight: 600; }
+.cloud-agents.is-mobile .mobile-session-list {
+  flex: 1 1 auto; min-height: 0; padding: 2px 12px 10px; overscroll-behavior: contain; overflow-y: auto; outline: none;
+}
+.mobile-session-well { overflow: hidden; border-radius: 16px; background: var(--session-well); }
+.mobile-session-row {
+  display: flex; position: relative; align-items: center; min-height: 54px; padding: 2px 4px 2px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--session-ink) 6%, transparent);
+}
+.mobile-session-row:last-child { border-bottom: 0; }
+.cloud-agents.is-mobile .mobile-session-row .mobile-session-pick {
+  flex: 1; justify-content: flex-start; min-width: 0; gap: 10px; min-height: 48px; padding: 6px 4px 6px 0;
+  border: 0; border-radius: 0; background: transparent; color: var(--session-ink); text-align: start;
+}
+.mobile-session-mark { display: grid; place-items: center; flex: none; width: 18px; height: 18px; color: var(--session-accent); }
+.mobile-session-mark i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--session-ink) 16%, transparent); }
+.mobile-session-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 450; }
+.mobile-session-row[data-current] .mobile-session-title { color: var(--session-accent-ink); font-weight: 600; }
+.mobile-session-pick time { flex: none; padding-left: 4px; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--session-muted); }
+.mobile-session-row[data-action="menu"] { padding: 4px 6px; background: var(--session-surface); }
+.mobile-session-actions, .mobile-session-rename > div { display: flex; align-items: center; width: 100%; gap: 6px; }
+.cloud-agents.is-mobile .mobile-session-actions button:not(.mobile-session-icon) {
+  flex: 1; gap: 6px; padding: 0 10px; border: 0; border-radius: 11px;
+  font-size: 13.5px; font-weight: 500; white-space: nowrap; color: var(--session-ink); background: var(--session-fill);
+}
+.cloud-agents.is-mobile .mobile-session-actions button.mobile-session-do-archive {
+  color: var(--session-danger); background: color-mix(in srgb, var(--session-danger) 8%, transparent);
+}
+.mobile-session-row[data-action="rename"] { padding: 10px 12px; background: var(--session-surface); }
+.mobile-session-rename { width: 100%; display: grid; gap: 8px; }
+.cloud-agents.is-mobile .mobile-session-rename input {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--session-accent); border-radius: 10px; outline: none;
+  font-size: 14.5px; color: var(--session-ink); background: var(--session-surface); box-shadow: 0 0 0 3px var(--session-press);
+}
+.mobile-session-rename > div { justify-content: flex-end; }
+.cloud-agents.is-mobile .mobile-session-rename button { padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--session-secondary); font-size: 13.5px; }
+.cloud-agents.is-mobile .mobile-session-rename button[type="submit"] { background: var(--session-accent); color: var(--session-on-accent); font-weight: 600; }
+.cloud-agents.is-mobile .mobile-session-list > p { margin: 0; padding: 36px 20px; text-align: center; color: var(--session-muted); font-size: 13.5px; }
+.cloud-agents.is-mobile .mobile-session-list h3 { margin: 8px 6px 4px; color: var(--session-secondary); font-size: 12px; font-weight: 500; }
+.cloud-agents.is-mobile .cloud-agents-sheet .mobile-session-footer {
+  gap: 8px; padding: 10px 12px calc(12px + var(--session-safe-bottom)); border-top: 1px solid var(--session-line);
+  background: var(--session-surface);
+}
+.mobile-session-search {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 12px;
+  border: 1px solid transparent; border-radius: 13px; color: var(--session-muted); background: var(--session-fill);
+}
+.mobile-session-search:focus-within { border-color: color-mix(in srgb, var(--session-accent) 24%, transparent); background: var(--session-surface); }
+.cloud-agents.is-mobile .mobile-session-search input {
+  flex: 1; width: 0; min-width: 0; height: 44px; padding: 0; border: 0; border-radius: 0;
+  color: var(--session-ink); background: transparent; font-size: 14px; outline: none; box-shadow: none;
+}
+.mobile-session-search input::placeholder { color: var(--session-muted); }
+.mobile-session-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.cloud-agents.is-mobile .mobile-session-new {
+  flex: none; gap: 5px; padding: 0 14px; border: 0; border-radius: 13px; background: var(--session-accent);
+  color: var(--session-on-accent); font-size: 13.5px; font-weight: 600; white-space: nowrap;
+}
+.cloud-agents.is-mobile .mobile-session-error { padding: 6px 12px; color: var(--session-danger); overflow: auto; max-height: 20%; overflow-wrap: anywhere; }
+.mobile-session-toast {
+  position: absolute; inset-inline: 12px; bottom: calc(74px + var(--session-safe-bottom)); max-width: 360px; margin: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 14px;
+  border-radius: 14px; color: #f8fafc; background: #141b29; font-size: 13.5px; box-shadow: 0 12px 28px -6px rgb(15 23 42 / 34%);
+}
+.mobile-session-toast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cloud-agents.is-mobile .mobile-session-toast button { border: 0; background: transparent; color: #93c5fd; font-size: 13.5px; font-weight: 600; }
+.app-shell.mobile-keyboard-open .cloud-agents.is-mobile .cloud-agents-sheet-layer:has(.mobile-session-list) {
+  inset: 0 0 auto; height: var(--mobile-viewport-height, 100dvh);
+}
+.app-shell.mobile-keyboard-open .cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) {
+  --session-safe-bottom: 0px;
+  position: absolute; max-height: calc(100% - env(safe-area-inset-top, 0px) - 12px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-agents.is-mobile .cloud-agents-sheet:has(.mobile-session-list) { animation: mobile-session-enter 280ms cubic-bezier(.22, 1, .36, 1); }
+  @keyframes mobile-session-enter { from { transform: translateY(104%); } to { transform: translateY(0); } }
+}

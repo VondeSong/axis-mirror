@@ -1,0 +1,240 @@
+.personal-model-form {
+  --model-canvas: #f5f6f8;
+  --model-paper: #fff;
+  --model-ink: #18181b;
+  --model-muted: #52525b;
+  --model-meta: #8a8f98;
+  --model-line: rgba(15, 23, 42, .075);
+  --model-fill: rgba(15, 23, 42, .04);
+  --model-blue: #007aff;
+  --model-selection: rgba(0, 122, 255, .085);
+  box-sizing: border-box;
+  align-self: center;
+  width: min(100%, 460px);
+  min-height: 0;
+  padding: 22px 18px max(22px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--model-canvas);
+  color: var(--model-ink);
+  font: .875rem/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", Inter, sans-serif;
+}
+
+.cloud-agents.is-mobile:has(> .personal-model-form) { background: #f5f6f8; }
+.cloud-agents.is-mobile:has(> .personal-model-form) > .cloud-agents-header {
+  padding: 6px 14px;
+  background: rgba(246, 247, 249, .82);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: .5px solid rgba(15, 23, 42, .075);
+  color: #18181b;
+}
+.cloud-agents.is-mobile:has(> .personal-model-form) > .cloud-agents-header h1 {
+  font-size: 1rem;
+  font-weight: 630;
+}
+.cloud-agents.is-mobile:has(> .personal-model-form) > .cloud-agents-header > button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #18181b;
+}
+
+.personal-model-card {
+  border-radius: 12px;
+  background: var(--model-paper);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .035), 0 8px 24px -8px rgba(15, 23, 42, .055);
+}
+.personal-model-row {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 13px;
+}
+.personal-model-row + .personal-model-row { border-top: .5px solid var(--model-line); }
+.personal-model-label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 550;
+}
+
+.personal-model-form button, .cloud-agents .personal-model-form button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  border: 0;
+  font: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.personal-model-form button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+.personal-model-form :is(button, summary, input):focus-visible,
+.personal-model-segment label:has(input:focus-visible) {
+  outline: 2px solid var(--model-blue);
+  outline-offset: 2px;
+}
+
+.personal-model-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--model-fill);
+}
+.personal-model-form .personal-model-segment > :is(button, label) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--model-muted);
+  font-size: .8125rem;
+  font-weight: 550;
+}
+.personal-model-form .personal-model-segment > :is([aria-pressed="true"], label:has(input:checked)) {
+  background: var(--model-selection);
+  color: var(--model-ink);
+}
+.personal-model-segment input[type="radio"] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+.personal-model-key input,
+.personal-model-picker .personal-model-filter {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  color: var(--model-ink);
+  font: inherit;
+  font-size: .875rem;
+}
+.personal-model-form .personal-model-key input[type="password"] {
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.personal-model-key:focus-within { box-shadow: inset 0 -1px var(--model-blue); }
+.personal-model-key input:focus-visible { outline: 0; }
+.personal-model-key input::placeholder { color: var(--model-meta); }
+.personal-model-note {
+  margin: 10px 2px 0;
+  font-size: .78125rem;
+  color: var(--model-muted);
+}
+.personal-model-privacy { margin-top: 16px; }
+
+.personal-model-verified {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  margin: -10px 1px 4px;
+  color: var(--model-muted);
+  font-size: .8125rem;
+}
+.personal-model-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #1e8e5a; }
+.personal-model-verified strong { color: var(--model-ink); }
+.personal-model-verified > button { margin-inline-start: auto; }
+.personal-model-picker > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+}
+.personal-model-picker > summary::-webkit-details-marker { display: none; }
+.personal-model-picker :is(summary, .personal-model-options > button) > span { min-width: 0; overflow-wrap: anywhere; }
+.personal-model-picker svg { flex: none; }
+.personal-model-picker[open] > summary > svg { transform: rotate(90deg); }
+.personal-model-picker small {
+  display: block;
+  margin-top: 2px;
+  color: var(--model-muted);
+  font: .72rem/1.45 "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.personal-model-picker .personal-model-filter {
+  margin: 6px 0 0;
+  border: .5px solid rgba(15, 23, 42, .13);
+  border-radius: 8px;
+  padding: 0 10px;
+  background: var(--model-paper);
+}
+.personal-model-options {
+  margin-top: 4px;
+  max-block-size: min(15rem, 38vh);
+  overflow-y: auto;
+  border-radius: 8px;
+  overscroll-behavior: contain;
+}
+.personal-model-form .personal-model-options > button {
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 0;
+  border-bottom: .5px solid var(--model-line);
+  background: var(--model-paper);
+  color: var(--model-ink);
+  text-align: start;
+}
+.personal-model-form .personal-model-options > button[aria-pressed="true"] { background: var(--model-selection); }
+.personal-model-options > button svg { color: var(--model-blue); }
+.personal-model-options > p { margin: 10px 0; color: var(--model-muted); }
+
+.personal-model-error { margin: 10px 3px 0; color: #b4231d; font-size: .8125rem; }
+.personal-model-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 15px; }
+.personal-model-form .personal-model-primary,
+.cloud-agents .personal-model-form .personal-model-primary {
+  padding-inline: 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--model-ink);
+  color: var(--model-paper);
+  font-weight: 650;
+}
+.personal-model-form .personal-model-quiet,
+.cloud-agents .personal-model-form .personal-model-quiet {
+  padding-inline: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--model-muted);
+  font-size: .8125rem;
+}
+.personal-model-form .personal-model-history {
+  justify-content: flex-start;
+  padding-inline: 2px;
+  margin-top: 9px;
+}
+
+@media (max-width: 339px) {
+  .personal-model-form { padding-inline: 14px; }
+  .personal-model-row { grid-template-columns: 4.375rem minmax(0, 1fr); padding-inline: 10px; }
+}

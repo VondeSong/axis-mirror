@@ -1,0 +1,43 @@
+.collections-workspace :is(.reading-list-loading, .reading-list-failure) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  color: var(--hub-text-secondary, #68707a);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: start;
+}
+
+.reading-list-loading {
+  animation: reading-status-appear 120ms ease-out 250ms backwards;
+}
+
+.reading-list-loading svg {
+  animation: reading-status-spin 1.1s linear infinite;
+}
+
+.collections-workspace .reading-preview-placeholder {
+  display: grid;
+  place-items: center;
+  border: .5px solid var(--reading-hair);
+  border-radius: 14px;
+  background: var(--reading-white);
+  box-shadow: var(--reading-paper-shadow);
+  color: var(--hub-text-secondary, #68707a);
+  font-size: 12px;
+}
+
+@keyframes reading-status-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reading-status-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-list-loading { animation-duration: 1ms; }
+  .reading-list-loading svg { animation: none; }
+}

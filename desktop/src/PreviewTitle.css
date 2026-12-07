@@ -1,0 +1,62 @@
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title { min-width: 0; }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row > h1 { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row > .preview-title-copy {
+  flex: 0 0 28px; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; min-width: 28px; height: 28px; min-height: 28px;
+  margin: 3px 0 0; padding: 0; border: 0; border-radius: 6px;
+  color: var(--hub-text-secondary, #69717d); background: transparent; box-shadow: none;
+  opacity: 0; pointer-events: none; cursor: pointer;
+}
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row:hover > .preview-title-copy,
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row:focus-within > .preview-title-copy,
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title:is([data-copy-state="copied"], [data-copy-state="error"]) .preview-title-copy {
+  opacity: 1; pointer-events: auto;
+}
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-copy:hover { background: var(--hub-accent-soft, #eef4fc); color: var(--hub-accent, #2363c9); }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-copy:focus-visible { outline: 2px solid var(--hub-accent, #2363c9); outline-offset: 2px; }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-copy:disabled { cursor: default; }
+:is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) [data-copy-state="copied"] .preview-title-copy { color: var(--hub-accent, #2363c9); }
+.preview-title-row .library-paper-edit, .preview-title-row .preview-edit-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hub-text-secondary);
+  cursor: pointer;
+}
+.preview-title-row .preview-edit-status { background: var(--hub-bg-subtle); }
+.preview-title-row :is(.library-paper-edit,.preview-edit-status):hover { background: var(--hub-bg-hover); }
+.preview-title-row :is(.library-paper-edit,.preview-edit-status):focus-visible { outline: 2px solid var(--hub-accent); }
+.preview-title-feedback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.preview-title[data-copy-state="error"] > .preview-title-feedback {
+  position: static; display: block; width: auto; height: auto; clip-path: none;
+  white-space: normal; margin-top: 4px; color: var(--hub-text-secondary, #69717d); font-size: 12px;
+}
+@media (hover: none), (pointer: coarse) {
+  :is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row > .preview-title-copy {
+    opacity: 1; pointer-events: auto; flex-basis: 44px; width: 44px; min-width: 44px;
+    height: 44px; min-height: 44px; margin-top: 0;
+  }
+}
+html[data-runtime-platform="android"] :is(.preview-heading,.collection-detail-content,.favorite-paper .preview-content,.task-preview-pane .preview-content) .preview-title-row > .preview-title-copy {
+  opacity: 1; pointer-events: auto; flex-basis: 44px; width: 44px; min-width: 44px;
+  height: 44px; min-height: 44px; margin-top: 0;
+}
+.preview-title-row h1 > .preview-inline-title {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: text;
+  user-select: text;
+}
+.preview-inline-title:focus-visible { outline: 2px solid var(--hub-accent); outline-offset: 2px; }

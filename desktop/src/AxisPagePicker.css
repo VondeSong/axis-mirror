@@ -1,0 +1,14 @@
+.axis-page-picker {
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box; width: min(440px, 92vw);
+  max-height: 76vh; padding: 18px; overflow: auto; color: var(--hub-text, CanvasText);
+  background: var(--hub-content-surface, Canvas); border: 1px solid #85858544; border-radius: 12px;
+  box-shadow: 0 12px 42px #0002;
+}
+.axis-page-picker::backdrop { background: #0003; }
+.axis-page-picker header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.axis-page-picker h2 { margin: 0; font-size: 1.1rem; }
+.axis-page-picker input { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+.axis-page-picker ul { padding: 0; margin: 8px 0 0; list-style: none; }
+.axis-page-picker li button { display: grid; width: 100%; gap: 2px; border: 0; border-radius: 5px; text-align: start; background: transparent; color: inherit; padding: 8px; }
+.axis-page-picker li button:hover, .axis-page-picker li button:focus-visible { background: color-mix(in srgb, currentColor 8%, transparent); }
+.axis-page-picker li small { color: GrayText; overflow-wrap: anywhere; }

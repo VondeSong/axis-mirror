@@ -1,0 +1,27 @@
+.axis-web-reading-row { margin-block-end: .87em; }
+.axis-md-web-link-node { position: relative; }
+.axis-markdown-document .axis-md-web-link-node.ProseMirror-selectednode { outline: none; }
+.axis-web-card {
+  display: block; box-sizing: border-box; width: 100%; min-width: 0; padding: 4px;
+  border: 1px solid var(--axis-md-rule, #d6cccf); border-radius: 8px; overflow: hidden;
+  color: var(--axis-doc-ink, #222326); background: color-mix(in srgb, #af8290 30%, var(--axis-doc-paper, white)); text-align: start; text-decoration: none;
+  font: inherit; cursor: pointer;
+}
+.axis-web-card-body {
+  display: flex; align-items: center; height: 60px; min-width: 0; overflow: hidden;
+  border-radius: 3px; background: color-mix(in srgb, #af8290 3%, var(--axis-doc-paper, white)); box-shadow: 0 0 0 1px #00000009;
+}
+.axis-web-card .axis-web-card-body strong { padding-inline: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 550; }
+.axis-markdown-document .axis-web-card :is(.axis-web-card-body, .axis-web-card-address) img { margin: 0; border: 0; box-shadow: none; }
+.axis-markdown-document .axis-web-card .axis-web-art { display: block; flex: none; height: 100%; width: 22.5%; max-width: 116px; object-fit: cover; border-radius: 0; }
+.axis-web-card-address { display: flex; align-items: center; gap: 5px; padding-top: 5px; font-size: 12px; line-height: 18px; color: color-mix(in srgb, var(--axis-doc-ink, #222326) 72%, var(--axis-doc-paper, white)); }
+.axis-web-card-address > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.axis-markdown-document .axis-web-card .axis-web-card-address :is(img,svg) { flex: none; width: 18px; height: 18px; border-radius: 50%; object-fit: contain; }
+.axis-web-card[data-loading] { background: #edf3f2; }
+.axis-web-card[data-loading] .axis-web-card-body > svg { flex: none; box-sizing: border-box; width: 15px; height: 15px; margin-inline: 23px; padding: 2px; border: 1px solid currentColor; border-radius: 50%; }
+.axis-web-skeleton { flex: 1; display: grid; gap: 6px; padding-inline-end: 12px; }
+.axis-web-skeleton i, .axis-web-card-address i { display: block; border-radius: 3px; background: #ededed; }
+.axis-web-skeleton i:first-child { width: 55%; height: 16px; background: linear-gradient(100deg, #d3d3d3, #e1e1e1, #d6d6d6); }
+.axis-web-skeleton i:last-child { height: 12px; }
+.axis-web-card-address i { width: 16%; height: 14px; margin: 2px 4px; border-radius: 12px; background: #d8dfdf; }
+.axis-web-card:focus-visible, .ProseMirror-selectednode .axis-web-card { outline: 1px solid #809dff; outline-offset: 2px; }

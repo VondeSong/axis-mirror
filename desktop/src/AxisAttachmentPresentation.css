@@ -1,0 +1,141 @@
+.axis-markdown-document:has(> .axis-attachment-image-row) { container: axis-attachment-paper / inline-size; }
+
+.axis-markdown-document > :is(.axis-attachment-image-row, .axis-attachment-file-row) {
+  position: relative;
+  min-width: 0;
+  margin: 0 0 .87em;
+  padding: 0;
+}
+.axis-markdown-document > .axis-attachment-image-row:has(+ .axis-attachment-image-row) { margin-bottom: 4px; }
+
+.axis-markdown-document .axis-markdown-attachment,
+.axis-attachment-image-row, .axis-attachment-file-row { min-width: 0; }
+span.axis-markdown-attachment { display: block; position: relative; }
+
+:is(.axis-markdown-attachment, .axis-markdown-document) :is(.axis-attachment-card, .axis-attachment-canvas),
+.axis-markdown-document .preview-image-zoom.axis-attachment-canvas,
+.preview-content .axis-markdown-document a.axis-attachment-card,
+a.axis-attachment-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--axis-doc-ink, #202225) 4%, var(--axis-doc-paper, Canvas));
+  color: var(--axis-doc-ink, CanvasText);
+  font: inherit;
+  text-decoration: none;
+  white-space: normal;
+  box-shadow: none;
+  cursor: pointer;
+}
+:is(.axis-markdown-attachment, .axis-markdown-document) .axis-attachment-card,
+.preview-content .axis-markdown-document a.axis-attachment-card, a.axis-attachment-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  min-height: 72px;
+  padding: 8px 18px;
+  text-align: start;
+}
+.axis-attachment-file-icon {
+  position: relative;
+  display: grid;
+  flex: 0 0 36px;
+  height: 48px;
+  align-items: end;
+  filter: drop-shadow(0 1px 2px #0002);
+}
+.axis-attachment-file-icon::before, .axis-attachment-file-icon::after { content: ""; position: absolute; }
+.axis-attachment-file-icon::before {
+  inset: 0;
+  border-radius: 3px;
+  background: white;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.axis-attachment-file-icon::after {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 0 0 0 2px;
+  background: linear-gradient(45deg, #ececec 4%, white 50%, transparent 52%);
+  filter: drop-shadow(-1px 1px 1px #0002);
+}
+.axis-attachment-file-icon > small {
+  position: relative;
+  justify-self: start;
+  max-width: 100%;
+  margin-bottom: 9px;
+  padding: 2px 3px;
+  border-radius: 2px;
+  background: #eeeef0;
+  color: var(--hub-accent, #367bda);
+  font: 600 10px/1.45 system-ui, sans-serif;
+  overflow: hidden;
+}
+.axis-attachment-file-content { display: contents; }
+.axis-attachment-file-details { display: grid; min-width: 0; line-height: 1.22; }
+.axis-attachment-file-details > * { min-width: 0; overflow-wrap: anywhere; }
+.axis-attachment-card .axis-attachment-file-details > strong { font-size: 1.067em; font-weight: 500; }
+.axis-attachment-file-details > span { color: color-mix(in srgb, currentColor 77%, transparent); }
+.axis-attachment-file-details > small { color: color-mix(in srgb, currentColor 58%, transparent); font-size: .93em; }
+.axis-attachment-file-details > small:empty { display: none; }
+
+:is(.axis-markdown-attachment, .axis-markdown-document) .axis-attachment-canvas,
+.axis-markdown-document .preview-image-zoom.axis-attachment-canvas {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  max-height: 65vh;
+  overflow: hidden;
+  text-align: center;
+}
+:is(.axis-markdown-attachment, .axis-markdown-document) .axis-attachment-canvas > img,
+.preview-content .axis-markdown-document .axis-attachment-canvas > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+.axis-markdown-attachment > .axis-attachment-retry,
+.axis-attachment-image-row .axis-attachment-retry {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  width: auto;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  color: var(--hub-accent, LinkText);
+  background: var(--axis-doc-paper, Canvas);
+  cursor: pointer;
+}
+.axis-attachment-image-row[data-axis-portrait] .axis-attachment-canvas {
+  height: min(65vh, 115cqi);
+  aspect-ratio: auto;
+}
+@container axis-attachment-paper (min-width: 460px) {
+  .axis-markdown-document > [data-axis-pair="first"] {
+    float: inline-start;
+    clear: both;
+    width: calc(var(--axis-pair-share) - 4px);
+    margin-bottom: 0;
+  }
+  .axis-markdown-document > [data-axis-pair="last"] { margin-inline-start: var(--axis-pair-share); }
+  .axis-markdown-document > [data-axis-pair] .axis-attachment-canvas {
+    height: min(65vh, clamp(110px, var(--axis-pair-height), var(--axis-pair-max-height)));
+    aspect-ratio: auto;
+  }
+}

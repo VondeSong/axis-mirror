@@ -1,0 +1,138 @@
+.agent-composer-controls > .agent-model-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+.agent-model-controls > .agent-assistant-options {
+  position: static;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+}
+.agent-model-controls > .agent-assistant-options[hidden] { display: none; }
+.agent-model-controls > .agent-option-model { flex: 0 1 auto; max-width: 220px; }
+.agent-model-controls > .agent-option-model.agent-assistant-options[open],
+.agent-model-controls > .agent-option-effort.agent-assistant-options[open] { flex-basis: auto; }
+.agent-model-controls > .agent-assistant-options > summary,
+.agent-model-controls > .agent-option-model.agent-assistant-options > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--hub-text-secondary);
+  list-style: none;
+  cursor: pointer;
+}
+.agent-model-controls > .agent-assistant-options > summary::-webkit-details-marker { display: none; }
+.agent-model-controls > .agent-option-effort > summary { width: 30px; padding: 0 4px; }
+.agent-model-controls > .agent-assistant-options > summary:is(:hover, :focus-visible),
+.agent-model-controls > .agent-assistant-options[open] > summary {
+  color: var(--hub-text-primary);
+  background: var(--hub-control-fill);
+}
+.agent-model-controls .agent-model-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-model-controls summary > svg { flex-shrink: 0; }
+.agent-model-controls .agent-model-fast-active { color: var(--hub-accent); }
+.agent-reasoning-bars { display: flex; align-items: end; gap: 2px; width: 23px; height: 18px; }
+.agent-reasoning-bars i { display: block; width: 3px; border-radius: 2px; background: currentColor; opacity: .24; }
+.agent-reasoning-bars i[data-active] { opacity: .9; }
+
+.agent-model-controls .agent-assistant-options > .agent-assistant-settings {
+  right: 0;
+  left: auto;
+  box-sizing: border-box;
+  width: min(300px, 100%);
+  gap: 5px;
+  padding: 10px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px #00000012, 0 2px 6px #00000006;
+}
+.agent-model-controls .agent-model-providers { display: flex; gap: 3px; padding: 3px; border-radius: 8px; background: var(--hub-control-fill); }
+.agent-model-controls .agent-model-providers > button {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hub-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.agent-model-controls .agent-model-providers > button[aria-pressed=true] { background: var(--hub-content-surface); color: var(--hub-text-primary); box-shadow: 0 1px 3px #0000000d; }
+.agent-model-controls .agent-menu-choice { justify-content: space-between; }
+.agent-model-controls .agent-menu-choice > span { min-width: 0; overflow-wrap: anywhere; }
+.agent-model-controls .agent-menu-choice > svg { flex-shrink: 0; }
+.agent-model-controls .agent-model-default small { display: block; margin-top: 2px; color: var(--hub-text-secondary); font-size: 12px; font-weight: 400; }
+.agent-model-controls .agent-model-footer { padding: 5px 7px 1px; color: var(--hub-text-secondary); font-size: 11px; }
+.agent-model-controls .agent-model-footer button { min-width: 28px; min-height: 28px; justify-content: center; }
+.agent-model-controls .agent-model-list { margin-block: 2px; padding-block: 6px; }
+
+.agent-model-controls .agent-option-effort > .agent-effort-menu { width: min(280px, 100%); gap: 0; padding: 12px; }
+.agent-model-controls .agent-effort-menu > .agent-popover-header { padding: 0 0 6px; color: var(--hub-text-secondary); font-size: 12px; }
+.agent-model-controls .agent-effort-heading { min-height: 28px; }
+.agent-model-controls .agent-effort-heading strong { font-size: 15px; font-weight: 600; }
+.agent-model-controls .agent-effort-menu > .agent-effort-model { margin: 2px 0 12px; text-align: center; font-size: 12px; color: var(--hub-text-secondary); overflow-wrap: anywhere; }
+.agent-model-controls .agent-effort-scale { display: flex; justify-content: space-between; gap: 8px; margin: 6px 2px 0; color: var(--hub-text-secondary); font-size: 11px; }
+.agent-model-controls .agent-effort-menu > .agent-effort-default { margin: 7px 0 0; color: var(--hub-text-secondary); font-size: 11px; text-align: center; }
+.agent-model-controls .agent-speed-setting { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--hub-separator); }
+.agent-model-controls .agent-popover-header + .agent-speed-setting { padding-top: 0; margin-top: 0; border-top: 0; }
+.agent-model-controls .agent-speed-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 6px 7px; border: 0; border-radius: 7px; background: transparent; color: var(--hub-text-primary); font: inherit; cursor: pointer; }
+.agent-model-controls .agent-speed-toggle > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.agent-model-controls .agent-speed-toggle:hover:not(:disabled) { background: var(--hub-control-fill); }
+.agent-model-controls .agent-speed-toggle[aria-pressed=true] .agent-speed-state { color: var(--hub-accent); }
+.agent-model-controls .agent-speed-state { white-space: nowrap; color: var(--hub-text-secondary); font-size: 12px; }
+.agent-model-controls .agent-speed-setting > p { margin: 4px 7px 0; color: var(--hub-text-secondary); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.agent-model-controls [role=alert] { margin: 8px 4px 2px; overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  .agent-reasoning-bars i { background: GrayText; opacity: 1; }
+  .agent-reasoning-bars i[data-active] { background: Highlight; }
+}
+.agent-panel .agent-model-controls .agent-assistant-options>summary { border:0; background:transparent; }
+.agent-model-controls .agent-option-effort>.agent-effort-menu { width:min(290px,calc(100cqw - 24px)); }
+.agent-model-controls .agent-effort-menu>.agent-effort-model { text-align:start; margin:0 4px 8px; color:var(--hub-text-secondary); }
+.agent-model-controls .agent-effort-levels { display:flex; flex-direction:column; gap:2px; }
+.agent-model-controls .agent-effort-levels>.agent-menu-choice { display:flex; align-items:center; gap:10px; width:100%; min-height:57px; padding:9px 10px; border:0; background:transparent; text-align:start; }
+.agent-model-controls .agent-effort-levels>.agent-menu-choice>span:not(.agent-reasoning-bars) { flex:1; }
+.agent-model-controls .agent-effort-levels strong { display:block; font-size:14px; font-weight:500; }
+.agent-model-controls .agent-effort-levels small { display:block; font-size:11px; color:var(--hub-text-secondary); line-height:1.6; margin-top:3px; }
+.agent-model-controls .agent-menu-choice[aria-pressed=true] { background:var(--hub-control-fill); }
+.agent-model-controls .agent-effort-reset { margin:6px 4px; display:flex; gap:5px; border:0; background:transparent; color:var(--hub-text-secondary); font-size:11px; }
+.agent-model-controls .agent-model-effective { margin:6px 4px 0; color:var(--hub-text-secondary); font-size:11px; }
+.agent-model-controls .agent-model-heading { display:block; margin:8px 4px; color:var(--hub-text-secondary); font-size:12px; }
+.agent-model-controls .agent-model-list .agent-menu-choice { display:flex; align-items:center; gap:10px; min-height:38px; }
+.agent-model-controls .agent-model-list .agent-menu-choice>span { flex:1; }
+.agent-provider-icon { width:20px; height:20px; object-fit:contain; flex:none; }
+.agent-model-controls .agent-speed-segments { display:flex; gap:3px; padding:3px; border-radius:10px; background:var(--hub-control-fill); margin-top:8px; }
+.agent-model-controls .agent-speed-segments>button { display:flex; flex:1; justify-content:center; align-items:center; gap:7px; min-height:34px; border:0; background:transparent; color:var(--hub-text-secondary); }
+.agent-model-controls .agent-speed-segments>button[aria-pressed=true] { color:var(--hub-text-primary); background:var(--hub-content-surface); box-shadow:0 1px 4px color-mix(in srgb,var(--hub-text-primary) 8%,transparent); }
+.agent-model-controls .agent-model-footer { flex-wrap:wrap; justify-content:space-between; font-size:10px; }
+.agent-panel .agent-model-controls .agent-model-menu .agent-menu-choice,
+.agent-panel .agent-model-controls .agent-effort-levels .agent-menu-choice { font-size:12px; line-height:1.5; border-radius:11px; padding:8px 10px; }
+.agent-panel .agent-model-controls .agent-effort-levels .agent-menu-choice { min-height:52px; }
+.agent-panel .agent-model-controls .agent-effort-levels strong { font-size:12px; }
+.agent-panel .agent-model-controls .agent-model-list .agent-menu-choice { min-height:36px; }
+.agent-model-list .agent-menu-choice small { display:block; margin-top:3px; color:var(--hub-text-secondary); font-size:11px; }
+.agent-panel .agent-model-controls .agent-model-heading { font-size:11px; padding:6px 8px; margin:0; line-height:1.5; }
+.agent-panel .agent-model-controls .agent-provider-icon { width:18px; height:18px; }
+.agent-panel .agent-model-controls .agent-speed-setting > strong { font-size:12px; font-weight:500; }
+.agent-panel .agent-model-controls .agent-speed-segments > button { font-size:12px; min-height:32px; border-radius:9px; }
+.agent-model-controls .agent-assistant-settings > * { flex-shrink:0; }
+.agent-panel .agent-model-controls>.agent-option-model>summary{padding:0 1px 0 5px;font-size:12px;color:var(--hub-text-primary)}
+.agent-panel .agent-model-controls>.agent-option-effort>summary{width:auto;padding:0 4px 0 1px;gap:5px;font-size:12px;white-space:nowrap}
+.agent-model-controls>.agent-option-effort>summary>svg{flex:none}
+.agent-panel .agent-model-controls .agent-effort-levels>.agent-menu-choice{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:58px;padding:9px 10px;border-radius:10px;text-align:start}
+.agent-model-controls .agent-effort-levels>.agent-menu-choice>.agent-reasoning-bars{flex:none;width:24px;justify-content:flex-start}
+.agent-panel .agent-model-controls .agent-effort-levels>.agent-menu-choice>span:not(.agent-reasoning-bars){margin:0;min-width:0;text-align:start}
+.agent-panel .agent-model-controls .agent-effort-levels strong{font-size:13px;font-weight:500;line-height:1.5}
+.agent-panel .agent-model-controls .agent-effort-levels small{font-size:12px;line-height:1.55;font-weight:400}

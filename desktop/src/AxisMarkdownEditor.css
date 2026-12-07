@@ -1,0 +1,316 @@
+.axis-markdown-editor .axis-markdown-document,
+.preview-document.axis-markdown-document.axis-markdown-reading {
+  --axis-doc-paper: var(--axis-md-paper, var(--hub-content-surface, Canvas));
+  --axis-doc-ink: var(--axis-md-ink, var(--hub-text-primary, #202225));
+  --axis-md-rule: color-mix(in srgb, var(--axis-doc-ink) 11%, var(--axis-doc-paper));
+  --axis-task-size: 1.067em;
+  --axis-task-gap: .53em;
+  color: var(--axis-doc-ink);
+  font-family: var(--axis-md-font, inherit);
+  font-size: max(15px, var(--preview-font-size, 15px));
+  line-height: 1.5333;
+  letter-spacing: normal;
+  outline: none;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  tab-size: 4;
+}
+.preview-document.axis-markdown-document.axis-markdown-reading { background: var(--axis-doc-paper); white-space: normal; }
+.preview-document.axis-markdown-reading.axis-markdown-document p { line-height: inherit; }
+.preview-document.axis-markdown-reading.axis-markdown-document > p { margin: 0 0 .87em; }
+.axis-markdown-document > :where([data-row-id]) { position: relative; margin: 0 0 .87em; }
+.axis-markdown-document > [data-axis-block-selected]::after {
+  content: ""; position: absolute; inset: -2px -2px; z-index: 1; pointer-events: none;
+  border-radius: 4px; background: rgb(80 112 220 / 5.6%);
+}
+.axis-markdown-document.axis-md-range-selecting { user-select: none; }
+.axis-md-drag-preview[data-count]::after {
+  content: attr(data-count); position: absolute; inset-block-start: -8px; inset-inline-end: 4px;
+  min-width: 1.5em; padding-inline: .3em; border-radius: 1em; text-align: center;
+  background: var(--hub-accent, #446de8); color: white; font: 600 12px/1.5 system-ui;
+}
+@media (forced-colors: active) {
+  .axis-markdown-document > [data-axis-block-selected]::after { outline: 2px solid Highlight; }
+}
+.axis-markdown-document :is(p, h1, h2, h3, h4, h5, h6) { padding-inline: 4px; }
+.axis-markdown-document .axis-markdown-protected > p { margin: 0 0 .87em; }
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) :is(h1, h2, h3, h4, h5, h6) {
+  margin: 2em 0 .77em;
+  color: inherit;
+  font-size: var(--axis-md-heading-size);
+  font-weight: 700;
+  letter-spacing: -.014em;
+  line-height: 1.32;
+}
+.axis-markdown-document h1 { --axis-md-heading-size: 1.8em; }
+.axis-markdown-document h2 { --axis-md-heading-size: 1.3333em; }
+.axis-markdown-document h3 { --axis-md-heading-size: 1.2em; }
+.axis-markdown-document h4 { --axis-md-heading-size: 1.067em; }
+.axis-markdown-document h5 { --axis-md-heading-size: 1em; }
+.preview-document.axis-markdown-reading > :is(.axis-md-table, .axis-md-code-block):first-child + :is(h1, h2, h3) { margin-top: 2em; }
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) h6 {
+  margin: .85em 0 1em;
+  color: var(--hub-text-secondary, GrayText);
+  font-size: .867em;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) > :first-child,
+.axis-markdown-editor .axis-markdown-document .axis-markdown-protected > :first-child { margin-top: 0; }
+.axis-markdown-document > :last-child,
+.axis-markdown-document .axis-markdown-protected > :last-child { margin-bottom: 0; }
+.axis-markdown-document > [data-row-id]:has(+ [data-soft-break]) { margin-bottom: 0; }
+.axis-markdown-document strong { font-weight: 700; }
+.axis-markdown-document em { font-style: italic; font-synthesis: style; }
+.axis-markdown-document :is(s, del) { text-decoration: line-through; }
+.axis-markdown-document :not(pre) > code {
+  padding: .08em .32em;
+  border-radius: 3px;
+  background: var(--hub-control-fill, #f2f3f4);
+  font: .93em "Cascadia Mono", Consolas, monospace;
+}
+.axis-markdown-document mark {
+  padding-block: .02em;
+  border-radius: 2px;
+  color: var(--hub-search-mark-text, #272317);
+  background: var(--hub-search-mark, #ffec98);
+}
+.axis-markdown-link { color: var(--hub-accent, #2563eb); text-decoration: underline; text-underline-offset: .15em; }
+
+.axis-markdown-document > :is([data-kind="bullet"], [data-kind="numbered"], [data-kind="task"]) {
+  padding-inline-start: 1.8em;
+  margin-bottom: .27em;
+}
+.axis-markdown-document > [data-kind="numbered"] { padding-inline-start: max(1.8em, var(--axis-marker-width, 0ch)); }
+.axis-markdown-document > :is([data-kind="bullet"], [data-kind="numbered"])::before {
+  position: absolute;
+  inset-inline-start: 0;
+  width: calc(1.8em - .45em);
+  text-align: end;
+  content: attr(data-marker);
+  font-variant-numeric: tabular-nums;
+}
+.axis-markdown-document > [data-kind="numbered"]::before { width: calc(max(1.8em, var(--axis-marker-width, 0ch)) - .45em); }
+:is(.axis-markdown-document .axis-markdown-protected, .axis-markdown-reading.axis-markdown-document) :is(ul, ol) { padding-inline-start: 1.8em; }
+:is(.axis-markdown-document .axis-markdown-protected, .axis-markdown-reading.axis-markdown-document) li { margin-block: .27em; }
+:is(.axis-markdown-document .axis-markdown-protected, .axis-markdown-reading.axis-markdown-document) li > p { padding: 0; }
+:is(.axis-markdown-document .axis-markdown-protected, .axis-markdown-reading.axis-markdown-document) li > :is(ul, ol) { margin-block: 0; }
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document)
+  :is([data-kind="task"], .contains-task-list) { padding-inline-start: calc(4px + var(--axis-task-size) + var(--axis-task-gap)); }
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) .task-list-item {
+  position: relative; display: block; list-style: none; padding-inline-start: 0; line-height: inherit;
+}
+.axis-markdown-document [data-kind="task"] { --axis-task-start: 4px; }
+.axis-markdown-document .task-list-item { --axis-task-start: calc(0px - var(--axis-task-size) - var(--axis-task-gap)); }
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document)
+  :is([data-kind="task"], .task-list-item) input[type="checkbox"] {
+  appearance: none; position: absolute; inset-inline-start: var(--axis-task-start);
+  inset-block-start: calc((1lh - var(--axis-task-size)) / 2);
+  display: grid; place-items: center; box-sizing: border-box;
+  inline-size: var(--axis-task-size); block-size: var(--axis-task-size); padding: 0; margin: 0;
+  border: 1.5px solid color-mix(in srgb, var(--axis-doc-ink) 35%, var(--axis-doc-paper));
+  border-radius: .27em; background: var(--axis-doc-paper); font: inherit; opacity: 1;
+}
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document)
+  :is([data-kind="task"], .task-list-item) input[type="checkbox"]:checked {
+  background: var(--hub-accent, #4669eb); border-color: transparent;
+}
+.axis-markdown-document :is([data-kind="task"], .task-list-item) input[type="checkbox"]:checked::after {
+  content: ""; width: .48em; height: .24em; margin-block-start: -.12em;
+  border: solid white; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+}
+.axis-markdown-document [data-kind="task"] > input:enabled { cursor: pointer; }
+.axis-markdown-document [data-kind="task"] > input:focus-visible { outline: 2px solid var(--hub-accent, #4669eb); outline-offset: 2px; }
+.axis-markdown-document :is([data-kind="task"][data-marker="☑"], .axis-md-task-finished) {
+  color: color-mix(in srgb, var(--axis-doc-ink) 57%, var(--axis-doc-paper)); text-decoration: line-through;
+}
+@media (forced-colors: active) {
+  :is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document)
+    :is([data-kind="task"], .task-list-item) input[type="checkbox"] { appearance: auto; }
+  .axis-markdown-document :is([data-kind="task"], .task-list-item) input[type="checkbox"]:checked::after { content: none; }
+}
+
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) blockquote {
+  margin: .87em 0;
+  padding: .22em .85em;
+  border: 0;
+  border-inline-start: 3px solid var(--hub-text-secondary, GrayText);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.axis-markdown-document blockquote p { margin: 0; padding: 0; }
+.axis-markdown-document :is([data-kind="divider"], hr) {
+  height: 0;
+  margin: 1.25em 0;
+  border: 0;
+  border-top: 1px solid var(--axis-md-rule);
+  border-top-style: var(--axis-md-divider, solid);
+}
+.axis-markdown-document :is([data-kind="callout"], [data-callout-body]),
+:is(.axis-markdown-editor .axis-markdown-document, .preview-document.axis-markdown-reading.axis-markdown-document) blockquote.axis-md-note {
+  margin-block-start: 0;
+  padding: .6em .85em;
+  border: 0;
+  border-inline-start: 3px solid var(--hub-accent, Highlight);
+  border-radius: 4px;
+  background: var(--hub-control-fill, #f2f3f4);
+}
+.axis-markdown-document [data-kind="callout"] { font-weight: 650; color: var(--hub-accent, Highlight); }
+.axis-markdown-document .axis-md-note > .axis-md-note-title { font-weight: 650; color: var(--hub-accent, Highlight); }
+.axis-markdown-document [data-kind="callout"]:has(+ [data-callout-body]) { margin-bottom: 0; padding-bottom: .1em; border-radius: 4px 4px 0 0; }
+.axis-markdown-document [data-callout-body] { padding-top: 0; border-radius: 0 0 4px 4px; }
+.axis-markdown-document [data-callout-body]:has(+ [data-callout-body]) { margin-bottom: 0; padding-bottom: 0; border-radius: 0; }
+
+.axis-markdown-protected { min-width: 0; white-space: normal; }
+.axis-markdown-document .axis-md-table {
+  max-width: 100%;
+  margin-block: .87em;
+  overflow: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--axis-md-rule);
+  border-radius: 3px;
+  background: var(--axis-doc-paper);
+}
+@media (forced-colors: active) {
+  .axis-markdown-document .axis-md-table { scrollbar-width: auto; }
+}
+.axis-markdown-document .axis-md-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  overflow: visible;
+  color: inherit;
+  font: inherit;
+}
+.axis-markdown-document .axis-md-table :is(td, th) {
+  box-sizing: border-box;
+  height: 2.07em;
+  padding: .27em .4em;
+  border: 0;
+  border-inline-end: 1px solid var(--axis-md-rule);
+  border-block-end: 1px solid var(--axis-md-rule);
+  vertical-align: top;
+  background: transparent;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: inherit;
+}
+.axis-markdown-document .axis-md-table :is(td, th):not([align]) { text-align: start; }
+.axis-markdown-document .axis-md-table th { font-weight: inherit; }
+.axis-markdown-document .axis-md-table tr > :last-child { border-inline-end: 0; }
+.axis-markdown-document .axis-md-table :last-child > tr:last-child > :is(td, th) { border-block-end: 0; }
+.axis-markdown-document .axis-md-cell-input {
+  display: block; width: 100%; min-height: 1lh; margin: 0; padding: 0;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; resize: none;
+}
+
+.axis-markdown-document .axis-md-code {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-block: .93em;
+  overflow: hidden;
+  border: 1px solid var(--axis-md-rule);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--axis-doc-ink) 2%, var(--axis-doc-paper));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%), 0 3px 6px rgb(0 0 0 / 6%);
+  font: .9333em/1.7143 Consolas, "Cascadia Mono", "Noto Sans Mono CJK SC", "SimSun", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.axis-markdown-document .axis-md-code-gutter {
+  box-sizing: border-box;
+  min-width: 2.64em;
+  padding: .85em .72em;
+  border-inline-end: 1px solid color-mix(in srgb, var(--axis-doc-ink) 15%, var(--axis-doc-paper));
+  color: color-mix(in srgb, var(--axis-doc-ink) 31%, var(--axis-doc-paper));
+  text-align: end;
+  user-select: none;
+  white-space: pre;
+}
+.axis-md-code-gutter::before { content: attr(data-numbers); }
+.axis-markdown-document .axis-md-code > :is(pre, .axis-md-code-input) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: .85em .72em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--axis-doc-ink) 86%, var(--axis-doc-paper));
+  font: inherit;
+  white-space: pre;
+  text-align: start;
+  tab-size: 4;
+  overflow: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.axis-markdown-document .axis-md-code pre > code { padding: 0; background: transparent; color: inherit; font: inherit; white-space: inherit; }
+.axis-markdown-document .axis-md-code-input { width: 100%; height: 100%; resize: none; }
+.axis-md-code-block { position: relative; }
+.axis-markdown-document .axis-md-code[data-wrap] { display: block; }
+.axis-markdown-document .axis-md-code[data-wrap] pre { padding-inline: 0; }
+.axis-md-wrap-line { display: grid; grid-template-columns: 2.64em minmax(0, 1fr); }
+.axis-md-wrap-line::before {
+  content: attr(data-line); padding-inline-end: .72em; text-align: end; user-select: none;
+  color: color-mix(in srgb, var(--axis-doc-ink) 31%, var(--axis-doc-paper));
+  border-inline-end: 1px solid var(--axis-md-rule);
+}
+.axis-md-wrap-line > span:first-child { padding-inline: .72em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.axis-md-code-tools {
+  position: absolute; inset-block-start: 4px; inset-inline-end: 4px;
+  display: flex; align-items: center; gap: 2px;
+  opacity: 0; pointer-events: none;
+}
+.axis-md-code-block:is(:hover, :focus-within) .axis-md-code-tools { opacity: 1; pointer-events: auto; }
+.axis-md-code-tools .agent-answer-actions { position: static; display: flex; align-items: center; }
+.axis-md-code-tools button {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--axis-md-rule); border-radius: 4px;
+  background: var(--axis-doc-paper); color: var(--hub-text-secondary, GrayText); cursor: pointer;
+}
+.axis-md-code-tools button[aria-pressed="true"] { color: var(--hub-accent, Highlight); }
+.axis-md-code-tools [role="status"]:not(:empty) { font: 12px/1.4 system-ui; background: var(--axis-doc-paper); }
+
+.axis-markdown-editor .axis-markdown-grip {
+  position: absolute; z-index: 1; inset-inline-end: 100%; top: 0;
+  display: grid; place-items: center; width: 20px; height: 24px; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 3px; background: transparent;
+  color: color-mix(in srgb, var(--axis-doc-ink) 38%, var(--axis-doc-paper));
+  opacity: 0; cursor: grab; user-select: none; transition: opacity 150ms ease-in-out;
+}
+.axis-markdown-grip::before {
+  content: ""; width: 8px; height: 12px;
+  background: radial-gradient(circle, currentColor 1.15px, transparent 1.45px) 0 0 / 4px 4px;
+}
+.axis-markdown-attachment > .axis-markdown-grip { top: 4px; }
+.axis-markdown-document [data-row-id]:hover > .axis-markdown-grip,
+.axis-markdown-document .axis-markdown-grip:focus-visible,
+.axis-markdown-document .axis-md-drag-source > .axis-markdown-grip,
+.axis-markdown-document .axis-md-drag-copy > .axis-markdown-grip { opacity: 1; }
+.axis-markdown-grip:focus-visible { outline: 2px solid var(--hub-accent, #2563eb); }
+@media (prefers-reduced-motion: reduce) {
+  .axis-markdown-editor .axis-markdown-grip { transition: none; }
+}
+.axis-md-drag-preview, .axis-md-row-drop-line {
+  position: fixed; z-index: 30; pointer-events: none; user-select: none;
+}
+.axis-md-drag-preview {
+  top: 0; left: 0; margin: 0; padding: 0; opacity: .72;
+}
+.axis-markdown-editor .axis-md-drag-preview > .axis-md-drag-copy {
+  position: relative; display: block; float: none; clear: none; box-sizing: border-box; width: 100%; max-width: none; margin: 0;
+}
+.axis-md-row-drop-line {
+  z-index: 29; height: 2px; background: var(--hub-accent, #3869f6); transform: translateY(-50%);
+}
+.axis-markdown-editor { position: relative; }
+.axis-md-drop-marker:not([hidden]) { position: absolute; z-index: 1; inset-inline: 0; height: 2px; pointer-events: none; background: var(--hub-accent, #2563eb); }
+.axis-markdown-document .ProseMirror-selectednode { outline: 1px solid var(--hub-accent, #2563eb); outline-offset: 2px; }
+.axis-markdown-menu { position: absolute; z-index: 2; inset-inline-start: 1rem; max-width: min(32rem, 95%); display: flex; flex-wrap: wrap; gap: .25rem; background: var(--hub-content-surface,#fff); border: 1px solid var(--hub-hairline,#ddd); padding: .4rem; border-radius: 6px; }

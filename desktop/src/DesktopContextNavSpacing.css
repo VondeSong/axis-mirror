@@ -1,0 +1,94 @@
+/* The two desktop context rails share the same row, icon and group geometry. */
+html:not([data-runtime-platform="android"]) :is(.reading-context-navigation, .favorites-nav-sidebar) {
+  --context-nav-inset: 10px;
+  --context-nav-row: 30px;
+  --context-nav-icon: 20px;
+  --context-nav-gap: 8px;
+}
+
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-scroll,
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-navigation-scroll {
+  flex: 1 1 0;
+  padding: var(--context-nav-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-section,
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-inset {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-section {
+  flex: none;
+  margin: 0;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-secondary {
+  padding-block-start: 8px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-heading,
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-heading {
+  display: flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 var(--context-nav-gap);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-heading {
+  margin-bottom: 2px;
+}
+
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-heading {
+  margin-bottom: 4px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-navigation :is(.collection-nav-item,.collection-nav-view-open),
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-item {
+  min-height: var(--context-nav-row);
+  padding: 4px var(--context-nav-gap);
+  gap: var(--context-nav-gap);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-nav-view {
+  min-height: var(--context-nav-row);
+}
+
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-item-main {
+  gap: var(--context-nav-gap);
+}
+
+html:not([data-runtime-platform="android"]) .reading-context-navigation .collection-navigation .reading-nav-icon,
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-badge {
+  flex: 0 0 var(--context-nav-icon);
+  width: var(--context-nav-icon);
+  height: var(--context-nav-icon);
+}
+
+html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-dot {
+  margin-inline: calc((var(--context-nav-icon) - 8px) / 2);
+}
+
+@media (min-width: 1001px) {
+  html:not([data-runtime-platform="android"]) .reading-workspace-body:has(> .reading-context-navigation) {
+    padding-inline-start: 0;
+  }
+
+  html:not([data-runtime-platform="android"]) .reading-context-navigation {
+    padding: 0;
+    border-inline-end: 1px solid transparent;
+  }
+
+  html:not([data-runtime-platform="android"]) .favorites-workspace-shell .favorites-nav-sidebar {
+    flex-basis: 206px;
+    width: 206px;
+  }
+}

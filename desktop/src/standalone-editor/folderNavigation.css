@@ -1,0 +1,58 @@
+.axis-editor-window .toolbar {
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(480px, 44%)) minmax(0, 1fr);
+}
+.axis-breadcrumb {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  gap: 0;
+  height: 32px;
+  padding-inline: 28px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: color-mix(in srgb, var(--muted) 75%, var(--chrome));
+  transition: border-color .15s;
+}
+.axis-breadcrumb:is(:hover, :focus-within) { border-color: var(--line); }
+.axis-breadcrumb button {
+  min-width: 0;
+  min-height: 24px;
+  gap: 4px;
+  padding: 0 2px;
+  color: inherit;
+}
+.axis-breadcrumb .axis-crumb-find {
+  position: absolute; inset: 0;
+  width: 100%; justify-content: flex-start; padding-inline-start: 9px; opacity: 0; color: var(--muted);
+  transition: opacity .15s;
+}
+.axis-breadcrumb:is(:hover, :focus-within) .axis-crumb-find { opacity: 1; }
+.axis-breadcrumb .axis-crumb-trail {
+  position: relative; display: inline-flex; align-items: center; min-width: 0; max-width: 100%;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.axis-crumb { display: inline-flex; align-items: center; flex: none; max-width: 10em; }
+.axis-crumb i { flex: none; }
+.axis-breadcrumb .axis-parent-link { flex: none; max-width: 10em; }
+.axis-breadcrumb .axis-crumb-current { flex: 0 1 auto; max-width: 100%; }
+.axis-crumb:nth-child(n+2) ~ .axis-crumb-current { min-width: 8ch; }
+.axis-breadcrumb button:hover:enabled { background: transparent; color: var(--ink); }
+.axis-folder-heading { margin: 4px; display: flex; align-items: center; gap: 3px; }
+.axis-folder-heading strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.axis-folder-heading strong svg { width: 15px; height: 15px; margin-inline-end: 5px; vertical-align: -.15em; }
+.axis-folder-heading .axis-nav-browse { margin: 0; font-size: 12px; }
+@media (max-width: 860px) {
+  .axis-editor-window .toolbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
+@media (max-width: 800px) {
+  .axis-editor-window .toolbar {
+    height: auto; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 36px 32px; row-gap: 0; padding-bottom: 3px;
+  }
+  .axis-top-left { grid-row: 1; grid-column: 1; }
+  .axis-top-right { grid-row: 1; grid-column: 2; }
+  .axis-breadcrumb { grid-row: 2; grid-column: 1 / -1; padding-inline: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .axis-breadcrumb, .axis-breadcrumb .axis-crumb-find { transition: none; }
+}
