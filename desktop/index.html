@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icons/axis/iris-mark.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>axis</title>
+  </head>
+
+  <body>
+    <div id="root">
+      <p id="startup-status" role="status">正在打开应用…</p>
+      <a href="">重新加载</a>
+    </div>
+    <script type="module">
+      import("/src/main.tsx").catch((error) => {
+        const status = document.getElementById("startup-status");
+        if (status) {
+          status.setAttribute("role", "alert");
+          status.textContent = "应用加载失败，请重新加载。";
+        }
+        console.error("应用入口加载失败", error);
+      });
+    </script>
+  </body>
+</html>
