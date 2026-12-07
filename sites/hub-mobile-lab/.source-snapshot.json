@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "site": "mobile",
+  "project_id": "appgprj_6af1d2dc12308191acc37e5566699c2d",
+  "site_url": "https://hub-mobile-lab-von11.song02211368537057.chatgpt.site",
+  "source_commit": "2c945cf8151678d9e0b694aee5ab870e73cd9fbd",
+  "published_version": 34,
+  "deployment_id": "appgdep_6b0b90da59d48191bad5fc528836c7a8",
+  "files": {
+    ".openai/hosting.json": {
+      "sha256": "543a776095c0181cc870f784c075ab4f263fb739e3649cd8db74f493fb5b4ca3",
+      "mode": "100644",
+      "bytes": 106
+    },
+    "DESIGN.md": {
+      "sha256": "0c619897b0928ac95537fb5e9bd8028d630c0d19a8ea1b955def68e6723462a1",
+      "mode": "100644",
+      "bytes": 12164
+    },
+    "PRODUCT.md": {
+      "sha256": "625d08288c336b4d82c1d9640ac7f1ebf0f487a1975a8631b29c5c95af71207a",
+      "mode": "100644",
+      "bytes": 4282
+    },
+    "README.md": {
+      "sha256": "ecc30cb67f99b4f9d55708dc1db99f2e7d0e5b68a507f494595f3a53e90b2303",
+      "mode": "100644",
+      "bytes": 16938
+    },
+    "checks/agents-enhancements-checks.cjs": {
+      "sha256": "e608e3a945a1cc57a0e2031e7879ad293821262e32f1845e85690d35ad97a818",
+      "mode": "100644",
+      "bytes": 16029
+    },
+    "checks/journal-feed-tools-checks.cjs": {
+      "sha256": "b75013978e8dc0346acc969592783c311c5d7a47519aad49aead50970a15c0d1",
+      "mode": "100644",
+      "bytes": 6261
+    },
+    "checks/journal-studio-checks.cjs": {
+      "sha256": "55d2173f717fcdc236a2ee968d9762ad13df6e0b4f5abb29e8b60803557e8c25",
+      "mode": "100644",
+      "bytes": 6579
+    },
+    "checks/mobile-checks.cjs": {
+      "sha256": "03b81afd64984d5b222b61c6966b120a13122c785ffd9153982114bdf80e6034",
+      "mode": "100644",
+      "bytes": 9045
+    },
+    "checks/search-interactions-checks.cjs": {
+      "sha256": "5ef18d681f6a881301254c998fbe60f622d1fa962565933ae8b040eafa3cdc1e",
+      "mode": "100644",
+      "bytes": 37317
+    },
+    "checks/task-tools-checks.cjs": {
+      "sha256": "644141fd418f71c586a3a34d53b9616ba2b1b847d49ceefa3f0f157cd133db8a",
+      "mode": "100644",
+      "bytes": 13501
+    },
+    "checks/voice-checks.cjs": {
+      "sha256": "0a498fb71ee5418d7d320bde9ab5be53ce2a05400a9c5ee2d5e84bbf0d510720",
+      "mode": "100644",
+      "bytes": 7148
+    },
+    "checks/widget-checks.cjs": {
+      "sha256": "0ef59e92d55ed4aff330fa00f30acd4d186459b0dcdcac18df399cad39f6676e",
+      "mode": "100644",
+      "bytes": 3783
+    },
+    "checks/workspace-checks.cjs": {
+      "sha256": "49d13b08ccf6ee3c88b3b8ea42afc23715aa95429634e580d6d2a81611f87860",
+      "mode": "100644",
+      "bytes": 8849
+    },
+    "dist/agents-preferences.js": {
+      "sha256": "eefaffef84fbefb6227dc5e067c4581cf109ddf012db28d5a11d385fee0ba2ad",
+      "mode": "100644",
+      "bytes": 7912
+    },
+    "dist/agents-runtime.js": {
+      "sha256": "279f9eeb690178731955e9e05a438ca15c1660a62ceec4a1f6f27734cbc650de",
+      "mode": "100644",
+      "bytes": 29678
+    },
+    "dist/agents-ui.js": {
+      "sha256": "d20b1bbe977a2ddd81fbfd266b787eaf3935b51d81c7bfac3aea7af17efb853a",
+      "mode": "100644",
+      "bytes": 69453
+    },
+    "dist/agents.css": {
+      "sha256": "f2bb2cebae3a9c72897b124f1880606f20233acc1fb3c44d30600e7735a3cdb3",
+      "mode": "100644",
+      "bytes": 38111
+    },
+    "dist/app.js": {
+      "sha256": "a841c715b65483b4d3629221cf6359b2708694a67d21c6c4bf669b8f89773b2c",
+      "mode": "100644",
+      "bytes": 67022
+    },
+    "dist/hub.svg": {
+      "sha256": "a7229c43b74d0dba3e1441f0d14c62320e441a8c16df9c1f2378f88ffbe172b1",
+      "mode": "100644",
+      "bytes": 254
+    },
+    "dist/index.html": {
+      "sha256": "4932e4e3cdf8847a398ac6af6c60a9b3b2538e6de45a2967a4336fa9bcc396a2",
+      "mode": "100644",
+      "bytes": 1730
+    },
+    "dist/journal-feed-tools.js": {
+      "sha256": "7f2051ff3a51da56eda688e5747a5325a8559765bd8a5a2b42b778d9c9b4e58b",
+      "mode": "100644",
+      "bytes": 15786
+    },
+    "dist/journal-studio.css": {
+      "sha256": "38eff90163dc0ea99e7df343bb465c385581321fd8475d61aec242e19db81205",
+      "mode": "100644",
+      "bytes": 23885
+    },
+    "dist/journal-studio.js": {
+      "sha256": "8a422a8a553e7de73a79eab866b33022a3b188d0b53ee0ab61e55977db3bd4d2",
+      "mode": "100644",
+      "bytes": 39873
+    },
+    "dist/mobile-features.js": {
+      "sha256": "101af9e3bd3fa22b4ce4bc615bfab05270f0384014ea28e418479643c723baeb",
+      "mode": "100644",
+      "bytes": 36957
+    },
+    "dist/mobile-polish.css": {
+      "sha256": "d080d7acafbeda41fc87ff98918e91843ef28849f977d37b4bcfc74fe6892bc4",
+      "mode": "100644",
+      "bytes": 14334
+    },
+    "dist/mobile.js": {
+      "sha256": "69af02152b2699f4ed537cd6cd04615dbf4b82fc2368c6a5858eff7fa187348c",
+      "mode": "100644",
+      "bytes": 16319
+    },
+    "dist/style.css": {
+      "sha256": "fe8088963ae8aef2674cf5760c39e8b5aef9c41ddc5fe23fe41eac6317bb519c",
+      "mode": "100644",
+      "bytes": 45536
+    },
+    "dist/task-tools.css": {
+      "sha256": "1cc62e833839ffc9263fa3aff185c54234c113e2a789b8b8cf750e49ea1fe697",
+      "mode": "100644",
+      "bytes": 3142
+    },
+    "dist/task-tools.js": {
+      "sha256": "bb0b0ebf672da96e1ea90b5c2ff0ebffbdb412ddb1455e465a5abaa9da36652a",
+      "mode": "100644",
+      "bytes": 28240
+    },
+    "dist/voice.css": {
+      "sha256": "1b4fedb9969a123360998089d5883b1cf6ade8db2f2e63223cfa444c143b144a",
+      "mode": "100644",
+      "bytes": 3909
+    },
+    "dist/voice.js": {
+      "sha256": "86f46d1415d1cee500bfe3ccb8dc0c3d433666977fa37dd4bd03c13342352baa",
+      "mode": "100644",
+      "bytes": 19666
+    },
+    "dist/widgets.css": {
+      "sha256": "dab718c6ffea193c3317de835b1dcdd3a2ea118de57057687014ace3ab505df9",
+      "mode": "100644",
+      "bytes": 22825
+    },
+    "dist/widgets.js": {
+      "sha256": "730228c45ac4d7649dee8bb2316cca9ed8dcab898817bf880b9e71ad940ede0d",
+      "mode": "100644",
+      "bytes": 16901
+    },
+    "dist/workflows.js": {
+      "sha256": "ebaf0562e87d98b4f63984321eb5567a09f5f4fe5c61ca481084be5d029d2eac",
+      "mode": "100644",
+      "bytes": 20773
+    },
+    "dist/workspace-tools.css": {
+      "sha256": "dd3e00c2eef7973733f7676fc5d7c02be4a370e4558d6e08ad1fba9e2ff0c43a",
+      "mode": "100644",
+      "bytes": 12325
+    },
+    "dist/workspace-tools.js": {
+      "sha256": "04e51e4b7b7a3d986c34490f88683d326efd1f81004aef8ebb58f29bf39a7c88",
+      "mode": "100644",
+      "bytes": 34084
+    },
+    "docs/agents-32.md": {
+      "sha256": "a4f3eb6917abc89147a0a9dd216484da3d3a5eeb5f9ab48af49c69c412398dcc",
+      "mode": "100644",
+      "bytes": 10105
+    },
+    "docs/agents-interactions-2026-11-16.md": {
+      "sha256": "511a7be8554b46483a63a0b5a9e30fb81524b383772ac2e243583961b5f9b0ad",
+      "mode": "100644",
+      "bytes": 4065
+    },
+    "docs/assistant-voice-2026-11-17.md": {
+      "sha256": "46c8ab9fee2528f389a4e93feddc8dc7a892463cb2bb08117925c35bd580a3d2",
+      "mode": "100644",
+      "bytes": 3227
+    },
+    "docs/dual-provider-transcription-2026-11-16.md": {
+      "sha256": "9255d7561c9646cf9df015594993f1cfd87b37ccf8188a72556722fa2fe6e9d8",
+      "mode": "100644",
+      "bytes": 1106
+    },
+    "docs/gemini-chat-materials-after.jpg": {
+      "sha256": "482240fc952349592b3946c69a94faa3e6e501d91574e5d9ec9cd81931186308",
+      "mode": "100644",
+      "bytes": 31566
+    },
+    "docs/gemini-editor-short.jpg": {
+      "sha256": "acc273bd2f56b1c67ced0040cd1331230dc7d3160120d8b25d88422893488002",
+      "mode": "100644",
+      "bytes": 16630
+    },
+    "docs/gemini-optimization-2026-11-15.md": {
+      "sha256": "fbd8873815c4edaf765cda7fc9e66224fd4cd66da913ce07e5dcf1c843d3c2bb",
+      "mode": "100644",
+      "bytes": 5595
+    },
+    "docs/gemini-reading-after.jpg": {
+      "sha256": "29e3f42cb146f73db154fde8be926880c525f669c94fcf438b22a9380a52653a",
+      "mode": "100644",
+      "bytes": 29793
+    },
+    "docs/gemini-reading-before.jpg": {
+      "sha256": "c61a4e81cd5f370408a5341a7065c6ddb380ae2385925c2b8e538a9fbee6797b",
+      "mode": "100644",
+      "bytes": 33074
+    },
+    "docs/gemini-review-after.jpg": {
+      "sha256": "6c683c5c504bbd53d0e1258a60ee1a9fc46a5d4db03234f28dc18ce4ab659a86",
+      "mode": "100644",
+      "bytes": 20557
+    },
+    "docs/hub-mobile-agents-chat.png": {
+      "sha256": "7700010aa7b136594e8aa47c1bee66f88beffd8a1c06589a4af82d5b9fe9bd59",
+      "mode": "100644",
+      "bytes": 62530
+    },
+    "docs/hub-mobile-agents-list.png": {
+      "sha256": "6af966bffee53c0456ab4a379f2695418d6bfba22fc958f91795c9ee5407145c",
+      "mode": "100644",
+      "bytes": 54635
+    },
+    "docs/images/interaction-2026-11-15/agents.jpg": {
+      "sha256": "8500e1b1d50752aa59761c023802db3076c455d72d881b12abea59fdafb2f0c4",
+      "mode": "100644",
+      "bytes": 38563
+    },
+    "docs/images/interaction-2026-11-15/browse.jpg": {
+      "sha256": "e78278ff5bdf4878891a8d10ef1fd624b1cc20b1dc3c5f138d349d30351c3b53",
+      "mode": "100644",
+      "bytes": 21729
+    },
+    "docs/images/interaction-2026-11-15/search.jpg": {
+      "sha256": "fd6b8b6017e481a9ba6cfd90d519c2fb6321b7509be61187b71ad8bbcca0de34",
+      "mode": "100644",
+      "bytes": 30329
+    },
+    "docs/images/interaction-2026-11-15/short-filter.jpg": {
+      "sha256": "c7c2504e7037e23f96949dc03a562279cd54c91cd3b12e908455966bc6c5f99f",
+      "mode": "100644",
+      "bytes": 32758
+    },
+    "docs/images/journal-navigation-2026-11-16/widths-and-dark.jpg": {
+      "sha256": "94eeaae369b623987a128864022a3c049b7881401b3ae7bf7e0ca45121dbb25f",
+      "mode": "100644",
+      "bytes": 109037
+    },
+    "docs/interaction-qa-2026-11-15.md": {
+      "sha256": "50ff7cfdea430a62fa065925b0328664f2658532e72d2f5dc0e4069d405f1703",
+      "mode": "100644",
+      "bytes": 8433
+    },
+    "docs/interaction-review-2026-11-15.md": {
+      "sha256": "cf93271a44d10c7965390bddb65a05854a2a1fe97d2eb7b23e5664f916d2a931",
+      "mode": "100644",
+      "bytes": 31988
+    },
+    "docs/journal-navigation-2026-11-16.md": {
+      "sha256": "71817187bcaee25d952848e61fc449d2e2cc64e5132d66dc38df9526faf4150d",
+      "mode": "100644",
+      "bytes": 8476
+    },
+    "docs/journal-video-2026-11-16.md": {
+      "sha256": "335e552e3b66b17521ed360be7def9bd223160b2580023bbb7da3fd18e548d70",
+      "mode": "100644",
+      "bytes": 3056
+    },
+    "docs/mobile-header-cleanup-2026-11-16.md": {
+      "sha256": "87bd37577f1e833b6d88fdf63ba72a2831b3a271b15ff090a06af8c453f8addc",
+      "mode": "100644",
+      "bytes": 2025
+    },
+    "docs/mobile-insights-v3.png": {
+      "sha256": "428c32f3126b9157ada5806bf0055eec5be879dc3c092324abee01726750d8a7",
+      "mode": "100644",
+      "bytes": 33786
+    },
+    "docs/mobile-scope.md": {
+      "sha256": "242139fe771ae4a2ba668a094761275c39e327008fb96664d57a7e6c34f39e8b",
+      "mode": "100644",
+      "bytes": 8784
+    },
+    "docs/qa-2026-11-13.md": {
+      "sha256": "d6751b5aadad235de3a9144dc2f054b29e2babe38d2759998d136cd6b1dbfac6",
+      "mode": "100644",
+      "bytes": 6022
+    },
+    "docs/voice-card-fix-2026-11-16.md": {
+      "sha256": "5a58fe0c7d1bd4da4877d55cd2e3fa31419ecedaf581b8bf104fb7c9a85fdfce",
+      "mode": "100644",
+      "bytes": 1022
+    },
+    "docs/voice-prototype-2026-11-16.md": {
+      "sha256": "2503860d3df96623343c7fa01268df16decf415c1766803a074d8b54e6615b60",
+      "mode": "100644",
+      "bytes": 2893
+    },
+    "docs/widgets-preview-2026-11-15.jpg": {
+      "sha256": "3fe4e5e960d051b33cba1fe939dc9c98e871dedf072e987a0cdd5485f070246a",
+      "mode": "100644",
+      "bytes": 67937
+    },
+    "docs/widgets-qa-2026-11-15.md": {
+      "sha256": "d1135cad2487e5dfd22a50702aeff125af17788415f7abc20ae7431d1847da48",
+      "mode": "100644",
+      "bytes": 3301
+    }
+  },
+  "imported_at": "2026-11-29T02:44:31.412973+00:00"
+}

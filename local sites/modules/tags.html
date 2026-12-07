@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub 标签与主题 · Base White 原型</title>
+  <style>
+    :root {
+      /* Base White Architecture Tokens */
+      --bg-app: #F5F6F8;
+      --bg-sidebar: rgba(246, 247, 249, 0.82);
+      --bg-paper: #FFFFFF;
+      --bg-subtle: rgba(15, 23, 42, 0.04);
+      --bg-hover: rgba(15, 23, 42, 0.055);
+      --bg-active: rgba(0, 122, 255, 0.085);
+      --bg-code: #F4F5F7;
+
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-tertiary: #8A8F98;
+      --ink-muted: #B0B5BD;
+
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.085);
+      --primary-action: #18181B;
+      --primary-action-hover: #27272A;
+
+      --status-green: #1E8E5A;
+      --status-green-soft: rgba(30, 142, 90, 0.085);
+      --status-amber: #C47F17;
+      --status-red: #D13B34;
+      --status-red-soft: rgba(209, 59, 52, 0.085);
+
+      --hairline: rgba(15, 23, 42, 0.075);
+      --hairline-strong: rgba(15, 23, 42, 0.13);
+      --paper-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 24px -8px rgba(15, 23, 42, 0.055);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 3px 10px -3px rgba(15, 23, 42, 0.04);
+      --modal-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), 0 0 0 0.5px rgba(15, 23, 42, 0.13);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Inter", sans-serif;
+      --font-serif: "New York", "Songti SC", "Noto Serif SC", Georgia, serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       APP SHELL: Single-Row Top Bar + Master-Detail / Relation Stage
+       ===================================================================== */
+    .app-root {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-app);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      height: 50px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-bottom: 0.5px solid var(--hairline);
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.055);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      height: 27px;
+      padding: 0 13px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .mode-btn:hover { color: var(--ink-primary); }
+    .mode-btn.active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+    }
+
+    .search-pill {
+      flex: 1;
+      max-width: 260px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 0.5px solid var(--hairline);
+      transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .search-pill:focus-within {
+      background: var(--bg-paper);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-pill input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-pill input::placeholder { color: var(--ink-muted); }
+
+    .spacer { flex: 1; }
+
+    .btn-primary {
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary-action);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { background: var(--primary-action-hover); }
+
+    .btn-ghost {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+      flex-shrink: 0;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: var(--hairline-strong);
+      color: var(--ink-primary);
+    }
+    .btn-ghost.active {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .btn-link {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 3px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-link:hover { background: var(--accent-soft); }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .icon-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+    .dot-blue {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .stage-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* =====================================================================
+       VIEW 1: MASTER-DETAIL SPLIT VIEW (Zero Page Jump, Card OR List Left Pane)
+       ===================================================================== */
+    .split-stage {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .master-pane {
+      width: 304px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-right: 0.5px solid var(--hairline);
+      overflow: hidden;
+      transition: width 160ms ease, opacity 140ms ease;
+    }
+    .master-pane.compact-width {
+      width: 244px;
+    }
+    .master-pane.collapsed {
+      width: 0;
+      border-right-width: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Left Pane Compact Filter + Card/List Density Switcher */
+    .master-head {
+      padding: 9px 11px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mini-pills {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .mini-pill {
+      height: 24px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 110ms ease, color 110ms ease;
+    }
+    .mini-pill:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .mini-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .density-toggle {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.05);
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    .density-btn {
+      width: 24px;
+      height: 22px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .density-btn:hover { color: var(--ink-primary); }
+    .density-btn.active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .master-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+
+    .master-group-label {
+      padding: 8px 6px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .master-group-label:first-child { padding-top: 2px; }
+
+    /* Left Pane: CARD EXPRESSION (Default — Craft / Apple Notes Feel, Instant Right Sync) */
+    .master-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .m-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 11px;
+      box-shadow: var(--card-shadow);
+      padding: 11px 12px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease, transform 120ms ease;
+    }
+    .m-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    }
+    .m-card.selected {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1.5px var(--accent), 0 6px 18px -6px rgba(0, 122, 255, 0.18);
+    }
+    .m-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .m-card-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .m-card.selected .m-card-title { color: var(--accent); }
+    .m-card-brief {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .m-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .m-card-rel {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 175px;
+    }
+
+    /* Left Pane: COMPACT LIST EXPRESSION (1-Click Toggle) */
+    .master-compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      margin-bottom: 10px;
+    }
+    .m-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6.5px 9px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 110ms ease, color 110ms ease;
+    }
+    .m-row:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .m-row.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 550;
+    }
+    .m-row-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .m-row-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .m-row.selected .m-row-count { color: var(--accent); }
+
+    /* Quiet Legacy Drawer at Bottom of Master Pane */
+    .legacy-box {
+      margin-top: 12px;
+      border-top: 0.5px solid var(--hairline);
+      padding-top: 8px;
+    }
+    .legacy-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .legacy-toggle:hover { background: var(--bg-hover); color: var(--ink-secondary); }
+    .legacy-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 4px 4px;
+    }
+    .legacy-chip {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legacy-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Right Floating Pure White Paper Surface */
+    .detail-wrap {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      display: flex;
+      overflow: hidden;
+    }
+    .detail-paper {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Mini Relation Orbit Bar */
+    .mini-orbit-bar {
+      padding: 10px 20px;
+      border-bottom: 0.5px solid var(--hairline);
+      background: rgba(245, 246, 248, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .orbit-flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .orbit-pill {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+    .orbit-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .orbit-pill.current {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: default;
+    }
+    .orbit-pill.parent {
+      background: transparent;
+      color: var(--ink-tertiary);
+      cursor: default;
+    }
+    .orbit-pill.parent:hover { border-color: var(--hairline); color: var(--ink-tertiary); }
+    .orbit-arrow { color: var(--ink-muted); font-size: 11.5px; }
+
+    /* Right Dossier Content */
+    .dossier-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 42px;
+    }
+    .dossier-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .dossier-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dossier-title {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+    .dossier-meta {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ai-brief-card {
+      background: rgba(245, 246, 248, 0.68);
+      border: 0.5px solid var(--hairline);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+    }
+    .ai-brief-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+    .ai-brief-text {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      max-width: 66ch;
+      user-select: text;
+    }
+    .ai-key-points {
+      margin: 9px 0 0;
+      padding-left: 17px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+    }
+    .ai-key-points li { margin-bottom: 3px; }
+
+    .gentle-nudge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .section-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 8px;
+      padding: 0 2px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+    .inset-group {
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+    }
+    .doc-row {
+      padding: 12px 15px;
+      border-bottom: 0.5px solid var(--hairline);
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+    .doc-row:last-child { border-bottom: none; }
+    .doc-row:hover { background: var(--bg-hover); }
+    .doc-row.selected { background: var(--accent-soft); }
+    .doc-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .doc-title {
+      font-size: 13.5px;
+      font-weight: 550;
+      color: var(--ink-primary);
+    }
+    .doc-excerpt {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .reader-box {
+      margin-top: 14px;
+      padding: 20px 24px;
+      border-radius: 12px;
+      border: 0.5px solid var(--hairline);
+      background: var(--bg-paper);
+      box-shadow: var(--card-shadow);
+    }
+    .reader-prose {
+      max-width: 66ch;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      user-select: text;
+    }
+    .reader-prose.serif { font-family: var(--font-serif); }
+    .reader-prose p { margin: 0 0 1em; }
+
+    /* =====================================================================
+       VIEW 2: FOCUSED RELATION GRAPH (TheBrain + Apple HIG)
+       ===================================================================== */
+    .graph-stage {
+      flex: 1;
+      display: flex;
+      padding: 12px 14px;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .graph-canvas-paper {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .graph-crumb-bar {
+      height: 44px;
+      padding: 0 16px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .crumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+    .crumb-btn {
+      border: none;
+      background: transparent;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .crumb-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+    .crumb-btn.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .graph-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 12px 12px;
+    }
+    .graph-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .graph-layer-label {
+      position: absolute;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .g-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms ease, border-color 150ms ease;
+      text-align: left;
+      max-width: 210px;
+    }
+    .g-node:hover {
+      transform: translate(-50%, -52%);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px -8px rgba(0, 122, 255, 0.16);
+      z-index: 6;
+    }
+    .g-node.center {
+      max-width: 296px;
+      width: 282px;
+      padding: 16px 18px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 14px 36px -10px rgba(0, 122, 255, 0.18), 0 1px 3px rgba(15, 23, 42, 0.06);
+      z-index: 8;
+      cursor: pointer;
+    }
+    .g-node.center:hover { transform: translate(-50%, -50.8%); }
+    .g-node.parent-node { background: rgba(246, 247, 249, 0.92); cursor: default; }
+    .g-node.parent-node:hover { transform: translate(-50%, -50%); border-color: var(--hairline-strong); box-shadow: var(--card-shadow); }
+    .g-node.suggested {
+      border-style: dashed;
+      border-color: rgba(0, 122, 255, 0.45);
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .g-node-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .g-node.center .g-node-title { font-size: 16px; }
+    .g-node-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .g-center-foot {
+      margin-top: 11px;
+      padding-top: 9px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .g-edge-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      font-size: 10.5px;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .g-edge-pill.suggested {
+      pointer-events: auto;
+      cursor: pointer;
+      border-color: rgba(0, 122, 255, 0.35);
+      color: var(--accent);
+      background: #FFFFFF;
+    }
+    .g-edge-pill.suggested:hover { background: var(--accent-soft); }
+
+    .graph-preview-card {
+      width: 320px;
+      flex-shrink: 0;
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: width 160ms ease, opacity 140ms ease;
+    }
+    .graph-preview-card.hidden-by-assistant {
+      width: 0;
+      border-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      margin-left: -12px;
+    }
+    .preview-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .preview-foot {
+      padding: 12px 16px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      gap: 8px;
+      background: rgba(245, 246, 248, 0.45);
+    }
+
+    /* =====================================================================
+       QUIET TIDY DRAWER & MODALS
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(520px, 92vw);
+      height: 100%;
+      background: var(--bg-paper);
+      border-left: 0.5px solid var(--hairline-strong);
+      box-shadow: -12px 0 40px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-head {
+      height: 52px;
+      padding: 0 18px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .diff-box {
+      margin-top: 10px;
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .diff-head {
+      padding: 7px 11px;
+      background: var(--bg-code);
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-secondary);
+    }
+    .diff-lines {
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      background: var(--bg-paper);
+    }
+    .diff-del { background: var(--status-red-soft); color: var(--status-red); padding: 1px 6px; border-radius: 4px; margin-bottom: 2px; }
+    .diff-add { background: var(--status-green-soft); color: var(--status-green); padding: 1px 6px; border-radius: 4px; }
+    .diff-foot {
+      padding: 8px 11px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(245, 246, 248, 0.5);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.22);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-paper);
+      border-radius: 16px;
+      box-shadow: var(--modal-shadow);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+    .field-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 0.5px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      font-size: 13px;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: rgba(245, 246, 248, 0.5);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 90;
+    }
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast-undo {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, 0.28); }
+
+    @media (max-width: 820px) {
+      .master-pane { width: 224px; }
+      .graph-stage { flex-direction: column; }
+      .graph-preview-card { width: 100%; height: 38%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-root">
+    <!-- Single-Row Top Bar -->
+    <header id="top-bar" class="top-bar"></header>
+
+    <!-- Main Stage: Master-Detail Split (Cards/List + Live Dossier) OR Relation Graph -->
+    <div id="stage-body" class="stage-body"></div>
+  </div>
+
+  <!-- Quiet Tidy Drawer -->
+  <div id="tidy-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="顺手整理标签">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <div style="font-weight:600; font-size:14px">顺手整理</div>
+          <div style="font-size:11.5px; color:var(--ink-tertiary)">平时不打扰，需要时再合并相似旧标签</div>
+        </div>
+        <button id="btn-close-tidy" class="icon-btn" aria-label="关闭">✕</button>
+      </div>
+      <div id="tidy-drawer-body" class="dossier-scroll" style="padding:18px 20px 32px"></div>
+    </div>
+  </div>
+
+  <!-- New Topic Modal -->
+  <div id="modal-new-topic" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="新建活主题">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>新建一个主题</span>
+        <button class="icon-btn" id="btn-close-new-topic" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="new-topic-name">你想持续关注什么主题？</label>
+          <input id="new-topic-name" class="field-input" placeholder="例如：晚间复盘、电池热管理、表达清晰度" />
+        </div>
+        <div>
+          <label class="field-label" for="new-topic-domain">放在哪个领域下？</label>
+          <select id="new-topic-domain" class="field-input">
+            <option value="思考与习惯">思考与习惯</option>
+            <option value="车端与线束项目">车端与线束项目</option>
+            <option value="产品与工程">产品与工程</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="new-topic-desc">一句话说明（AI 会按这个方向帮你聚拢相关笔记）</label>
+          <input id="new-topic-desc" class="field-input" placeholder="可留空，AI 也可以根据你的已有笔记自动提炼" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="btn-cancel-new-topic">取消</button>
+        <button class="btn-primary" id="btn-submit-new-topic">创建主题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Relation Link Modal -->
+  <div id="modal-add-link" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="建立主题关联">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span id="add-link-title">建立主题关联</span>
+        <button class="icon-btn" id="btn-close-link" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="field-label" for="select-link-target">关联到哪个主题？</label>
+          <select id="select-link-target" class="field-input"></select>
+        </div>
+        <div>
+          <label class="field-label" for="input-link-reason">它们之间是什么关系？（选填）</label>
+          <input id="input-link-reason" class="field-input" placeholder="例如：共同影响、上游依赖、方法互补" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="btn-cancel-link">取消</button>
+        <button class="btn-primary" id="btn-confirm-link">建立连接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" class="toast-undo" style="display:none">撤销</button>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isEmbed = params.get('embed') === '1' || window.self !== window.top;
+
+      // =====================================================================
+      // LIVING TOPICS DATA
+      // =====================================================================
+      const INITIAL_TOPICS = [
+        {
+          id: '冲动控制',
+          name: '冲动控制',
+          domain: '思考与习惯',
+          pinned: false,
+          recent: true,
+          updatedLabel: '2 天前更新',
+          sources: ['Obsidian', '微信读书'],
+          aiSummary: '你关于冲动控制的思考已经收敛到两个核心抓手：冲突现场的“90 秒物理暂停”，以及避开晚间前额叶疲劳期做重要决定。',
+          aiPoints: [
+            '把“当下的情绪脉冲”和“要解决的具体事实”分开写，冲突烈度会明显下降。',
+            '高消耗工作日晚上自控力见底，凡涉及重大承诺或争执一律延后至次日上午。'
+          ],
+          children: ['90秒暂停法', '晚间决策偏差'],
+          relations: [
+            { target: '多虑', label: '情绪同源' },
+            { target: '独立自主', label: '底层支撑' },
+            { target: '读书', label: '理论来源' }
+          ],
+          suggestedRelations: [
+            { target: 'design', label: '共同主题：降低认知摩擦', reason: '你在两条脉络里都反复提到“用前置结构减少临场情绪消耗”。' }
+          ],
+          docs: [
+            { id: 'doc-ic-1', title: '冲突场景下的 90 秒情绪暂停与事实复盘法', source: 'Obsidian', date: '11 月 19 日', excerpt: '将“情绪冲动”与“需要解决的事实”拆开记录，避免在肾上腺素峰值期做出不可逆的语言或行为反应。' },
+            { id: 'doc-ic-2', title: '微信读书划线：前额叶疲劳与晚间决策偏差', source: '微信读书', date: '11 月 12 日', excerpt: '高消耗工作日结束后，自控力储备明显下降，重要决定应推迟至次日上午再拍板。' }
+          ],
+          aiDiscovered: [
+            { id: 'disc-ic-1', title: '2026-11-14 晚间复盘：为什么又陷入无意义争论', source: 'Obsidian', date: '11 月 14 日', reason: '这篇日记没有打标签，但记录了典型的“晚间情绪失控 → 事后复盘”过程。', adopted: false, dismissed: false },
+            { id: 'disc-ic-2', title: '《思考，快与慢》系统一劫持摘录', source: '微信读书', date: '11 月 08 日', reason: '划线段落直接解释了直觉冲动如何压过理性刹车。', adopted: false, dismissed: false }
+          ]
+        },
+        {
+          id: '多虑',
+          name: '多虑',
+          domain: '思考与习惯',
+          pinned: false,
+          recent: true,
+          updatedLabel: '5 天前更新',
+          sources: ['Obsidian', '微信读书'],
+          aiSummary: '你正在练习区分“有效的风险推演”与“消耗性的反刍多虑”：15 分钟内没有产出新信息或下一步行动的思考，就主动喊停。',
+          aiPoints: [
+            '把模糊担忧写成一句具体假设，并配上一个最小验证动作。',
+            '很多多虑其实源自对外部评价的过度预演，回到自身约束能迅速降温。'
+          ],
+          children: ['15分钟反刍边界'],
+          relations: [
+            { target: '冲动控制', label: '情绪同源' },
+            { target: '独立自主', label: '解药与锚点' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-dl-1', title: '区分“有效风险推演”与“消耗性多虑”的三条边界', source: 'Obsidian', date: '11 月 18 日', excerpt: '如果同一件事在 15 分钟内没有产生新的信息或行动项，它就是反刍而非思考。' }
+          ],
+          aiDiscovered: [
+            { id: 'disc-dl-1', title: '周日夜间的焦虑清单拆解', source: 'Obsidian', date: '11 月 10 日', reason: '全文围绕反复预演最坏结果展开，与本主题高度吻合。', adopted: false, dismissed: false }
+          ]
+        },
+        {
+          id: '独立自主',
+          name: '独立自主',
+          domain: '思考与习惯',
+          pinned: false,
+          recent: false,
+          updatedLabel: '9 天前更新',
+          sources: ['Obsidian'],
+          aiSummary: '核心在于建立自己的内部评估坐标系：在做重大选择前先写下真实约束与底线，再听取外界意见，避免被焦虑裹挟。',
+          aiPoints: [
+            '先定自己的硬约束，再收集外部参考，顺序颠倒就会陷入摇摆。'
+          ],
+          children: ['内部评估核对表'],
+          relations: [
+            { target: '多虑', label: '解药与锚点' },
+            { target: '冲动控制', label: '底层支撑' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-dlzz-1', title: '建立内部评估坐标系：重大选择的独立核对表', source: 'Obsidian', date: '11 月 14 日', excerpt: '先写下自己的真实约束和底线，再听取他人建议，避免被单点焦虑带偏。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: '读书',
+          name: '读书',
+          domain: '思考与习惯',
+          pinned: false,
+          recent: false,
+          updatedLabel: '8 天前更新',
+          sources: ['微信读书', 'Craft'],
+          aiSummary: '围绕认知偏差、决策框架与系统结构的跨书精读摘录，持续向“冲动控制”和“产品设计”输送底层概念。',
+          aiPoints: [
+            '把书里的概念和自己的具体场景挂钩，摘录才不会沉底。'
+          ],
+          children: ['《思考，快与慢》', '信息架构笔记'],
+          relations: [
+            { target: '冲动控制', label: '认知机制支撑' },
+            { target: 'design', label: '结构思维启发' },
+            { target: 'fsrs', label: '摘录转闪卡' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-bk-1', title: '《思考，快与慢》系统一与系统二摘录整合', source: '微信读书', date: '11 月 15 日', excerpt: '直觉判断擅长快速模式匹配，但在统计概率与低频工程风险评估中需要显式检查表纠偏。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: '线束',
+          name: '线束',
+          domain: '车端与线束项目',
+          pinned: true,
+          recent: true,
+          updatedLabel: '昨天更新',
+          sources: ['Craft', '飞书', 'Obsidian'],
+          aiSummary: '当前聚焦前舱主线束 V3 版本：重点排查湿区双壁波纹管过渡段与水箱下支架的 12mm 间隙，并核对 V2/V3 支架零件变更引起的装配顺序差异。',
+          aiPoints: [
+            '总成零件号已更新至 P/N 4012-8891-V3，湿区防护与高温区 150°C 涤纶胶带工艺已确认。',
+            '尚余 2 处卡扣干涉等待供应商二次回复。'
+          ],
+          children: ['前舱线束V3', '湿区防护工艺'],
+          relations: [
+            { target: 'eds', label: '上游原理与定义' },
+            { target: '前舱线束V3', label: '当前迭代专题' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-xs-1', title: '前舱主线束总成 P/N 4012-8891-V3 湿区防护核查', source: 'Craft', date: '11 月 22 日', excerpt: '湿区双壁波纹管过渡段需避让水箱下支架边缘，最小间隙不小于 12mm，现场支架暂记 V3。' },
+            { id: 'doc-xs-2', title: '飞书 EDS 评审纪要：主干分支包扎工艺确认', source: '飞书', date: '11 月 19 日', excerpt: '前舱高温区线束分支改用耐温 150°C 涤纶布基胶带，并与支架卡扣间距保持一致。' }
+          ],
+          aiDiscovered: [
+            { id: 'disc-xs-1', title: 'IMG_20261118_前舱线束标签.jpg（照片 OCR）', source: 'Craft', date: '11 月 18 日', reason: '图片 OCR 识别出“前舱主线束总成 P/N: 4012-8891-V3”，可直接归入本主题。', adopted: false, dismissed: false },
+            { id: 'disc-xs-2', title: '整车线束命名规则 V2.4', source: '飞书', date: '11 月 15 日', reason: '目前仅关联了 EDS，但正文核心规范属于线束命名体系。', adopted: false, dismissed: false }
+          ]
+        },
+        {
+          id: 'eds',
+          name: 'eds',
+          domain: '车端与线束项目',
+          pinned: true,
+          recent: true,
+          updatedLabel: '2 天前更新',
+          sources: ['飞书', 'Craft'],
+          aiSummary: '汇总了 EDS V3.1 到 V3.2 的 6 处熔断丝盒针脚定义变化，并直接关联到台架验证记录与前舱线束变更。',
+          aiPoints: [
+            '原理图变更已同步到接插件清单，待与 V3 实车试装记录闭环核对。'
+          ],
+          children: ['原理图 V3.2 变更'],
+          relations: [
+            { target: '线束', label: '物理载体' },
+            { target: '前舱线束V3', label: '本轮落地' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-eds-1', title: 'EDS 原理图 V3.2 变更对比与接插件清单', source: '飞书', date: '11 月 21 日', excerpt: '汇总 V3.1 至 V3.2 之间 6 处熔断丝盒针脚定义变化，并关联对应试制台架测试记录。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: '前舱线束V3',
+          name: '前舱线束V3',
+          domain: '车端与线束项目',
+          pinned: false,
+          recent: true,
+          updatedLabel: '昨天更新',
+          sources: ['Craft', '飞书'],
+          aiSummary: '第 4 轮试装问题追踪：聚焦 V3 支架兼容性与饰板方案补充，已关联现场实拍照片与 OCR 铭牌。',
+          aiPoints: [
+            '顺序差异初步判断源于 V2 → V3 零件切换而非现场误装。'
+          ],
+          children: ['试装第 4 轮追踪'],
+          relations: [
+            { target: '线束', label: '所属主线' },
+            { target: 'eds', label: '电气依据' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-v3-1', title: 'V3 支架试装问题追踪表（第 4 轮）', source: 'Craft', date: '11 月 22 日', excerpt: '剩余 2 项卡扣干涉待供应商确认，已关联现场照片与 OCR 铭牌记录。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: 'hub-search',
+          name: 'hub-search',
+          domain: '产品与工程',
+          pinned: true,
+          recent: true,
+          updatedLabel: '今天更新',
+          sources: ['Obsidian', 'Craft'],
+          aiSummary: '围绕“统一本地知识工作台”展开：左侧卡片/列表直接连刷、右侧实时呈现活专题与迷你关系轨道，彻底消除二级页面往返跳转。',
+          aiPoints: [
+            '高频筛选留在搜索与 ⌘K，独立标签页专注于主题聚拢与关系发现。',
+            '所有本地文件写回先展示变动预览并保留一键撤销。'
+          ],
+          children: ['本地 FTS5 检索', '显式写回安全'],
+          relations: [
+            { target: 'design', label: '视觉与交互准则' },
+            { target: 'sqlite', label: '底层引擎' },
+            { target: 'fsrs', label: '记忆复习模块' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-hs-1', title: 'SQLite FTS5 中文分词与 9ms 增量检索基准', source: 'Obsidian', date: '11 月 20 日', excerpt: '在 3,223 条多源文档下保持 9ms 内首屏命中返回，同时保留片段高亮偏移量。' },
+            { id: 'doc-hs-2', title: '标签写回保护机制：SHA-256 校验与条件式撤销', source: 'Obsidian', date: '11 月 18 日', excerpt: '修改本地 Markdown 前先展示结构化 Diff 预览并核对文件摘要，写回后可会话内撤销。' }
+          ],
+          aiDiscovered: [
+            { id: 'disc-hs-1', title: '桌面工作台三栏守恒与助手停靠规范', source: 'Craft', date: '11 月 21 日', reason: '讨论 Hub 侧栏自动收折与高保真模块切换，未手动打标。', adopted: false, dismissed: false }
+          ]
+        },
+        {
+          id: 'design',
+          name: 'design',
+          domain: '产品与工程',
+          pinned: true,
+          recent: true,
+          updatedLabel: '今天更新',
+          sources: ['Craft', 'Obsidian'],
+          aiSummary: 'Base White 基准版美学共识：用极轻的灰白纵深取代 1px 方框切割，Apple 负责材质，Craft 负责纸面，Notion 负责减法，Claude 负责阅读，Codex 负责透明控制。',
+          aiPoints: [
+            '90% 以上保持纯白与中性灰阶，炭黑主操作 + 克制系统蓝聚焦。',
+            '左侧直接支持卡片与列表切换，避免点击卡片跳二级页面打断心流。'
+          ],
+          children: ['Base White 标准', '65ch 阅读节奏'],
+          relations: [
+            { target: 'hub-search', label: '核心落地产品' },
+            { target: '读书', label: '信息架构启发' }
+          ],
+          suggestedRelations: [
+            { target: '冲动控制', label: '共同主题：降低认知摩擦', reason: '两处笔记都强调通过界面/环境的清晰结构减少人的消耗。' }
+          ],
+          docs: [
+            { id: 'doc-des-1', title: 'Hub 桌面端设计美学标准与边界（Base White 基准版）', source: 'Craft', date: '11 月 23 日', excerpt: '先锁定单一基础白色主题，将空间层级、排版呼吸感、交互减法与工程控制力打磨到位。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: 'sqlite',
+          name: 'sqlite',
+          domain: '产品与工程',
+          pinned: true,
+          recent: false,
+          updatedLabel: '3 天前更新',
+          sources: ['Obsidian'],
+          aiSummary: '记录本地 SQLite WAL 模式并发调优、busy_timeout 配置与增量索引迁移实践。',
+          aiPoints: [
+            '单写连接池配合 WAL 模式可消除刷新期间的偶发锁冲突。'
+          ],
+          children: ['WAL 并发调优'],
+          relations: [
+            { target: 'hub-search', label: '检索与存储底座' },
+            { target: 'fsrs', label: '复习状态持久化' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-sql-1', title: 'SQLite WAL 模式在多窗口读写下的锁竞争排查', source: 'Obsidian', date: '11 月 15 日', excerpt: '开启 busy_timeout 与单写连接池后，索引刷新过程稳定无报错。' }
+          ],
+          aiDiscovered: []
+        },
+        {
+          id: 'fsrs',
+          name: 'fsrs',
+          domain: '产品与工程',
+          pinned: true,
+          recent: false,
+          updatedLabel: '7 天前更新',
+          sources: ['Obsidian'],
+          aiSummary: '探索间隔重复与制卡质量：将高遗忘长卡拆为两张原子卡后，7 天留存率从 62% 提升至 88%。',
+          aiPoints: [
+            '制卡颗粒度比算法微调更能决定复习体验。'
+          ],
+          children: ['高遗忘卡拆分'],
+          relations: [
+            { target: 'hub-search', label: '闪卡模块' },
+            { target: '读书', label: '知识沉淀链路' }
+          ],
+          suggestedRelations: [],
+          docs: [
+            { id: 'doc-fsrs-1', title: 'FSRS 稳定性参数与高遗忘卡原子拆分实验', source: 'Obsidian', date: '11 月 16 日', excerpt: '把包含多条件判断的长卡拆成两张原子卡后，7 天留存率显著提升。' }
+          ],
+          aiDiscovered: []
+        }
+      ];
+
+      const INITIAL_TIDY = [
+        {
+          id: 'td-1',
+          topicId: 'hub-search',
+          title: '合并相似标签 #hub_search → #hub-search',
+          desc: '看起来只是下划线和短横线的差别，涉及 Obsidian 与 Craft 共 14 篇笔记。',
+          count: 14,
+          sha256: 'e3b0c442...9a4f',
+          fileHint: 'Obsidian/Hub/FTS5索引调优.md 等 14 篇',
+          delLine: '- tags: [hub_search, sqlite]',
+          addLine: '+ tags: [hub-search, sqlite]',
+          applied: false
+        },
+        {
+          id: 'td-2',
+          topicId: '冲动控制',
+          title: '把 #冲动行为 归入 #冲动控制',
+          desc: '这篇复盘的内容和「冲动控制」讲的是同一件事，合并后能直接聚在一起看。',
+          count: 1,
+          sha256: '7f83b165...2c18',
+          fileHint: 'Obsidian/复盘/2026-10-29-情绪记录.md',
+          delLine: '- #冲动行为',
+          addLine: '+ #冲动控制',
+          applied: false
+        },
+        {
+          id: 'td-3',
+          topicId: '多虑',
+          title: '拆开粘连在一起的 #多虑#自卑',
+          desc: '两个词中间漏了空格导致连成了一个标签，拆开后各自归位。',
+          count: 1,
+          sha256: '4a91d20e...8d04',
+          fileHint: 'Obsidian/复盘/2026-11-04-自我对话.md',
+          delLine: '- #多虑#自卑',
+          addLine: '+ #多虑 #自卑',
+          applied: false
+        }
+      ];
+
+      const AUTO_FILTERED_ARTIFACTS = [
+        { token: '^35224609-193-376', why: 'Obsidian 块定位符' },
+        { token: '^c424b3', why: 'Obsidian 块定位符' },
+        { token: '+BEGIN_NOTE<br>', why: '笔记排版语法标记' },
+        { token: '+BEGIN_IMPORTANT', why: '笔记排版语法标记' },
+        { token: '+BEGIN_TIP<br>', why: '笔记排版语法标记' },
+        { token: '\\\\认知和行为习惯/...', why: '转义路径残片' }
+      ];
+
+      const LEGACY_SMALL_TAGS = [
+        { name: '电脑', count: 21 },
+        { name: '结构学', count: 3 },
+        { name: '低精力', count: 1 },
+        { name: '低能量', count: 1 },
+        { name: '动力不足', count: 1 },
+        { name: '保护主义', count: 1 },
+        { name: '处世哲学', count: 1 },
+        { name: '囤积', count: 1 },
+        { name: '反思', count: 1 },
+        { name: '反馈循环', count: 1 }
+      ];
+
+      // =====================================================================
+      // STATE: Single-Level Master-Detail (Cards/List) + Relation Graph
+      // =====================================================================
+      const state = {
+        viewMode: 'split',          // 'split' (Master-Detail, zero page jump) | 'graph' (Relation Canvas)
+        masterStyle: 'cards',       // 'cards' (Rich Mini Cards, default) | 'list' (Compact Rows)
+        masterFilter: 'all',        // 'all' | 'pinned' | 'discovered'
+        masterCollapsed: false,
+        assistantDocked: false,
+        search: '',
+        activeTopicId: '冲动控制',
+        trail: ['冲动控制'],
+        selectedDocId: 'doc-ic-1',
+        serifReading: false,
+        legacyExpanded: false,
+        showSuggestedEdges: true,
+        tidyOpen: false,
+        expandedDiffId: null,
+        filteredExpanded: false,
+        refreshingBrief: false,
+
+        topics: INITIAL_TOPICS.map(t => ({
+          ...t,
+          aiPoints: [...t.aiPoints],
+          children: [...t.children],
+          relations: t.relations.map(r => ({ ...r })),
+          suggestedRelations: t.suggestedRelations.map(r => ({ ...r })),
+          docs: t.docs.map(d => ({ ...d })),
+          aiDiscovered: t.aiDiscovered.map(d => ({ ...d }))
+        })),
+        tidy: INITIAL_TIDY.map(x => ({ ...x }))
+      };
+
+      // =====================================================================
+      // HELPERS & HOST SYNC
+      // =====================================================================
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function getTopic(id) {
+        return state.topics.find(t => t.id === id) || state.topics[0];
+      }
+      function pendingTidyCount() {
+        return state.tidy.filter(t => !t.applied).length;
+      }
+      function postToHost(payload) {
+        if (window.self !== window.top) {
+          try { window.parent.postMessage(payload, '*'); } catch (_) {}
+        }
+      }
+      function syncHostMeta() {
+        postToHost({
+          type: 'hub-tags-state',
+          pendingCount: pendingTidyCount(),
+          pinnedTags: state.topics.filter(t => t.pinned).map(t => t.name)
+        });
+      }
+
+      let toastTimer = null;
+      let toastUndoFn = null;
+      function showToast(msg, onUndo) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        const btn = document.getElementById('toast-undo');
+        toastUndoFn = onUndo || null;
+        btn.style.display = onUndo ? 'inline-block' : 'none';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), onUndo ? 5000 : 2600);
+      }
+      document.getElementById('toast-undo').addEventListener('click', () => {
+        if (typeof toastUndoFn === 'function') {
+          const fn = toastUndoFn;
+          toastUndoFn = null;
+          document.getElementById('toast').classList.remove('show');
+          fn();
+        }
+      });
+
+      function selectTopic(id, { switchToSplit = false } = {}) {
+        const t = state.topics.find(x => x.id === id);
+        if (!t) return;
+        state.activeTopicId = t.id;
+        state.selectedDocId = t.docs[0]?.id || null;
+        if (state.trail[state.trail.length - 1] !== t.id) {
+          state.trail = [...state.trail.slice(-5), t.id];
+        }
+        if (switchToSplit) state.viewMode = 'split';
+        renderAll();
+      }
+
+      function togglePin(id) {
+        const t = getTopic(id);
+        if (!t) return;
+        t.pinned = !t.pinned;
+        syncHostMeta();
+        renderAll();
+        showToast(t.pinned ? `已将「${t.name}」置顶` : `已取消置顶「${t.name}」`);
+      }
+
+      function askAssistantForTopic(topic) {
+        const total = topic.docs.length + topic.aiDiscovered.filter(d => d.adopted).length;
+        postToHost({
+          type: 'hub-tags-ask-assistant',
+          tag: topic.name,
+          domain: topic.domain,
+          sources: topic.sources,
+          relations: (topic.relations || []).map(r => r.target),
+          definition: topic.aiSummary,
+          count: total,
+          docs: topic.docs
+        });
+        showToast(`已将「${topic.name}」主题上下文挂载至 Hub 助手`);
+      }
+
+      function getFilteredTopics() {
+        const q = state.search.trim().toLowerCase();
+        return state.topics.filter(t => {
+          if (q && !t.name.toLowerCase().includes(q) && !t.aiSummary.toLowerCase().includes(q) && !t.domain.toLowerCase().includes(q)) return false;
+          if (state.masterFilter === 'pinned' && !t.pinned) return false;
+          if (state.masterFilter === 'discovered' && !t.aiDiscovered.some(d => !d.adopted && !d.dismissed)) return false;
+          return true;
+        });
+      }
+
+      // =====================================================================
+      // TOP BAR (Always clean, single row)
+      // =====================================================================
+      function renderTopBar() {
+        const bar = document.getElementById('top-bar');
+        const pending = pendingTidyCount();
+
+        bar.innerHTML = `
+          ${state.viewMode === 'split' ? `
+            <button id="btn-toggle-master" class="icon-btn ${state.masterCollapsed ? '' : 'active'}" title="${state.masterCollapsed ? '展开主题栏' : '收起主题栏'}" aria-label="切换主题栏">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+            </button>
+          ` : ''}
+
+          <div class="mode-switch" role="tablist" aria-label="视角切换">
+            <button class="mode-btn ${state.viewMode === 'split' ? 'active' : ''}" data-mode="split" role="tab" aria-selected="${state.viewMode === 'split'}">
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+              <span>主题浏览</span>
+            </button>
+            <button class="mode-btn ${state.viewMode === 'graph' ? 'active' : ''}" data-mode="graph" role="tab" aria-selected="${state.viewMode === 'graph'}">
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M9.5 10.2 6.6 7.4M14.5 10.2l2.9-2.8M9.5 13.8l-2.9 2.8M14.5 13.8l2.9 2.8"/></svg>
+              <span>关系视角</span>
+            </button>
+          </div>
+
+          <label class="search-pill">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="var(--ink-tertiary)" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="input-search" value="${esc(state.search)}" placeholder="找一个主题或想法…" aria-label="查找主题" />
+          </label>
+
+          <div class="spacer"></div>
+
+          <button id="btn-open-tidy" class="btn-ghost" title="合并相似旧标签或查看自动过滤记录">
+            ${pending > 0 ? `<span class="dot-blue"></span><span>整理</span><span class="mono" style="font-size:11.5px; color:var(--accent)">${pending}</span>` : `<span>整理</span>`}
+          </button>
+          <button id="btn-new-topic" class="btn-primary">+ 新建主题</button>
+        `;
+
+        document.getElementById('btn-toggle-master')?.addEventListener('click', () => {
+          state.masterCollapsed = !state.masterCollapsed;
+          renderAll();
+        });
+        bar.querySelectorAll('[data-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.viewMode = btn.dataset.mode;
+            renderAll();
+          });
+        });
+        document.getElementById('input-search').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          const hits = getFilteredTopics();
+          if (hits.length && !hits.some(t => t.id === state.activeTopicId)) {
+            state.activeTopicId = hits[0].id;
+            state.selectedDocId = hits[0].docs[0]?.id || null;
+          }
+          renderStage();
+        });
+        document.getElementById('btn-open-tidy').addEventListener('click', () => { state.tidyOpen = true; renderTidyDrawer(); });
+        document.getElementById('btn-new-topic').addEventListener('click', openNewTopicModal);
+      }
+
+      // =====================================================================
+      // VIEW 1: MASTER-DETAIL SPLIT (Left Cards OR List + Right Live Paper)
+      // =====================================================================
+      function renderSplitStage(root) {
+        const filtered = getFilteredTopics();
+        const topic = getTopic(state.activeTopicId);
+        const domains = ['思考与习惯', '车端与线束项目', '产品与工程'];
+        const discoveredCount = state.topics.filter(t => t.aiDiscovered.some(d => !d.adopted && !d.dismissed)).length;
+        const isCollapsed = state.masterCollapsed || state.assistantDocked;
+
+        const pendingDisc = topic.aiDiscovered.filter(d => !d.adopted && !d.dismissed);
+        const adoptedDocs = topic.aiDiscovered.filter(d => d.adopted).map(d => ({
+          id: d.id, title: d.title, source: d.source, date: d.date, excerpt: d.reason, newlyAdopted: true
+        }));
+        const allDocs = [...adoptedDocs, ...topic.docs];
+        const activeDoc = allDocs.find(d => d.id === state.selectedDocId) || allDocs[0] || null;
+        const relatedTidy = state.tidy.find(x => !x.applied && x.topicId === topic.id);
+
+        root.innerHTML = `
+          <div class="split-stage">
+            <!-- Left Master Pane: Supports BOTH Cards (Default) & Compact List with ZERO duplication -->
+            <aside class="master-pane ${state.masterStyle === 'list' ? 'compact-width' : ''} ${isCollapsed ? 'collapsed' : ''}" aria-label="主题列表">
+              <div class="master-head">
+                <div class="mini-pills">
+                  <button class="mini-pill ${state.masterFilter === 'all' ? 'active' : ''}" data-mfilter="all">全部</button>
+                  <button class="mini-pill ${state.masterFilter === 'pinned' ? 'active' : ''}" data-mfilter="pinned">置顶</button>
+                  <button class="mini-pill ${state.masterFilter === 'discovered' ? 'active' : ''}" data-mfilter="discovered">新发现${discoveredCount ? ` ${discoveredCount}` : ''}</button>
+                </div>
+                <div class="density-toggle" role="group" aria-label="左侧展示形态">
+                  <button class="density-btn ${state.masterStyle === 'cards' ? 'active' : ''}" data-mstyle="cards" title="卡片视图（含 AI 摘要）" aria-label="卡片视图">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg>
+                  </button>
+                  <button class="density-btn ${state.masterStyle === 'list' ? 'active' : ''}" data-mstyle="list" title="紧凑列表视图" aria-label="紧凑列表视图">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="master-scroll">
+                ${domains.map(dom => {
+                  const items = filtered.filter(t => t.domain === dom);
+                  if (!items.length) return '';
+                  return `
+                    <div class="master-group-label">
+                      <span>${esc(dom)}</span>
+                      <span class="mono" style="opacity:.7">${items.length}</span>
+                    </div>
+                    ${state.masterStyle === 'cards' ? `
+                      <div class="master-card-list">
+                        ${items.map(t => {
+                          const total = t.docs.length + t.aiDiscovered.filter(d => d.adopted).length;
+                          const newFound = t.aiDiscovered.filter(d => !d.adopted && !d.dismissed).length;
+                          const relNames = t.relations.slice(0, 2).map(r => r.target).join(' · ');
+                          return `
+                            <button class="m-card ${t.id === topic.id ? 'selected' : ''}" data-pick-topic="${esc(t.id)}">
+                              <div class="m-card-top">
+                                <span class="m-card-title">
+                                  <span>${esc(t.name)}</span>
+                                  ${t.pinned ? `<span style="font-size:11px; color:var(--accent)" title="已置顶">★</span>` : ''}
+                                </span>
+                                <span class="mono" style="font-size:11.5px; color:${t.id === topic.id ? 'var(--accent)' : 'var(--ink-tertiary)'}">${total}</span>
+                              </div>
+                              <div class="m-card-brief">${esc(t.aiSummary)}</div>
+                              <div class="m-card-foot">
+                                <span class="m-card-rel">${relNames ? `↔ ${esc(relNames)}` : esc(t.updatedLabel)}</span>
+                                ${newFound > 0 ? `<span style="color:var(--accent); font-weight:500; flex-shrink:0">+${newFound} 相关</span>` : `<span style="flex-shrink:0">${esc(t.sources[0])}</span>`}
+                              </div>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : `
+                      <div class="master-compact-list">
+                        ${items.map(t => {
+                          const total = t.docs.length + t.aiDiscovered.filter(d => d.adopted).length;
+                          const hasNew = t.aiDiscovered.some(d => !d.adopted && !d.dismissed);
+                          return `
+                            <button class="m-row ${t.id === topic.id ? 'selected' : ''}" data-pick-topic="${esc(t.id)}">
+                              <span class="m-row-name">${esc(t.name)}${t.pinned ? ` <span style="font-size:10.5px; opacity:.7">★</span>` : ''}</span>
+                              ${hasNew ? `<span class="dot-blue" title="AI 发现相关内容"></span>` : ''}
+                              <span class="m-row-count">${total}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    `}
+                  `;
+                }).join('')}
+
+                ${!filtered.length ? `<div style="padding:28px 10px; text-align:center; font-size:12.5px; color:var(--ink-tertiary)">没有匹配的主题</div>` : ''}
+
+                <!-- Quiet Legacy Tags Accordion -->
+                <div class="legacy-box">
+                  <button class="legacy-toggle" id="btn-toggle-legacy">
+                    <span>零散旧标签</span>
+                    <span class="mono">${state.legacyExpanded ? '收起 ▴' : `${LEGACY_SMALL_TAGS.length} ▾`}</span>
+                  </button>
+                  ${state.legacyExpanded ? `
+                    <div class="legacy-chips">
+                      ${LEGACY_SMALL_TAGS.map(lt => `
+                        <button class="legacy-chip" data-legacy-search="${esc(lt.name)}" title="在全局搜索中打开 #${esc(lt.name)}">#${esc(lt.name)} <span class="mono" style="opacity:.65">${lt.count}</span></button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Detail Floating Paper (Updates instantly on click or ↑↓, zero page jump!) -->
+            <main class="detail-wrap">
+              <div class="detail-paper">
+                <!-- Mini Relation Orbit Strip -->
+                <div class="mini-orbit-bar">
+                  <div class="orbit-flow">
+                    <span class="orbit-pill parent">${esc(topic.domain)}</span>
+                    <span class="orbit-arrow">›</span>
+                    <span class="orbit-pill current">${esc(topic.name)}</span>
+                    <span class="orbit-arrow">↔</span>
+                    ${topic.relations.map(r => `
+                      <button class="orbit-pill" data-orbit-jump="${esc(r.target)}" title="点击立即切换至「${esc(r.target)}」">
+                        <span>${esc(r.target)}</span>
+                        <span style="color:var(--ink-muted); font-size:11px">· ${esc(r.label)}</span>
+                      </button>
+                    `).join('')}
+                    <button class="orbit-pill" id="btn-orbit-add-link" style="border-style:dashed; color:var(--ink-tertiary)">+ 连线</button>
+                  </div>
+                  <button class="btn-link" id="btn-expand-graph">关系视角 ⤢</button>
+                </div>
+
+                <!-- Live Topic Dossier -->
+                <div class="dossier-scroll">
+                  <div class="dossier-inner">
+                    <div class="dossier-head">
+                      <div>
+                        <h1 class="dossier-title">${esc(topic.name)}</h1>
+                        <div class="dossier-meta">
+                          <span>${esc(topic.domain)}</span>
+                          <span>·</span>
+                          <span><span class="mono">${allDocs.length}</span> 篇已归入</span>
+                          <span>·</span>
+                          <span>${esc(topic.sources.join(' / '))}</span>
+                          <span>·</span>
+                          <span>${esc(topic.updatedLabel)}</span>
+                        </div>
+                      </div>
+                      <div style="display:flex; gap:6px; flex-shrink:0">
+                        <button class="btn-ghost ${topic.pinned ? 'active' : ''}" id="btn-det-pin" style="height:28px; font-size:12px">${topic.pinned ? '★ 已置顶' : '☆ 置顶'}</button>
+                        <button class="btn-ghost" id="btn-det-search" style="height:28px; font-size:12px">在搜索中看</button>
+                        <button class="btn-primary" id="btn-det-ask" style="height:28px; font-size:12px">问助手</button>
+                      </div>
+                    </div>
+
+                    <div class="ai-brief-card">
+                      <div class="ai-brief-head">
+                        <span style="font-weight:500; color:var(--ink-secondary)">✦ AI 主题综述 · 随你的笔记自动更新</span>
+                        <button class="btn-link" id="btn-refresh-brief" style="font-size:12px">${state.refreshingBrief ? '提炼中…' : '重新提炼'}</button>
+                      </div>
+                      <div class="ai-brief-text">${esc(topic.aiSummary)}</div>
+                      ${topic.aiPoints.length ? `
+                        <ul class="ai-key-points">
+                          ${topic.aiPoints.map(pt => `<li>${esc(pt)}</li>`).join('')}
+                        </ul>
+                      ` : ''}
+                    </div>
+
+                    ${relatedTidy ? `
+                      <div class="gentle-nudge">
+                        <span>发现一条相似旧标签：<strong>${esc(relatedTidy.title)}</strong>，要顺手合进来吗？</span>
+                        <button class="btn-link" data-open-tidy-item="${esc(relatedTidy.id)}" style="flex-shrink:0">查看变动 →</button>
+                      </div>
+                    ` : ''}
+
+                    ${pendingDisc.length ? `
+                      <div class="section-cap">
+                        <span style="color:var(--accent)">✦ AI 发现的相关笔记（未手工打标）</span>
+                        <span class="mono">${pendingDisc.length} 篇</span>
+                      </div>
+                      <div class="inset-group">
+                        ${pendingDisc.map(d => `
+                          <div class="doc-row" style="cursor:default">
+                            <div class="doc-row-head">
+                              <span class="doc-title">${esc(d.title)}</span>
+                              <span class="mono" style="font-size:11.5px; color:var(--ink-tertiary)">${esc(d.source)} · ${esc(d.date)}</span>
+                            </div>
+                            <div class="doc-excerpt" style="margin-bottom:9px">${esc(d.reason)}</div>
+                            <div style="display:flex; gap:6px">
+                              <button class="btn-primary" data-adopt-disc="${esc(d.id)}" style="height:26px; font-size:12px; padding:0 11px">收进本主题</button>
+                              <button class="btn-ghost" data-dismiss-disc="${esc(d.id)}" style="height:26px; font-size:12px; padding:0 10px">不相关</button>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+
+                    <div class="section-cap">
+                      <span>已归入本主题的笔记</span>
+                      <span class="mono">${allDocs.length} 篇</span>
+                    </div>
+                    <div class="inset-group">
+                      ${allDocs.length ? allDocs.map(doc => `
+                        <div class="doc-row ${activeDoc && activeDoc.id === doc.id ? 'selected' : ''}" data-pick-doc="${esc(doc.id)}">
+                          <div class="doc-row-head">
+                            <span class="doc-title">${esc(doc.title)}${doc.newlyAdopted ? ` <span style="font-size:11px; color:var(--status-green); font-weight:500">· 新收进</span>` : ''}</span>
+                            <span class="mono" style="font-size:11.5px; color:var(--ink-tertiary); flex-shrink:0">${esc(doc.source)} · ${esc(doc.date)}</span>
+                          </div>
+                          <div class="doc-excerpt">${esc(doc.excerpt)}</div>
+                        </div>
+                      `).join('') : `<div style="padding:24px; text-align:center; color:var(--ink-tertiary); font-size:13px">暂无笔记，可点右上角「在搜索中看」或等 AI 发现相关内容</div>`}
+                    </div>
+
+                    ${activeDoc ? `
+                      <div class="reader-box">
+                        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:10px; border-bottom:0.5px solid var(--hairline)">
+                          <div>
+                            <div style="font-size:15px; font-weight:600">${esc(activeDoc.title)}</div>
+                            <div class="mono" style="font-size:11.5px; color:var(--ink-tertiary); margin-top:2px">${esc(activeDoc.source)} · ${esc(activeDoc.date)}</div>
+                          </div>
+                          <div style="display:flex; gap:6px; align-items:center">
+                            <button class="btn-ghost ${state.serifReading ? 'active' : ''}" id="btn-toggle-serif" style="height:26px; font-size:11.5px">衬线阅读</button>
+                            <button class="btn-link" id="btn-open-doc-host">定位原文 ↗</button>
+                          </div>
+                        </div>
+                        <div class="reader-prose ${state.serifReading ? 'serif' : ''}">
+                          <p>${esc(activeDoc.excerpt)}</p>
+                          <p style="color:var(--ink-secondary)">这篇记录已与「${esc(topic.name)}」主题脉络自动关联。你可以直接按 ↑↓ 键或在左侧点击卡片瞬间切换主题，无需往返二级页面。</p>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </main>
+          </div>
+        `;
+
+        // Left pane events
+        root.querySelectorAll('[data-mfilter]').forEach(btn => {
+          btn.addEventListener('click', () => { state.masterFilter = btn.dataset.mfilter; renderStage(); });
+        });
+        root.querySelectorAll('[data-mstyle]').forEach(btn => {
+          btn.addEventListener('click', () => { state.masterStyle = btn.dataset.mstyle; renderStage(); });
+        });
+        root.querySelectorAll('[data-pick-topic]').forEach(btn => {
+          btn.addEventListener('click', () => selectTopic(btn.dataset.pickTopic));
+        });
+        document.getElementById('btn-toggle-legacy')?.addEventListener('click', () => {
+          state.legacyExpanded = !state.legacyExpanded;
+          renderStage();
+        });
+        root.querySelectorAll('[data-legacy-search]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            postToHost({ type: 'hub-tags-open-search', tag: btn.dataset.legacySearch });
+            showToast(`已在全局搜索中打开 #${btn.dataset.legacySearch}`);
+          });
+        });
+
+        // Right paper events
+        root.querySelectorAll('[data-orbit-jump]').forEach(btn => {
+          btn.addEventListener('click', () => selectTopic(btn.dataset.orbitJump));
+        });
+        document.getElementById('btn-orbit-add-link')?.addEventListener('click', () => openAddLinkModal(topic.id));
+        document.getElementById('btn-expand-graph')?.addEventListener('click', () => {
+          state.viewMode = 'graph';
+          renderAll();
+        });
+        document.getElementById('btn-det-pin')?.addEventListener('click', () => togglePin(topic.id));
+        document.getElementById('btn-det-search')?.addEventListener('click', () => {
+          postToHost({ type: 'hub-tags-open-search', tag: topic.name });
+          showToast(`已在全局搜索中打开 #${topic.name}`);
+        });
+        document.getElementById('btn-det-ask')?.addEventListener('click', () => askAssistantForTopic(topic));
+        document.getElementById('btn-refresh-brief')?.addEventListener('click', () => {
+          if (state.refreshingBrief) return;
+          state.refreshingBrief = true;
+          renderStage();
+          setTimeout(() => {
+            state.refreshingBrief = false;
+            topic.updatedLabel = '刚刚更新';
+            renderStage();
+            showToast(`已结合最新笔记重新提炼「${topic.name}」综述`);
+          }, 550);
+        });
+        root.querySelector('[data-open-tidy-item]')?.addEventListener('click', (e) => {
+          state.tidyOpen = true;
+          state.expandedDiffId = e.currentTarget.dataset.openTidyItem;
+          renderTidyDrawer();
+        });
+        root.querySelectorAll('[data-adopt-disc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = topic.aiDiscovered.find(d => d.id === btn.dataset.adoptDisc);
+            if (!item) return;
+            item.adopted = true;
+            renderAll();
+            showToast(`已将「${item.title}」收进「${topic.name}」`, () => { item.adopted = false; renderAll(); });
+          });
+        });
+        root.querySelectorAll('[data-dismiss-disc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = topic.aiDiscovered.find(d => d.id === btn.dataset.dismissDisc);
+            if (!item) return;
+            item.dismissed = true;
+            renderAll();
+            showToast('已标记为不相关，不再推荐到本主题', () => { item.dismissed = false; renderAll(); });
+          });
+        });
+        root.querySelectorAll('[data-pick-doc]').forEach(row => {
+          row.addEventListener('click', () => { state.selectedDocId = row.dataset.pickDoc; renderStage(); });
+        });
+        document.getElementById('btn-toggle-serif')?.addEventListener('click', () => {
+          state.serifReading = !state.serifReading;
+          renderStage();
+        });
+        document.getElementById('btn-open-doc-host')?.addEventListener('click', () => {
+          postToHost({ type: 'hub-tags-open-search', tag: topic.name, query: activeDoc ? activeDoc.title.slice(0, 6) : '' });
+          showToast('已在主工作台定位原文');
+        });
+      }
+
+      // =====================================================================
+      // VIEW 2: FOCUSED RELATION GRAPH (TheBrain + Apple HIG)
+      // =====================================================================
+      function renderGraphStage(root) {
+        const center = getTopic(state.activeTopicId);
+        const totalDocs = center.docs.length + center.aiDiscovered.filter(d => d.adopted).length;
+        const newFound = center.aiDiscovered.filter(d => !d.adopted && !d.dismissed).length;
+
+        const peers = center.relations
+          .map(r => ({ ...r, topic: state.topics.find(t => t.id === r.target) }))
+          .filter(r => r.topic);
+        const suggested = state.showSuggestedEdges
+          ? (center.suggestedRelations || []).map(r => ({ ...r, topic: state.topics.find(t => t.id === r.target) })).filter(r => r.topic)
+          : [];
+        const allPeers = [
+          ...peers.map(p => ({ ...p, suggested: false })),
+          ...suggested.map(s => ({ ...s, suggested: true }))
+        ];
+
+        const cx = 50, cy = 48;
+        const parentPos = { x: 50, y: 14 };
+        const leftPeers = [], rightPeers = [];
+        allPeers.forEach((p, idx) => (idx % 2 === 0 ? leftPeers : rightPeers).push(p));
+
+        function sideY(arr) {
+          if (arr.length === 1) return [48];
+          if (arr.length === 2) return [36, 62];
+          return [29, 48, 67];
+        }
+        const leftYs = sideY(leftPeers), rightYs = sideY(rightPeers);
+        const peerNodes = [
+          ...leftPeers.map((p, i) => ({ ...p, x: 18, y: leftYs[i] || 48 })),
+          ...rightPeers.map((p, i) => ({ ...p, x: 82, y: rightYs[i] || 48 }))
+        ];
+
+        const childItems = center.children.slice(0, 3);
+        const childXs = childItems.length === 1 ? [50] : childItems.length === 2 ? [36, 64] : [26, 50, 74];
+        const childNodes = childItems.map((name, i) => ({ name, x: childXs[i], y: 84 }));
+
+        const svgPaths = [];
+        svgPaths.push(`<path d="M ${parentPos.x} ${parentPos.y} C ${parentPos.x} ${(parentPos.y + cy) / 2}, ${cx} ${(parentPos.y + cy) / 2}, ${cx} ${cy}" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="0.22" />`);
+        peerNodes.forEach(p => {
+          const midX = (cx + p.x) / 2;
+          svgPaths.push(`<path d="M ${cx} ${cy} C ${midX} ${cy}, ${midX} ${p.y}, ${p.x} ${p.y}" fill="none" stroke="${p.suggested ? 'rgba(0,122,255,0.45)' : 'rgba(15,23,42,0.18)'}" stroke-width="${p.suggested ? '0.26' : '0.24'}" ${p.suggested ? 'stroke-dasharray="1.1 0.9"' : ''} />`);
+        });
+        childNodes.forEach(c => {
+          const midY = (cy + c.y) / 2;
+          svgPaths.push(`<path d="M ${cx} ${cy} C ${cx} ${midY}, ${c.x} ${midY}, ${c.x} ${c.y}" fill="none" stroke="rgba(15,23,42,0.13)" stroke-width="0.2" />`);
+        });
+
+        root.innerHTML = `
+          <div class="graph-stage">
+            <div class="graph-canvas-paper">
+              <div class="graph-crumb-bar">
+                <div class="crumb-trail">
+                  <span style="font-size:11.5px; color:var(--ink-muted)">漫游路径</span>
+                  ${state.trail.map((tid, idx) => `
+                    ${idx > 0 ? `<span style="opacity:.45">›</span>` : ''}
+                    <button class="crumb-btn ${tid === center.id ? 'current' : ''}" data-crumb="${esc(tid)}">${esc(tid)}</button>
+                  `).join('')}
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0">
+                  <button class="btn-ghost ${state.showSuggestedEdges ? 'active' : ''}" id="btn-toggle-ai-edges" style="height:26px; font-size:11.5px">AI 潜在连线</button>
+                  <button class="btn-ghost" id="btn-open-add-link" style="height:26px; font-size:11.5px">+ 手动连线</button>
+                </div>
+              </div>
+
+              <div class="graph-viewport">
+                <svg class="graph-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${svgPaths.join('')}</svg>
+
+                <div class="graph-layer-label" style="left:16px; top:14px">上位领域</div>
+                <div class="graph-layer-label" style="left:16px; bottom:14px">子脉络与锚点</div>
+                <div class="graph-layer-label" style="right:16px; bottom:14px">点相邻节点漫游 · 点中心卡回到主题详读</div>
+
+                <div class="g-node parent-node" style="left:${parentPos.x}%; top:${parentPos.y}%">
+                  <div class="g-node-title" style="font-size:12.5px; color:var(--ink-secondary)">
+                    <span>${esc(center.domain)}</span>
+                    <span class="mono" style="font-size:11px; color:var(--ink-muted)">领域</span>
+                  </div>
+                </div>
+
+                <div class="g-node center" id="btn-center-to-split" style="left:${cx}%; top:${cy}%">
+                  <div class="g-node-title">
+                    <span>${esc(center.name)}</span>
+                    <span class="mono" style="font-size:12px; color:var(--accent)">${totalDocs} 篇</span>
+                  </div>
+                  <div class="g-node-sub">${esc(center.aiSummary)}</div>
+                  <div class="g-center-foot">
+                    <span style="color:var(--ink-tertiary)">${newFound > 0 ? `+${newFound} 篇 AI 发现相关` : center.updatedLabel}</span>
+                    <span style="color:var(--accent); font-weight:500">在主题浏览中精读 →</span>
+                  </div>
+                </div>
+
+                ${peerNodes.map(p => {
+                  const lx = (cx + p.x) / 2, ly = (cy + p.y) / 2;
+                  return `
+                    ${p.suggested
+                      ? `<button class="g-edge-pill suggested" style="left:${lx}%; top:${ly}%" data-confirm-edge="${esc(p.target)}" title="${esc(p.reason || '')}">✦ ${esc(p.label)} · 确认关联</button>`
+                      : `<div class="g-edge-pill" style="left:${lx}%; top:${ly}%">${esc(p.label)}</div>`
+                    }
+                    <button class="g-node ${p.suggested ? 'suggested' : ''}" style="left:${p.x}%; top:${p.y}%" data-graph-focus="${esc(p.topic.id)}">
+                      <div class="g-node-title">
+                        <span>${esc(p.topic.name)}</span>
+                        <span class="mono" style="font-size:11px; color:var(--ink-tertiary)">${p.topic.docs.length}</span>
+                      </div>
+                      <div class="g-node-sub">${esc(p.topic.aiSummary)}</div>
+                    </button>
+                  `;
+                }).join('')}
+
+                ${childNodes.map(c => `
+                  <div class="g-node" style="left:${c.x}%; top:${c.y}%; padding:8px 13px; cursor:default">
+                    <div class="g-node-title" style="font-size:12.5px; font-weight:500">${esc(c.name)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <aside class="graph-preview-card ${state.assistantDocked ? 'hidden-by-assistant' : ''}">
+              <div class="preview-body">
+                <div>
+                  <div style="font-size:17px; font-weight:600; letter-spacing:-0.015em">${esc(center.name)}</div>
+                  <div style="font-size:12px; color:var(--ink-tertiary); margin-top:3px">
+                    ${esc(center.domain)} · <span class="mono">${totalDocs}</span> 篇 · ${esc(center.sources.join(' / '))}
+                  </div>
+                </div>
+
+                <div class="ai-brief-card" style="margin-bottom:0; padding:13px 14px">
+                  <div style="font-size:11.5px; color:var(--ink-tertiary); margin-bottom:6px">✦ AI 主题综述</div>
+                  <div style="font-size:13px; line-height:1.65; color:var(--ink-primary)">${esc(center.aiSummary)}</div>
+                </div>
+
+                <div>
+                  <div class="section-cap" style="margin:4px 0 8px">
+                    <span>代表笔记</span>
+                    ${newFound > 0 ? `<span style="color:var(--accent)">+${newFound} 篇 AI 发现</span>` : ''}
+                  </div>
+                  <div class="inset-group">
+                    ${center.docs.map(d => `
+                      <div class="doc-row" style="padding:10px 12px" data-preview-enter="${esc(d.id)}">
+                        <div class="doc-title" style="font-size:13px">${esc(d.title)}</div>
+                        <div style="font-size:11.5px; color:var(--ink-tertiary); margin-top:2px">${esc(d.source)} · ${esc(d.date)}</div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-foot">
+                <button class="btn-primary" id="btn-preview-to-split" style="flex:1; justify-content:center">在主题浏览中精读 →</button>
+                <button class="btn-ghost" id="btn-preview-ask">问助手</button>
+              </div>
+            </aside>
+          </div>
+        `;
+
+        document.getElementById('btn-center-to-split').addEventListener('click', () => selectTopic(center.id, { switchToSplit: true }));
+        document.getElementById('btn-preview-to-split').addEventListener('click', () => selectTopic(center.id, { switchToSplit: true }));
+        document.getElementById('btn-preview-ask').addEventListener('click', () => askAssistantForTopic(center));
+        root.querySelectorAll('[data-preview-enter]').forEach(row => {
+          row.addEventListener('click', () => {
+            state.viewMode = 'split';
+            state.selectedDocId = row.dataset.previewEnter;
+            renderAll();
+          });
+        });
+        root.querySelectorAll('[data-graph-focus]').forEach(btn => {
+          btn.addEventListener('click', () => selectTopic(btn.dataset.graphFocus));
+        });
+        root.querySelectorAll('[data-crumb]').forEach(btn => {
+          btn.addEventListener('click', () => selectTopic(btn.dataset.crumb));
+        });
+        root.querySelectorAll('[data-confirm-edge]').forEach(btn => {
+          btn.addEventListener('click', () => confirmSuggestedEdge(center.id, btn.dataset.confirmEdge));
+        });
+        document.getElementById('btn-toggle-ai-edges')?.addEventListener('click', () => {
+          state.showSuggestedEdges = !state.showSuggestedEdges;
+          renderStage();
+        });
+        document.getElementById('btn-open-add-link')?.addEventListener('click', () => openAddLinkModal(center.id));
+      }
+
+      // =====================================================================
+      // QUIET TIDY DRAWER
+      // =====================================================================
+      function renderTidyDrawer() {
+        const backdrop = document.getElementById('tidy-drawer');
+        backdrop.classList.toggle('open', state.tidyOpen);
+        if (!state.tidyOpen) return;
+
+        const body = document.getElementById('tidy-drawer-body');
+        const pending = state.tidy.filter(x => !x.applied);
+        body.innerHTML = `
+          <div class="section-cap" style="margin-top:0">
+            <span>相似或重复的旧标签</span>
+            <span class="mono">${pending.length ? `${pending.length} 项可顺手合并` : '已全部整理完毕'}</span>
+          </div>
+          <div class="inset-group">
+            ${state.tidy.map(item => {
+              const showDiff = state.expandedDiffId === item.id && !item.applied;
+              return `
+                <div class="doc-row" style="cursor:default">
+                  <div class="doc-row-head">
+                    <span class="doc-title">${esc(item.title)}</span>
+                    ${item.applied
+                      ? `<button class="btn-ghost" data-undo-tidy="${esc(item.id)}" style="height:25px; font-size:11.5px">撤销</button>`
+                      : `<button class="btn-ghost ${showDiff ? 'active' : ''}" data-toggle-tidy-diff="${esc(item.id)}" style="height:25px; font-size:11.5px">${showDiff ? '收起预览' : '预览变动'}</button>`
+                    }
+                  </div>
+                  <div class="doc-excerpt">${esc(item.desc)}</div>
+                  ${showDiff ? `
+                    <div class="diff-box">
+                      <div class="diff-head mono">
+                        <span>${esc(item.fileHint)}</span>
+                        <span>SHA-256: ${esc(item.sha256)}</span>
+                      </div>
+                      <div class="diff-lines">
+                        <div class="diff-del">${esc(item.delLine)}</div>
+                        <div class="diff-add">${esc(item.addLine)}</div>
+                      </div>
+                      <div class="diff-foot">
+                        <span style="font-size:11.5px; color:var(--ink-tertiary)">确认后才修改原文件，可一键撤销</span>
+                        <button class="btn-primary" data-apply-tidy="${esc(item.id)}" style="height:26px; font-size:12px">确认合并</button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="section-cap" style="margin-top:24px">
+            <span>系统已自动为你隐藏的排版杂项</span>
+            <button class="btn-link" id="btn-toggle-filtered" style="font-size:11.5px">${state.filteredExpanded ? '收起' : `查看 ${AUTO_FILTERED_ARTIFACTS.length} 项`}</button>
+          </div>
+          <div class="inset-group">
+            <div style="padding:12px 15px; font-size:12.5px; color:var(--ink-secondary); line-height:1.6">
+              像 Obsidian 块编号（<code class="mono">^blockId</code>）或排版标记（<code class="mono">+BEGIN_NOTE</code>）已由系统自动过滤，不会污染你的主题页面，也不会改动原始笔记文件。
+            </div>
+            ${state.filteredExpanded ? AUTO_FILTERED_ARTIFACTS.map(a => `
+              <div style="padding:9px 15px; border-top:0.5px solid var(--hairline); display:flex; justify-content:space-between; font-size:12px">
+                <span class="mono" style="color:var(--ink-primary)">${esc(a.token)}</span>
+                <span style="color:var(--ink-tertiary)">${esc(a.why)}</span>
+              </div>
+            `).join('') : ''}
+          </div>
+        `;
+
+        body.querySelectorAll('[data-toggle-tidy-diff]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleTidyDiff;
+            state.expandedDiffId = state.expandedDiffId === id ? null : id;
+            renderTidyDrawer();
+          });
+        });
+        body.querySelectorAll('[data-apply-tidy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.tidy.find(x => x.id === btn.dataset.applyTidy);
+            if (!item) return;
+            item.applied = true;
+            state.expandedDiffId = null;
+            syncHostMeta();
+            renderAll();
+            showToast(`已合并：${item.title}（校验通过）`, () => {
+              item.applied = false;
+              syncHostMeta();
+              renderAll();
+            });
+          });
+        });
+        body.querySelectorAll('[data-undo-tidy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.tidy.find(x => x.id === btn.dataset.undoTidy);
+            if (!item) return;
+            item.applied = false;
+            syncHostMeta();
+            renderAll();
+            showToast('已撤销刚才的合并');
+          });
+        });
+        document.getElementById('btn-toggle-filtered')?.addEventListener('click', () => {
+          state.filteredExpanded = !state.filteredExpanded;
+          renderTidyDrawer();
+        });
+      }
+
+      // =====================================================================
+      // MODALS & RELATION ACTIONS
+      // =====================================================================
+      function confirmSuggestedEdge(sourceId, targetId) {
+        const src = getTopic(sourceId);
+        const tgt = getTopic(targetId);
+        const idx = src.suggestedRelations.findIndex(r => r.target === targetId);
+        if (idx === -1) return;
+        const [edge] = src.suggestedRelations.splice(idx, 1);
+        const cleanLabel = edge.label.replace(/^共同主题：/, '');
+        if (!src.relations.some(r => r.target === targetId)) src.relations.push({ target: targetId, label: cleanLabel });
+        if (tgt && !tgt.relations.some(r => r.target === sourceId)) tgt.relations.push({ target: sourceId, label: cleanLabel });
+        renderAll();
+        showToast(`已将「${src.name}」与「${tgt.name}」建立关联`, () => {
+          src.relations = src.relations.filter(r => r.target !== targetId);
+          if (tgt) tgt.relations = tgt.relations.filter(r => r.target !== sourceId);
+          src.suggestedRelations.push(edge);
+          renderAll();
+        });
+      }
+
+      let linkSourceId = null;
+      function openAddLinkModal(sourceId) {
+        linkSourceId = sourceId;
+        const src = getTopic(sourceId);
+        document.getElementById('add-link-title').textContent = `为「${src.name}」添加关联主题`;
+        const existing = new Set([sourceId, ...src.relations.map(r => r.target)]);
+        const options = state.topics.filter(t => !existing.has(t.id));
+        const sel = document.getElementById('select-link-target');
+        sel.innerHTML = options.length
+          ? options.map(t => `<option value="${esc(t.id)}">${esc(t.name)}（${esc(t.domain)}）</option>`).join('')
+          : `<option value="">已与全部主题建立关联</option>`;
+        document.getElementById('input-link-reason').value = '';
+        document.getElementById('modal-add-link').classList.add('open');
+      }
+      function closeAddLinkModal() { document.getElementById('modal-add-link').classList.remove('open'); }
+      document.getElementById('btn-close-link').addEventListener('click', closeAddLinkModal);
+      document.getElementById('btn-cancel-link').addEventListener('click', closeAddLinkModal);
+      document.getElementById('modal-add-link').addEventListener('click', e => { if (e.target.id === 'modal-add-link') closeAddLinkModal(); });
+      document.getElementById('btn-confirm-link').addEventListener('click', () => {
+        const targetId = document.getElementById('select-link-target').value;
+        if (!targetId || !linkSourceId) { closeAddLinkModal(); return; }
+        const label = document.getElementById('input-link-reason').value.trim() || '相关主题';
+        const src = getTopic(linkSourceId);
+        const tgt = getTopic(targetId);
+        src.relations.push({ target: targetId, label });
+        if (!tgt.relations.some(r => r.target === linkSourceId)) tgt.relations.push({ target: linkSourceId, label });
+        closeAddLinkModal();
+        renderAll();
+        showToast(`已连接「${src.name}」↔「${tgt.name}」`);
+      });
+
+      function openNewTopicModal() {
+        document.getElementById('new-topic-name').value = '';
+        document.getElementById('new-topic-desc').value = '';
+        document.getElementById('modal-new-topic').classList.add('open');
+        setTimeout(() => document.getElementById('new-topic-name').focus(), 40);
+      }
+      function closeNewTopicModal() { document.getElementById('modal-new-topic').classList.remove('open'); }
+      document.getElementById('btn-close-new-topic').addEventListener('click', closeNewTopicModal);
+      document.getElementById('btn-cancel-new-topic').addEventListener('click', closeNewTopicModal);
+      document.getElementById('modal-new-topic').addEventListener('click', e => { if (e.target.id === 'modal-new-topic') closeNewTopicModal(); });
+      document.getElementById('btn-submit-new-topic').addEventListener('click', () => {
+        const name = document.getElementById('new-topic-name').value.trim().replace(/^#/, '');
+        if (!name) return;
+        const domain = document.getElementById('new-topic-domain').value;
+        const desc = document.getElementById('new-topic-desc').value.trim();
+        const created = {
+          id: name, name, domain, pinned: false, recent: true, updatedLabel: '刚刚创建',
+          sources: ['本地笔记'],
+          aiSummary: desc || `已创建「${name}」活主题。接下来 AI 会在你写入或同步笔记时，自动把相关内容聚拢到这里并提炼综述。`,
+          aiPoints: ['支持从任意库自动发现相关笔记，也可以在关系视角中与已有主题建立连接。'],
+          children: [], relations: [{ target: state.activeTopicId, label: '新建关联' }],
+          suggestedRelations: [], docs: [], aiDiscovered: []
+        };
+        state.topics.unshift(created);
+        closeNewTopicModal();
+        selectTopic(created.id, { switchToSplit: true });
+        showToast(`已创建活主题「${name}」`);
+      });
+
+      document.getElementById('btn-close-tidy').addEventListener('click', () => { state.tidyOpen = false; renderTidyDrawer(); });
+      document.getElementById('tidy-drawer').addEventListener('click', (e) => {
+        if (e.target.id === 'tidy-drawer') { state.tidyOpen = false; renderTidyDrawer(); }
+      });
+
+      // Keyboard navigation (↑↓ instant master-detail switching + global Hub shortcuts)
+      window.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+
+        if ((e.metaKey || e.ctrlKey) && (['k', '\\', 'j'].includes(e.key.toLowerCase()) || (e.key >= '1' && e.key <= '8'))) {
+          if (isEmbed) {
+            e.preventDefault();
+            postToHost({ type: 'hub-shortcut', key: e.key, code: e.code });
+            return;
+          }
+        }
+
+        if (e.key === 'Escape') {
+          if (document.getElementById('modal-new-topic').classList.contains('open')) { closeNewTopicModal(); return; }
+          if (document.getElementById('modal-add-link').classList.contains('open')) { closeAddLinkModal(); return; }
+          if (state.tidyOpen) { state.tidyOpen = false; renderTidyDrawer(); return; }
+        }
+
+        if (typing) return;
+
+        if (state.viewMode === 'split' && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+          const list = getFilteredTopics();
+          if (!list.length) return;
+          e.preventDefault();
+          const idx = Math.max(0, list.findIndex(t => t.id === state.activeTopicId));
+          const nextIdx = e.key === 'ArrowDown' ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length;
+          selectTopic(list[nextIdx].id);
+          requestAnimationFrame(() => {
+            document.querySelector(`[data-pick-topic="${CSS.escape(list[nextIdx].id)}"]`)?.scrollIntoView({ block: 'nearest' });
+          });
+        }
+      });
+
+      window.addEventListener('message', (ev) => {
+        const data = ev && ev.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'hub-host-assistant-docked') {
+          state.assistantDocked = Boolean(data.active);
+          renderStage();
+        }
+      });
+
+      function renderStage() {
+        const root = document.getElementById('stage-body');
+        if (state.viewMode === 'graph') renderGraphStage(root);
+        else renderSplitStage(root);
+      }
+
+      function renderAll() {
+        renderTopBar();
+        renderStage();
+        renderTidyDrawer();
+      }
+
+      renderAll();
+      syncHostMeta();
+    })();
+  </script>
+</body>
+</html>

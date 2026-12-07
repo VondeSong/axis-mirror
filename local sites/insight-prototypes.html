@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis 洞察 · 三个首页备选方案</title>
+  <style>
+    :root {
+      /* Axis Base White Tokens */
+      --bg-paper: #FFFFFF;
+      --bg-well: #F7F8FA;
+      --bg-subtle: rgba(15, 23, 42, 0.042);
+      --bg-hover: rgba(15, 23, 42, 0.065);
+      --bg-bar: rgba(255, 255, 255, 0.96);
+
+      --ink-primary: #18181B;
+      --ink-body: #27272A;
+      --ink-secondary: #52525B;
+      --ink-tertiary: #71717A;
+      --ink-muted: #94A3B8;
+
+      --accent: #007AFF;
+      --accent-hover: #0066D6;
+      --accent-soft: rgba(0, 122, 255, 0.09);
+      --accent-border: rgba(0, 122, 255, 0.24);
+
+      --primary-action: #18181B;
+      --primary-action-hover: #2E2E33;
+
+      --green: #16794B;
+      --green-soft: rgba(22, 121, 75, 0.09);
+      --green-border: rgba(22, 121, 75, 0.24);
+
+      --amber: #A15C07;
+      --amber-soft: rgba(196, 127, 23, 0.10);
+      --amber-border: rgba(196, 127, 23, 0.28);
+
+      --red: #C62E28;
+      --red-soft: rgba(209, 59, 52, 0.09);
+      --red-border: rgba(209, 59, 52, 0.25);
+
+      --purple: #6048C4;
+      --purple-soft: rgba(96, 72, 196, 0.09);
+
+      --hairline: rgba(15, 23, 42, 0.085);
+      --hairline-strong: rgba(15, 23, 42, 0.145);
+
+      --paper-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.07);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
+      --elevated-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(0, 122, 255, 0.22);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Transparent outer shell & natural height for both standalone and inline render */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       OUTER STAGE: Fluid, Transparent, Zero Fixed Width
+       ===================================================================== */
+    .proto-shell {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: transparent;
+    }
+
+    /* White floating surface (Axis Base White paper) */
+    .paper {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--paper-shadow);
+      color: var(--ink-primary);
+    }
+
+    /* =====================================================================
+       TOP 3-WAY ARCHITECTURE SWITCHER (A / B / C)
+       ===================================================================== */
+    .switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--paper-shadow);
+    }
+
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 10px;
+      border-right: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .arch-tabs {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      gap: 3px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .arch-tab {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .arch-tab:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .arch-tab[aria-selected="true"] {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border-color: var(--hairline-strong);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+
+    .arch-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .arch-tab[aria-selected="true"] .arch-key {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .switcher-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 26px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .demo-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* =====================================================================
+       SHARED BUTTONS, BADGES & CONTROLS (Axis Base White)
+       ===================================================================== */
+    .btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-well);
+      border-color: rgba(15, 23, 42, 0.24);
+      color: var(--ink-primary);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary-action);
+      border-color: var(--primary-action);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-action-hover);
+      border-color: var(--primary-action-hover);
+      color: #FFFFFF;
+    }
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: rgba(0, 122, 255, 0.14);
+      border-color: rgba(0, 122, 255, 0.36);
+      color: var(--accent-hover);
+    }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+    .btn-amber:hover:not(:disabled) {
+      background: rgba(196, 127, 23, 0.16);
+      color: #7D4504;
+    }
+    .btn-subtle {
+      background: var(--bg-well);
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .btn-sm {
+      height: 26px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+    }
+    .btn-pill {
+      border-radius: 999px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-secondary); }
+
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot-blue { background: var(--accent); }
+    .dot-green { background: var(--green); }
+    .dot-amber { background: var(--amber); }
+    .dot-red { background: var(--red); }
+    .dot-gray { background: #94A3B8; }
+
+    /* =====================================================================
+       SCENARIO SIMULATOR BAR (Local Interactive Test Harness)
+       ===================================================================== */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .scenario-strip {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      box-shadow: var(--card-shadow);
+    }
+    .scenario-label {
+      cursor: pointer;
+      display: list-item;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .scenario-buttons {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    .scenario-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-well);
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .scenario-btn:hover {
+      background: var(--bg-paper);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .scenario-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .scenario-btn.is-warn:hover {
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* =====================================================================
+       ARCH ORIENTATION NOTE (Compact 1-line summary of the active IA)
+       ===================================================================== */
+    .arch-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 13px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .arch-intro strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .arch-intro-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       TOAST / RECEIPT BANNER (Inline, non-blocking, supports Undo)
+       ===================================================================== */
+    .receipt-bar {
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-border);
+      background: #F4F9FF;
+      color: #0B4A99;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .receipt-bar.is-green {
+      border-color: var(--green-border);
+      background: #F2FBF6;
+      color: #135E3A;
+    }
+    .receipt-bar.is-amber {
+      border-color: var(--amber-border);
+      background: #FFF9EE;
+      color: #824904;
+    }
+    .receipt-bar.is-red {
+      border-color: var(--red-border);
+      background: #FFF5F5;
+      color: #9E211C;
+    }
+    .receipt-bar.is-neutral {
+      border-color: var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+    }
+    .receipt-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .receipt-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       INLINE SOURCE ORIGINAL VIEWER (Drawer Sheet inside flow)
+       ===================================================================== */
+    .source-viewer {
+      background: var(--bg-paper);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--elevated-shadow);
+      overflow: hidden;
+    }
+    .source-viewer-head {
+      padding: 10px 14px;
+      background: #F8FAFF;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .source-viewer-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .source-viewer-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .source-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .source-content {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-body);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .source-highlight {
+      background: rgba(0, 122, 255, 0.14);
+      color: var(--ink-primary);
+      padding: 1px 3px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .source-footer-note {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       INLINE SCOPE PANEL (Persistent Authorized Scope, No Pre-selection)
+       ===================================================================== */
+    .scope-panel {
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--card-shadow);
+    }
+    .scope-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scope-panel-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .scope-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-well);
+      font-size: 12px;
+    }
+    .scope-item-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    /* =====================================================================
+       CITATION CHIPS & EVIDENCE BLOCKS
+       ===================================================================== */
+    .cite-chip {
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+    .cite-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .evidence-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .evidence-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .evidence-quote {
+      margin: 0;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg-paper);
+      border-left: 2.5px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-body);
+      overflow-wrap: anywhere;
+    }
+
+    .diff-box {
+      border: 1px solid var(--amber-border);
+      background: #FFFDF7;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .diff-label {
+      font-weight: 600;
+      color: var(--amber);
+      font-size: 11.5px;
+    }
+    .diff-line {
+      padding: 5px 8px;
+      border-radius: 6px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    .diff-old {
+      background: var(--red-soft);
+      color: #9E211C;
+      text-decoration: line-through;
+    }
+    .diff-new {
+      background: var(--green-soft);
+      color: #135E3A;
+      font-weight: 500;
+    }
+
+    .disclosure {
+      border: 1px solid var(--hairline);
+      border-radius: 9px;
+      background: var(--bg-well);
+      overflow: hidden;
+    }
+    .disclosure summary {
+      list-style: none;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    .disclosure summary::-webkit-details-marker { display: none; }
+    .disclosure summary:hover { color: var(--ink-primary); }
+    .disclosure-toggle {
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .disclosure[open] .disclosure-toggle-arrow {
+      display: inline-block;
+      transform: rotate(180deg);
+    }
+    .disclosure-body {
+      padding: 0 11px 11px;
+      border-top: 1px solid var(--hairline);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .trace-step {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .trace-round {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       DIRECTION A: BRIEFING-FIRST ARCHITECTURE (Master-Detail Briefing)
+       ===================================================================== */
+    .brief-layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .brief-list-paper {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+    .panel-sub {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .brief-group-label {
+      padding: 8px 13px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brief-items {
+      padding: 4px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brief-card {
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .brief-card:hover {
+      background: var(--bg-subtle);
+    }
+    .brief-card.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .brief-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .brief-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    .brief-card-why {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .brief-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+      padding-top: 2px;
+    }
+
+    .list-footer-bar {
+      padding: 9px 12px;
+      border-top: 1px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .brief-detail-paper {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .finding-headline {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+
+    .finding-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .two-sentences {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sentence-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sentence-box-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+    }
+    .sentence-box-text {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    .boundary-note {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #FAFAFC;
+      border: 1px dashed var(--hairline-strong);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Inline One-Sentence Correction Box */
+    .correction-box {
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-well);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .correction-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .correction-head strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-chip {
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+    .preset-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1;
+      min-width: 180px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      font-size: 13px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .text-input::placeholder { color: var(--ink-muted); }
+
+    .action-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* =====================================================================
+       DIRECTION B: INQUIRY-FIRST CONVERSATION ARCHITECTURE
+       ===================================================================== */
+    .ask-canvas {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ask-topbar {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ask-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .turn-user {
+      align-self: flex-end;
+      max-width: 86%;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 13px 13px 4px 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .turn-user-meta {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-bottom: 3px;
+    }
+
+    .turn-assistant {
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      background: var(--bg-paper);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--card-shadow);
+    }
+    .turn-assistant.is-quiet {
+      background: #FAFAFC;
+      border-color: var(--hairline);
+    }
+    .turn-assistant.is-incomplete {
+      background: #FFFBF2;
+      border-color: var(--amber-border);
+    }
+    .turn-assistant-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .turn-conclusion {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 620;
+      line-height: 1.48;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+    .turn-detail {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: var(--ink-body);
+      overflow-wrap: anywhere;
+    }
+    .turn-cites {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .turn-receipt {
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .ask-composer-paper {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ask-composer-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       DIRECTION C: WATCH-TOPIC WORKBENCH ARCHITECTURE
+       ===================================================================== */
+    .topic-create-bar {
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+    }
+
+    .topic-list-paper {
+      overflow: hidden;
+    }
+    .topic-list {
+      padding: 6px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .topic-row {
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .topic-row:hover { background: var(--bg-subtle); }
+    .topic-row.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+    .topic-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .topic-row-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .topic-row-meta {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .topic-stage {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      min-width: 0;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .topic-head-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .topic-head-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .topic-head-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .current-truth-card {
+      padding: 14px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-well);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .current-truth-card.is-changed {
+      border-color: var(--accent-border);
+      background: #F7FBFF;
+    }
+    .current-truth-card.is-paused {
+      opacity: 0.84;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 10px;
+      padding-bottom: 13px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-node {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-top: 5px;
+      border: 2px solid var(--bg-paper);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+    }
+    .timeline-line {
+      width: 1.5px;
+      flex: 1;
+      background: var(--hairline-strong);
+      margin-top: 4px;
+    }
+    .timeline-item:last-child .timeline-line { display: none; }
+
+    .timeline-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .timeline-card.is-incomplete {
+      border-color: var(--amber-border);
+      background: #FFFBF2;
+    }
+    .timeline-card.is-quiet {
+      background: var(--bg-well);
+    }
+    .timeline-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+    .timeline-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .timeline-card-desc {
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS: 1280px -> 728px -> 360px
+       ===================================================================== */
+    @media (max-width: 1020px) {
+      /* 728px sweet spot: stack list as compact top selector, give reading canvas full ~700px width */
+      .brief-layout,
+      .topic-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brief-items,
+      .topic-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .brief-group-label {
+        padding-bottom: 2px;
+      }
+
+      .brief-card,
+      .topic-row {
+        border-color: var(--hairline);
+        background: var(--bg-well);
+      }
+      .brief-card.is-selected,
+      .topic-row.is-selected {
+        background: var(--accent-soft);
+        border-color: var(--accent-border);
+      }
+    }
+
+    @media (max-width: 660px) {
+      /* 360px phone layout: zero overflow, clean vertical stacking, touch-friendly controls */
+      .switcher-bar {
+        padding: 8px;
+        gap: 8px;
+      }
+      .brand-mark {
+        border-right: none;
+        padding-right: 0;
+      }
+      .switcher-left {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+      }
+      .arch-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+      }
+      .arch-tab {
+        padding: 7px 6px;
+        justify-content: center;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .arch-tab-sub {
+        display: none;
+      }
+      .switcher-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .brief-items,
+      .topic-list,
+      .two-sentences,
+      .scope-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brief-detail-paper,
+      .topic-stage,
+      .ask-thread {
+        padding: 13px 12px;
+      }
+
+      .finding-headline,
+      .topic-head-title {
+        font-size: 16.5px;
+      }
+
+      .turn-user {
+        max-width: 94%;
+      }
+
+      .scenario-strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .scenario-buttons {
+        width: 100%;
+      }
+      .scenario-btn {
+        width: 100%;
+        justify-content: flex-start;
+        height: auto;
+        min-height: 32px;
+        padding: 6px 10px;
+        white-space: normal;
+        text-align: left;
+      }
+
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .text-input {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-shell" id="app">
+    <!-- Top Three-Way Architecture Switcher -->
+    <header class="switcher-bar" aria-label="比较洞察首页的三个备选方案">
+      <div class="switcher-left">
+        <div class="brand-mark">
+          <span class="brand-dot" aria-hidden="true">Ax</span>
+          <span class="brand-name">洞察首页，选哪种？</span>
+        </div>
+        <div class="arch-tabs" role="tablist" aria-label="切换首页方案">
+          <button
+            type="button"
+            class="arch-tab"
+            role="tab"
+            id="tab-a"
+            aria-controls="panel-a"
+            aria-selected="true"
+            data-tab="a"
+          >
+            <span class="arch-key">A</span>
+            <span>先看发现</span>
+          </button>
+          <button
+            type="button"
+            class="arch-tab"
+            role="tab"
+            id="tab-b"
+            aria-controls="panel-b"
+            aria-selected="false"
+            data-tab="b"
+          >
+            <span class="arch-key">B</span>
+            <span>先问一句</span>
+          </button>
+          <button
+            type="button"
+            class="arch-tab"
+            role="tab"
+            id="tab-c"
+            aria-controls="panel-c"
+            aria-selected="false"
+            data-tab="c"
+          >
+            <span class="arch-key">C</span>
+            <span>先看关注的事</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-right">
+        <span class="demo-pill" title="使用本页自带的资料">
+          <span class="demo-pill-dot" aria-hidden="true"></span>
+          <span>离线示例</span>
+        </span>
+        <button type="button" class="btn btn-sm" id="btn-reset-current" title="从头体验这个方案">
+          重新体验
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Region for Screen Readers -->
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+    <!-- Active Architecture Panels (Each keeps independent state) -->
+    <main id="panel-a" role="tabpanel" aria-labelledby="tab-a"></main>
+    <main id="panel-b" role="tabpanel" aria-labelledby="tab-b" class="hidden"></main>
+    <main id="panel-c" role="tabpanel" aria-labelledby="tab-c" class="hidden"></main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         SHARED AUTHENTIC PDF CASE DATA (product.txt: Library Closure + Handcraft)
+         ======================================================================= */
+      const SOURCES = {
+        A17: {
+          id: 'A17',
+          channel: 'Craft · 社区信息库',
+          title: '《周末开放调整》',
+          revisions: {
+            v1: {
+              rev: 'rev.2026-12-03 09:10',
+              date: '2026-12-03',
+              status: '馆方正式公告',
+              highlight: '12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。',
+              body:
+                '【小桥社区图书馆开放通知】\n' +
+                '发布日期：2026-12-03 09:10\n\n' +
+                '因东馆配电室年度检修，12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。\n\n' +
+                '请计划周六到东馆借还图书的读者提前改期，或前往西馆服务台办理。'
+            },
+            v2: {
+              rev: 'rev.2026-12-04 08:30',
+              date: '2026-12-04',
+              status: '馆方补充公告',
+              highlight: '东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。',
+              body:
+                '【小桥社区图书馆开放通知 · 修订版】\n' +
+                '更新日期：2026-12-04 08:30\n\n' +
+                '因东馆配电室年度检修，东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。\n\n' +
+                '自助还书箱于 12 月 5 日仍暂停使用，12 月 6 日早 9 点起恢复。'
+            }
+          }
+        },
+        B04: {
+          id: 'B04',
+          channel: '滴答清单 · 个人待办',
+          title: '《周六还书计划》',
+          revisions: {
+            active: {
+              rev: 'rev.2026-12-01 20:15',
+              date: '2026-12-01',
+              status: '待办',
+              highlight: '12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。',
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）上午\n' +
+                '任务状态：进行中\n\n' +
+                '备注：12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。顺便带借书证。'
+            },
+            cancelled: {
+              rev: 'rev.2026-12-04 10:06',
+              date: '2026-12-04',
+              status: '任务已取消',
+              highlight: '已改线上续借，取消 12 月 5 日东馆还书行程。',
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）\n' +
+                '任务状态：已取消（2026-12-04 10:06）\n\n' +
+                '备注：已改线上续借，取消 12 月 5 日东馆还书行程。'
+            }
+          }
+        },
+        D12: {
+          id: 'D12',
+          channel: 'Obsidian · 日常记录',
+          title: '《12 月借阅处理记录》',
+          revisions: {
+            v1: {
+              rev: 'rev.2026-12-04 10:05',
+              date: '2026-12-04',
+              status: '借阅记录',
+              highlight: '已在线上完成续借至 12 月 19 日，周六不用去东馆了。',
+              body:
+                '# 12 月借阅处理记录\n' +
+                '记录时间：2026-12-04 10:05\n\n' +
+                '- 《设计心理学》《系统之美》已在线上完成续借至 12 月 19 日，周六不用去东馆了。\n' +
+                '- 后续下下周末再顺路归还。'
+            }
+          }
+        },
+        C09: {
+          id: 'C09',
+          channel: 'Obsidian · 随记',
+          title: '《去年借书游记》',
+          revisions: {
+            v1: {
+              rev: 'rev.2025-11-18 16:40',
+              date: '2025-11-18',
+              status: '去年写的游记',
+              highlight: '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。',
+              body:
+                '# 去年借书游记\n' +
+                '日期：2025-11-18\n\n' +
+                '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。'
+            }
+          }
+        },
+        E03: {
+          id: 'E03',
+          channel: 'Obsidian · 活动复盘',
+          title: '《手工课复盘合集（6 次完整记录）》',
+          revisions: {
+            v1: {
+              rev: 'rev.2026-11-28 21:10',
+              date: '2026-11-28',
+              status: '活动复盘',
+              highlight: '第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。',
+              body:
+                '# 社区手工课复盘摘要（2026-09 至 2026-11）\n' +
+                '完整记录次数：6 次（另有 2 次仅记签到人数，未纳入比较）\n\n' +
+                '- 第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。\n' +
+                '- 第 3 次复盘另记：三位家长按旧习惯走到了旧楼，下次通知建议注明「从东门进」。'
+            }
+          }
+        },
+        F08: {
+          id: 'F08',
+          channel: 'Craft & 滴答 · 活动筹备',
+          title: '《二楼活动室预约与彩纸物流》',
+          revisions: {
+            v1: {
+              rev: 'rev.2026-12-02 16:10',
+              date: '2026-12-02',
+              status: '活动筹备记录',
+              highlight: '周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。',
+              body:
+                '# 本周手工课排期备忘\n' +
+                '更新时间：2026-12-02 16:10\n\n' +
+                '- 场地：周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。\n' +
+                '- 备注：若周六场地获批且彩纸提前签收，可重新评估是否提前一天。'
+            }
+          }
+        }
+      };
+
+      const FIVE_ROUND_TRACE = [
+        { round: '馆方公告', text: '小桥图书馆说，12 月 5 日东馆闭馆一天，自助还书箱也暂停使用。' },
+        { round: '你的记录', text: '和这家图书馆有关的，有一条周六还书的待办，还有一篇去年的游记。' },
+        { round: '时间和地点', text: '游记写的是西馆。待办写的是东馆，还书日期正好是闭馆那天。' },
+        { round: '后来的安排', text: '在这次能查看的资料里，还没找到续借、改期或取消的记录。' },
+        { round: '对你的影响', text: '按这条待办去，周六会白跑一趟。你可以打开公告和待办，看看各自是怎么写的。' }
+      ];
+
+      /* =======================================================================
+         INITIAL STATE BUILDERS (Each Architecture Keeps Independent State)
+         ======================================================================= */
+      function createStateA() {
+        return {
+          selectedId: 'lib',
+          showScopePanel: false,
+          showQuietDrawer: false,
+          showDiff: false,
+          openSource: null,
+          draftCorrection: '',
+          toast: null,
+          incompleteError: null,
+          quietLogs: [
+            {
+              time: '12-03 09:14',
+              title: '去年的游记说的是西馆',
+              detail: '那篇游记记的是 2025 年在西馆借书的事。这次你要去的是东馆。',
+              docRef: { docId: 'C09', rev: 'v1' }
+            }
+          ],
+          findings: {
+            lib: {
+              id: 'lib',
+              priority: 'urgent',
+              version: 1,
+              updatedAt: '12-03 09:12',
+              status: 'attention', // attention | resolved | handled | snoozed
+              watching: false,
+              perspective: '周末安排',
+              title: '周六去东馆还书可能会扑空',
+              whatHappened: '12 月 5 日（周六），东馆要检修电路，全天闭馆，自助还书箱也暂停使用。西馆照常开放。',
+              whyRelevant: '你把还书记在了周六，两本书也在那天到期。如果照原计划走，到了东馆也还不了书。',
+              boundary: '目前能看到的记录里，还没有这两本书的续借消息。',
+              sources: [
+                { docId: 'A17', rev: 'v1' },
+                { docId: 'B04', rev: 'active' }
+              ],
+              prevVersion: null,
+              corrections: []
+            },
+            pattern: {
+              id: 'pattern',
+              priority: 'calm',
+              version: 1,
+              updatedAt: '11-29 18:20',
+              status: 'attention',
+              watching: false,
+              perspective: '备课笔记',
+              title: '签到时才分材料的三堂手工课，都晚了十来分钟',
+              whatHappened: '9 到 11 月有六堂课留下了完整记录。签到时才分材料的三堂晚了 10–15 分钟，提前分好的三堂都准时开场。',
+              whyRelevant: '下次备课时，可以试试先把材料分好，看看开场会不会从容一点。',
+              boundary: '另外两堂课的经过没记全。单看这六堂课，还说不准晚开场是不是因为分材料。',
+              sources: [{ docId: 'E03', rev: 'v1' }],
+              prevVersion: null,
+              corrections: []
+            },
+            tradeoff: {
+              id: 'tradeoff',
+              priority: 'calm',
+              version: 1,
+              updatedAt: '12-02 16:18',
+              status: 'attention',
+              watching: true,
+              perspective: '上课时间',
+              title: '这周的手工课，暂时定在周日更稳妥',
+              whatHappened: '二楼活动室已经确认周日（12 月 6 日）能用。周六的预约还没回音，彩纸预计周五才到。',
+              whyRelevant: '如果想提前一天上课，可以等场地有了回音、彩纸也到了，再通知家长。',
+              boundary: '如果选日子时你更在意家长能不能来，也可以说说他们哪天方便。',
+              sources: [{ docId: 'F08', rev: 'v1' }],
+              prevVersion: null,
+              corrections: []
+            }
+          }
+        };
+      }
+
+      function createStateB() {
+        return {
+          showScopePanel: false,
+          openSource: null,
+          draftQuestion: '',
+          toast: null,
+          restoredNotice: true,
+          savedVersion: 1,
+          savedRemoved: false,
+          savedResolved: false,
+          caseId: 'lib',
+          savedMessageId: 'm2',
+          prevSavedState: null,
+          messages: [
+            {
+              id: 'm1',
+              role: 'user',
+              time: '12-03 09:15',
+              text: '我周六还能去东馆还书吗？'
+            },
+            {
+              id: 'm2',
+              role: 'assistant',
+              kind: 'found', // found | updated | quiet | incomplete | demo-note
+              time: '12-03 09:15',
+              headline: '周六（12 月 5 日）去东馆还书会扑空。',
+              detail: '你在滴答清单里记了这天去东馆还两本书，两本都在周六到期。馆方说，东馆当天检修电路，连自助还书箱也会停用。西馆照常开放。',
+              boundary: '目前能看到的记录里，还没有后来的续借或改期。如果你已经续借了，可以告诉我。',
+              sources: [
+                { docId: 'A17', rev: 'v1' },
+                { docId: 'B04', rev: 'active' }
+              ],
+              trace: FIVE_ROUND_TRACE,
+              versionTag: 'v1',
+              diff: null
+            }
+          ]
+        };
+      }
+
+      function createStateC() {
+        return {
+          selectedTopicId: 'topic-lib',
+          showScopePanel: false,
+          openSource: null,
+          draftNewTopic: '',
+          showDiff: true,
+          toast: null,
+          topics: [
+            {
+              id: 'topic-lib',
+              title: '周六去东馆还书',
+              watchState: 'watching', // changed | watching | paused | incomplete | resolved
+              version: 1,
+              lastChecked: '12-03 09:12',
+              pauseReason: '',
+              incompleteReason: '',
+              headline: '周六去东馆还书可能会扑空',
+              summary: '你记着 12 月 5 日去东馆还书。那天东馆检修，连门口的自助还书箱也会停用。',
+              boundary: '手头的记录里还没有续借或改期的消息。',
+              prevVersion: null,
+              sources: [
+                { docId: 'A17', rev: 'v1' },
+                { docId: 'B04', rev: 'active' }
+              ],
+              timeline: [
+                {
+                  id: 't-init-2',
+                  kind: 'quiet',
+                  time: '12-03 09:13',
+                  badge: '没有新消息',
+                  title: '去年的借书游记写的是西馆',
+                  desc: '这次约的是东馆，游记里的开放时间用不上。',
+                  docRefs: [{ docId: 'C09', rev: 'v1' }]
+                },
+                {
+                  id: 't-init-1',
+                  kind: 'created',
+                  time: '12-03 09:12',
+                  badge: '开始留意',
+                  title: '东馆闭馆那天，你正打算去还书',
+                  desc: '公告里写的是 12 月 5 日的东馆，你的还书待办也是这一天。',
+                  docRefs: [
+                    { docId: 'A17', rev: 'v1' },
+                    { docId: 'B04', rev: 'active' }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 'topic-class',
+              title: '手工课怎么才能准时开场？',
+              watchState: 'watching',
+              version: 1,
+              lastChecked: '11-29 18:20',
+              pauseReason: '',
+              incompleteReason: '',
+              headline: '3 次晚开场的手工课，都是签到时才开始分材料',
+              summary: '另外 3 次提前分好了材料，都按时开了课。下次备课可以先试试这个办法。',
+              boundary: '目前只有这 6 次活动的过程记得比较全。',
+              prevVersion: null,
+              sources: [{ docId: 'E03', rev: 'v1' }],
+              timeline: [
+                {
+                  id: 'tc-1',
+                  kind: 'created',
+                  time: '11-29 18:20',
+                  badge: '开始留意',
+                  title: '6 篇复盘里，分材料的时间有个共同点',
+                  desc: '提前分材料的 3 次都准时；签到时才分的 3 次都晚了。',
+                  docRefs: [{ docId: 'E03', rev: 'v1' }]
+                }
+              ]
+            },
+            {
+              id: 'topic-room',
+              title: '手工课能提前到周六吗？',
+              watchState: 'watching',
+              version: 1,
+              lastChecked: '12-02 16:18',
+              pauseReason: '',
+              incompleteReason: '',
+              headline: '先照周日的安排上课更稳妥',
+              summary: '二楼活动室已经订好周日了。周六能不能借到场地，还在等回复。',
+              boundary: '彩纸也还没签收。两件事都有了准信，再决定要不要提前。',
+              prevVersion: null,
+              sources: [{ docId: 'F08', rev: 'v1' }],
+              timeline: [
+                {
+                  id: 'tr-1',
+                  kind: 'created',
+                  time: '12-02 16:18',
+                  badge: '开始留意',
+                  title: '周日的活动室订好了',
+                  desc: '接下来等周六的场地回复和彩纸的签收消息。',
+                  docRefs: [{ docId: 'F08', rev: 'v1' }]
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      function createBlankQuestion() {
+        const question = createStateB();
+        question.messages = [];
+        question.restoredNotice = false;
+        return question;
+      }
+
+      const state = {
+        activeTab: 'a',
+        a: createStateA(),
+        b: createBlankQuestion(),
+        c: createStateC()
+      };
+
+      // Remember this comparison on reload. Sandboxed previews can disable storage.
+      const sessionKey = 'axis-insight-prototypes.demo.v1';
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(sessionKey));
+        if (saved && saved.a?.findings?.lib && Array.isArray(saved.b?.messages) && saved.c?.topics?.length) {
+          for (const tab of ['a', 'b', 'c']) {
+            state[tab] = Object.assign(state[tab], saved[tab], { openSource: null });
+          }
+          state.b.restoredNotice = state.b.messages.length > 0;
+        }
+      } catch (_) {}
+      window.addEventListener('pagehide', function () {
+        try { sessionStorage.setItem(sessionKey, JSON.stringify(state)); } catch (_) {}
+      });
+
+      const sourceFocus = {};
+      function closeSource(arch) {
+        state[arch].openSource = null;
+        renderCurrent();
+        const panel = document.getElementById('panel-' + arch);
+        const trigger = panel.querySelectorAll('[data-action="open-source"]')[sourceFocus[arch]];
+        if (trigger) trigger.focus();
+      }
+
+      /* =======================================================================
+         UTILITIES
+         ======================================================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function nowLabel() {
+        return '12-04 10:18';
+      }
+
+      function announce(msg) {
+        const el = document.getElementById('sr-live');
+        if (el) el.textContent = msg;
+      }
+
+
+      function renderCiteChip(ref, archKey) {
+        const doc = SOURCES[ref.docId];
+        if (!doc) return '';
+        const revObj = doc.revisions[ref.rev] || Object.values(doc.revisions)[0];
+        return (
+          '<button type="button" class="cite-chip" data-action="open-source" data-arch="' +
+          archKey +
+          '" data-doc="' +
+          esc(ref.docId) +
+          '" data-rev="' +
+          esc(ref.rev) +
+          '">' +
+          '<span>' +
+          esc(doc.title) +
+          '</span>' +
+          '<span class="mono" style="color:var(--ink-tertiary);font-size:10.5px;">' +
+          esc(revObj.date) +
+          '</span>' +
+          '</button>'
+        );
+      }
+
+      function renderSourceViewer(openSource, archKey) {
+        if (!openSource) return '';
+        const doc = SOURCES[openSource.docId];
+        if (!doc) return '';
+        const revKeys = Object.keys(doc.revisions);
+        const currentRevKey = doc.revisions[openSource.rev] ? openSource.rev : revKeys[0];
+        const revObj = doc.revisions[currentRevKey];
+
+        // Highlight exact quote inside body
+        const rawBody = esc(revObj.body);
+        const rawQuote = esc(revObj.highlight);
+        const highlightedBody = rawQuote && rawBody.indexOf(rawQuote) !== -1
+          ? rawBody.replace(rawQuote, '<mark class="source-highlight">' + rawQuote + '</mark>')
+          : rawBody;
+
+        const revSwitchHtml = revKeys.length > 1
+          ? '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
+            revKeys.map(function (rk) {
+              const label = rk === 'v1' ? '12 月 3 日公告' : rk === 'v2' ? '12 月 4 日补充公告' : rk === 'active' ? '原来的计划' : '取消后的记录';
+              const active = rk === currentRevKey ? 'btn-accent' : '';
+              return (
+                '<button type="button" class="btn btn-sm ' +
+                active +
+                '" data-action="switch-source-rev" data-arch="' +
+                archKey +
+                '" data-doc="' +
+                esc(doc.id) +
+                '" data-rev="' +
+                esc(rk) +
+                '">' +
+                esc(label) +
+                '</button>'
+              );
+            }).join('') +
+            '</div>'
+          : '';
+
+        return (
+          '<section class="source-viewer" id="source-viewer-' + archKey + '" aria-label="原文">' +
+          '  <div class="source-viewer-head">' +
+          '    <div class="source-viewer-title">' +
+          '      <span>' + esc(doc.title) + '</span>' +
+          '      <span class="badge badge-neutral">' + esc(revObj.status) + '</span>' +
+          '    </div>' +
+          '    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                 revSwitchHtml +
+          '      <button type="button" class="btn btn-sm" data-action="close-source" data-arch="' + archKey + '">关闭原文 (Esc)</button>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="source-viewer-body">' +
+          '    <div class="source-meta-grid">' +
+          '      <span>来源：<strong>' + esc(doc.channel) + '</strong></span>' +
+          '      <span>更新于 <span class="mono">' + esc(revObj.rev.replace(/^rev\./, '')) + '</span></span>' +
+          '    </div>' +
+          '    <div class="source-content">' + highlightedBody + '</div>' +
+          '    <div class="source-footer-note">' +
+          '      <span>文中标出了这条发现提到的那句话。</span>' +
+          '    </div>' +
+          '  </div>' +
+          '</section>'
+        );
+      }
+
+      function renderScopePanel(show, archKey) {
+        if (!show) return '';
+        return '<section class="scope-panel" aria-label="示例资料">' +
+          '<div class="scope-panel-head"><strong>这个示例用了哪些资料？</strong>' +
+          '<button type="button" class="btn btn-sm" data-action="toggle-scope" data-arch="' + archKey + '">收起</button></div>' +
+          '<div class="scope-grid">' +
+          '<div class="scope-item"><span><b class="scope-item-name">Craft · 社区信息库</b>馆方公告、场地预约记录</span></div>' +
+          '<div class="scope-item"><span><b class="scope-item-name">滴答清单 · 个人待办</b>周六还书计划与任务状态</span></div>' +
+          '<div class="scope-item"><span><b class="scope-item-name">Obsidian · 日常与复盘</b>续借记录、游记和活动复盘</span></div>' +
+          '</div></section>';
+      }
+
+      /* =======================================================================
+         RENDER DIRECTION A: 发现优先的简报 (Briefing-First)
+         ======================================================================= */
+      function renderA() {
+        const sa = state.a;
+        const f = sa.findings[sa.selectedId] || sa.findings.lib;
+        const listOrder = ['lib', 'pattern', 'tradeoff'];
+        const urgentCount = listOrder.filter(function (k) {
+          return sa.findings[k].priority === 'urgent' && sa.findings[k].status === 'attention';
+        }).length;
+
+        let toastHtml = '';
+        if (sa.toast) {
+          toastHtml =
+            '<div class="receipt-bar ' + esc(sa.toast.tone || '') + '" role="status">' +
+            '  <div class="receipt-left"><span>' + esc(sa.toast.text) + '</span></div>' +
+            '  <div class="receipt-actions">' +
+            (sa.toast.undo ? '<button type="button" class="btn btn-sm" data-action="a-undo">撤销</button>' : '') +
+            '    <button type="button" class="btn btn-sm btn-subtle" data-action="a-dismiss-toast">知道了</button>' +
+            '  </div>' +
+            '</div>';
+        }
+
+        let incompleteHtml = '';
+        if (sa.incompleteError) {
+          incompleteHtml =
+            '<div class="receipt-bar is-amber" role="alert">' +
+            '  <div class="receipt-left">' +
+            '    <span class="badge badge-amber">这次还没查完</span>' +
+            '    <span>' + esc(sa.incompleteError.reason) + '</span>' +
+            '  </div>' +
+            '  <div class="receipt-actions">' +
+            '    <button type="button" class="btn btn-sm btn-amber" data-action="a-retry-incomplete">再试一次</button>' +
+            '    <button type="button" class="btn btn-sm" data-action="a-dismiss-incomplete">收起</button>' +
+            '  </div>' +
+            '</div>';
+        }
+
+        const cardsHtml = listOrder.map(function (id) {
+          const item = sa.findings[id];
+          const isSel = item.id === f.id;
+          let statusBadge = '';
+          if (item.status === 'resolved') {
+            statusBadge = '<span class="badge badge-green">不用再提醒</span>';
+          } else if (item.status === 'handled') {
+            statusBadge = '<span class="badge badge-neutral">已处理</span>';
+          } else if (item.status === 'snoozed') {
+            statusBadge = '<span class="badge badge-neutral">稍后再看</span>';
+          } else if (item.priority === 'urgent') {
+            statusBadge = '<span class="badge badge-amber">可能影响近期安排</span>';
+          } else {
+            statusBadge = '<span class="badge badge-neutral">有空看看</span>';
+          }
+
+          return (
+            '<button type="button" class="brief-card ' + (isSel ? 'is-selected' : '') + '" data-action="a-select" data-id="' + esc(item.id) + '">' +
+            '  <div class="brief-card-top">' +
+                 statusBadge +
+            '  </div>' +
+            '  <div class="brief-card-title">' + esc(item.title) + '</div>' +
+            '  <div class="brief-card-why">' + esc(item.whyRelevant) + '</div>' +
+            '  <div class="brief-card-foot">' +
+            '    <span>' + esc(item.perspective) + '</span>' +
+            '    <span class="mono">' + esc(item.updatedAt) + '</span>' +
+            '  </div>' +
+            '</button>'
+          );
+        }).join('');
+
+        const quietDrawerHtml = sa.showQuietDrawer
+          ? '<div style="padding:8px 10px 10px;border-top:1px solid var(--hairline);background:#FAFAFC;display:flex;flex-direction:column;gap:6px;">' +
+            sa.quietLogs.map(function (q) {
+              return (
+                '<div style="padding:7px 9px;border-radius:8px;background:var(--bg-paper);border:1px solid var(--hairline);font-size:11.5px;display:flex;flex-direction:column;gap:4px;">' +
+                '  <div style="display:flex;justify-content:space-between;gap:6px;color:var(--ink-primary);font-weight:500;">' +
+                '    <span>' + esc(q.title) + '</span>' +
+                '    <span class="mono" style="color:var(--ink-tertiary);">' + esc(q.time) + '</span>' +
+                '  </div>' +
+                '  <div style="color:var(--ink-secondary);">' + esc(q.detail) + '</div>' +
+                (q.docRef ? '<div>' + renderCiteChip(q.docRef, 'a') + '</div>' : '') +
+                '</div>'
+              );
+            }).join('') +
+            '</div>'
+          : '';
+
+        const evidenceHtml = f.sources.map(function (ref) {
+          const doc = SOURCES[ref.docId];
+          const revObj = doc.revisions[ref.rev] || Object.values(doc.revisions)[0];
+          return (
+            '<div class="evidence-card">' +
+            '  <div class="evidence-top">' +
+            '    <span><strong>' + esc(doc.title) + '</strong> · ' + esc(doc.channel) + '</span>' +
+            '    <div style="display:flex;align-items:center;gap:6px;">' +
+            '      <span class="mono" style="color:var(--ink-tertiary);">' + esc(revObj.date) + '</span>' +
+            '      <button type="button" class="btn btn-sm btn-accent" data-action="open-source" data-arch="a" data-doc="' + esc(ref.docId) + '" data-rev="' + esc(ref.rev) + '">打开原文</button>' +
+            '    </div>' +
+            '  </div>' +
+            '  <blockquote class="evidence-quote">“' + esc(revObj.highlight) + '”</blockquote>' +
+            '</div>'
+          );
+        }).join('');
+
+        let diffHtml = '';
+        if (f.prevVersion && sa.showDiff) {
+          diffHtml =
+            '<div class="diff-box">' +
+            '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '    <span class="diff-label">这次改了什么</span>' +
+            '    <button type="button" class="btn btn-sm" data-action="a-toggle-diff">收起对比</button>' +
+            '  </div>' +
+            '  <div class="diff-line diff-old">之前（v' + f.prevVersion.version + '）：' + esc(f.prevVersion.title) + '</div>' +
+            '  <div class="diff-line diff-new">现在（v' + f.version + '）：' + esc(f.title) + '</div>' +
+            '</div>';
+        }
+
+        const correctionsLogHtml = f.corrections.length
+          ? '<div style="display:flex;flex-direction:column;gap:5px;padding-top:4px;">' +
+            f.corrections.map(function (c) {
+              return (
+                '<div style="font-size:11.5px;color:var(--ink-secondary);padding:6px 9px;border-radius:7px;background:var(--bg-paper);border:1px solid var(--hairline);">' +
+                '  <strong>你的补充：</strong>' + esc(c.input) + ' → <span style="color:var(--ink-primary);">' + esc(c.outcome) + '</span>' +
+                '</div>'
+              );
+            }).join('') +
+            '</div>'
+          : '';
+
+        const statusTag =
+          f.status === 'resolved'
+            ? '<span class="badge badge-green">不用再提醒</span>'
+            : f.status === 'handled'
+              ? '<span class="badge badge-neutral">已处理</span>'
+              : f.status === 'snoozed'
+                ? '<span class="badge badge-neutral">明天再看</span>'
+                : f.priority === 'urgent'
+                  ? '<span class="badge badge-amber">可能影响近期安排</span>'
+                  : '<span class="badge badge-neutral">有空看看</span>';
+
+        const panel = document.getElementById('panel-a');
+        panel.innerHTML =
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '  <div class="arch-intro">' +
+          '    <div><strong>发现简报</strong> · 看看最近有什么变化，和你手头的事有什么关系。</div>' +
+          '    <div class="arch-intro-meta">' +
+          '      <button type="button" class="btn btn-sm" data-action="toggle-scope" data-arch="a">查看示例资料 ▾</button>' +
+          '    </div>' +
+          '  </div>' +
+             renderScopePanel(sa.showScopePanel, 'a') +
+          '  <details class="scenario-strip"' + (state[state.activeTab].showScenarios ? ' open' : '') + '>' +
+          '    <summary class="scenario-label">试试图书馆资料有变化时会怎样</summary>' +
+          '    <div class="scenario-buttons">' +
+          '      <button type="button" class="scenario-btn" data-action="a-sim-update">馆方宣布周日加开</button>' +
+          '      <button type="button" class="scenario-btn" data-action="a-sim-cancel">已在线续借</button>' +
+          '      <button type="button" class="scenario-btn" data-action="a-sim-dup">再收到同一份公告</button>' +
+          '      <button type="button" class="scenario-btn is-warn" data-action="a-sim-fail">滴答清单暂时不可读</button>' +
+          '    </div>' +
+          '  </details>' +
+             incompleteHtml +
+             toastHtml +
+             renderSourceViewer(sa.openSource, 'a') +
+          '  <div class="brief-layout">' +
+          '    <aside class="paper brief-list-paper" aria-label="简报清单">' +
+          '      <div class="panel-header">' +
+          '        <h2 class="panel-title">今日简报</h2>' +
+          '        <span class="panel-sub">' + (urgentCount ? urgentCount + ' 条和近期安排有关' : '近期安排暂无变化') + ' · 共 3 条</span>' +
+          '      </div>' +
+          '      <div class="brief-items">' + cardsHtml + '</div>' +
+          '      <div class="list-footer-bar">' +
+          '        <span>还有 ' + sa.quietLogs.length + ' 条看过的记录</span>' +
+          '        <button type="button" class="btn btn-sm btn-subtle" data-action="a-toggle-quiet">' + (sa.showQuietDrawer ? '收起记录' : '展开记录') + '</button>' +
+          '      </div>' +
+                 quietDrawerHtml +
+          '    </aside>' +
+          '    <article class="paper brief-detail-paper" aria-label="发现简报正文">' +
+          '      <div style="display:flex;flex-direction:column;gap:8px;">' +
+          '        <div class="finding-meta-row">' +
+                     statusTag +
+          '          <span class="mono" style="color:var(--ink-tertiary);">更新于 ' + esc(f.updatedAt) + '</span>' +
+                     (f.prevVersion
+                       ? '<button type="button" class="btn btn-sm btn-subtle" data-action="a-toggle-diff">' + (sa.showDiff ? '收起对比' : '看看之前怎么说') + '</button>'
+                       : '') +
+          '        </div>' +
+          '        <h1 class="finding-headline">' + esc(f.title) + '</h1>' +
+          '      </div>' +
+                 diffHtml +
+          '      <div class="two-sentences">' +
+          '        <div class="sentence-box">' +
+          '          <span class="sentence-box-label">怎么回事</span>' +
+          '          <div class="sentence-box-text">' + esc(f.whatHappened) + '</div>' +
+          '        </div>' +
+          '        <div class="sentence-box">' +
+          '          <span class="sentence-box-label">和你有什么关系</span>' +
+          '          <div class="sentence-box-text">' + esc(f.whyRelevant) + '</div>' +
+          '        </div>' +
+          '      </div>' +
+          '      <div class="boundary-note">' + esc(f.boundary) + '</div>' +
+          '      <section style="display:flex;flex-direction:column;gap:8px;">' +
+          '        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;">' +
+          '          <strong style="font-size:12.5px;color:var(--ink-primary);">相关记录</strong>' +
+          '        </div>' +
+          '        <div class="evidence-list">' + evidenceHtml + '</div>' +
+          '      </section>' +
+                 (f.id === 'lib'
+                   ? '<details class="disclosure">' +
+                     '  <summary><span>这是怎么发现的？</span><span class="disclosure-toggle"><span class="disclosure-toggle-arrow">▾</span></span></summary>' +
+                     '  <div class="disclosure-body">' +
+                     FIVE_ROUND_TRACE.map(function (t) {
+                       return '<div class="trace-step"><span class="trace-round">' + esc(t.round) + '</span><span>' + esc(t.text) + '</span></div>';
+                     }).join('') +
+                     '  </div>' +
+                     '</details>'
+                   : '') +
+          '      <section class="correction-box" aria-label="还有什么新情况？">' +
+          '        <div class="correction-head">' +
+          '          <strong>还有什么新情况？</strong>' +
+          '        </div>' +
+                   (f.id === 'lib'
+                     ? '<div class="preset-chips">' +
+                       '  <button type="button" class="preset-chip" data-action="a-quick-correct" data-preset="renew">示例：我已在线上续借，周六不用去了</button>' +
+                       '  <button type="button" class="preset-chip" data-action="a-quick-correct" data-preset="sunday">示例：馆方刚补发周日临时加开公告</button>' +
+                       '  <button type="button" class="preset-chip" data-action="a-quick-correct" data-preset="west">示例：我其实打算改去西馆还书</button>' +
+                       '</div>'
+                     : '') +
+          '        <form class="input-row" data-form="a-correct">' +
+          '          <input type="text" class="text-input" id="a-correction-input" aria-label="补充情况" value="' + esc(sa.draftCorrection) + '" placeholder="有哪里不对，或是后来有了变化？" />' +
+          '          <button type="submit" class="btn btn-primary">发给 Axis</button>' +
+          '        </form>' +
+                   correctionsLogHtml +
+          '      </section>' +
+          '      <div class="action-footer">' +
+          '        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+          '          <button type="button" class="btn ' + (f.status === 'handled' ? 'btn-accent' : '') + '" data-action="a-mark-handled">' + (f.status === 'handled' ? '撤销已处理' : '标为已处理') + '</button>' +
+          '          <button type="button" class="btn ' + (f.status === 'snoozed' ? 'btn-accent' : '') + '" data-action="a-mark-snoozed">' + (f.status === 'snoozed' ? '改为今天看' : '明天再看') + '</button>' +
+          '          <button type="button" class="btn ' + (f.watching ? 'btn-accent' : '') + '" data-action="a-toggle-watch">' + (f.watching ? '取消留意' : '帮我留意') + '</button>' +
+          '        </div>' +
+          '      </div>' +
+          '    </article>' +
+          '  </div>' +
+          '</div>';
+      }
+
+      /* =======================================================================
+         RENDER DIRECTION B: 提问优先的调查对话 (Inquiry-First Conversation)
+         ======================================================================= */
+      function renderB() {
+        const sb = state.b;
+
+        let toastHtml = '';
+        if (sb.toast) {
+          toastHtml =
+            '<div class="receipt-bar ' + esc(sb.toast.tone || '') + '" role="status">' +
+            '  <div class="receipt-left"><span>' + esc(sb.toast.text) + '</span></div>' +
+            '  <div class="receipt-actions">' +
+            (sb.toast.undo ? '<button type="button" class="btn btn-sm" data-action="b-undo">撤销</button>' : '') +
+            '    <button type="button" class="btn btn-sm btn-subtle" data-action="b-dismiss-toast">关闭</button>' +
+            '  </div>' +
+            '</div>';
+        }
+
+        const turnsHtml = sb.messages.length === 0
+          ? '<div style="padding:28px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">' +
+            '  <div style="font-size:17px;font-weight:650;color:var(--ink-primary);">你想从资料里弄清什么？</div>' +
+            '  <div style="font-size:13px;color:var(--ink-secondary);max-width:520px;">从下面选一个问题试试。</div>' +
+            '  <div class="preset-chips" style="justify-content:center;padding-top:4px;">' +
+            '    <button type="button" class="preset-chip" data-action="b-start-case" data-case="lib">我周六还能去东馆还书吗？</button>' +
+            '    <button type="button" class="preset-chip" data-action="b-start-case" data-case="pattern">最近几次手工课为什么常常晚开场？</button>' +
+            '    <button type="button" class="preset-chip" data-action="b-start-case" data-case="tradeoff">这次手工课要不要提前到周六？</button>' +
+            '  </div>' +
+            '</div>'
+          : sb.messages.map(function (m) {
+              if (m.role === 'user') {
+                return (
+                  '<div class="turn-user">' +
+                  '  <div class="turn-user-meta">' + esc(m.time) + '</div>' +
+                  '  <div>' + esc(m.text) + '</div>' +
+                  '</div>'
+                );
+              }
+
+              const kindClass = m.kind === 'quiet' ? 'is-quiet' : m.kind === 'incomplete' ? 'is-incomplete' : '';
+              const badgeHtml =
+                m.kind === 'found'
+                  ? '<span class="badge badge-blue">答复 · ' + esc(m.versionTag || 'v1') + '</span>'
+                  : m.kind === 'updated'
+                    ? '<span class="badge badge-green">有了新消息 · ' + esc(m.versionTag || 'v2') + '</span>'
+                    : m.kind === 'quiet'
+                      ? ''
+                      : m.kind === 'incomplete'
+                        ? '<span class="badge badge-amber">还没查完</span>'
+                        : '<span class="badge badge-neutral">关于这个示例</span>';
+
+              const diffHtml = m.diff
+                ? '<div class="diff-box">' +
+                  '  <div class="diff-label">和上次相比</div>' +
+                  '  <div class="diff-line diff-old">之前（v1）　' + esc(m.diff.oldText) + '</div>' +
+                  '  <div class="diff-line diff-new">现在（v2）　' + esc(m.diff.newText) + '</div>' +
+                  '</div>'
+                : '';
+
+              const traceHtml = m.trace && m.trace.length
+                ? '<details class="disclosure">' +
+                  '  <summary><span>这件事是怎么查到的？</span><span class="disclosure-toggle"><span class="disclosure-toggle-arrow">▾</span></span></summary>' +
+                  '  <div class="disclosure-body">' +
+                  m.trace.map(function (t) {
+                    return '<div class="trace-step"><span class="trace-round">' + esc(t.round) + '</span><span>' + esc(t.text) + '</span></div>';
+                  }).join('') +
+                  '  </div>' +
+                  '</details>'
+                : '';
+
+              const citesHtml = m.sources && m.sources.length
+                ? '<div class="turn-cites">' +
+                  m.sources.map(function (ref) { return renderCiteChip(ref, 'b'); }).join('') +
+                  '</div>'
+                : '';
+
+              let footerHtml = '';
+              if (m.kind === 'incomplete' && m.retryable) {
+                footerHtml =
+                  '<div class="turn-receipt">' +
+                  '  <span>你的问题还在这里。</span>' +
+                  '  <button type="button" class="btn btn-sm btn-amber" data-action="b-retry-turn" data-msg-id="' + esc(m.id) + '">再查一次</button>' +
+                  '</div>';
+              } else if (m.id === sb.savedMessageId) {
+                const statusText = sb.savedRemoved
+                  ? '已从发现里移除，对话还在。'
+                  : sb.savedResolved
+                    ? '还书提醒已收起。'
+                    : '已存到发现 · v' + sb.savedVersion + '';
+                footerHtml =
+                  '<div class="turn-receipt">' +
+                  '  <span>' + esc(statusText) + '</span>' +
+                  '  <div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                  (!sb.savedRemoved
+                    ? '<button type="button" class="btn btn-sm" data-action="b-undo-save">' + (sb.prevSavedState ? '撤销更新' : '从发现里移除') + '</button>'
+                    : '<button type="button" class="btn btn-sm btn-accent" data-action="b-restore-save">放回发现</button>') +
+                  '  </div>' +
+                  '</div>';
+              }
+
+              return (
+                '<div class="turn-assistant ' + kindClass + '">' +
+                '  <div class="turn-assistant-head">' +
+                     badgeHtml +
+                '    <span class="mono" style="font-size:11px;color:var(--ink-tertiary);">' + esc(m.time) + '</span>' +
+                '  </div>' +
+                '  <h2 class="turn-conclusion">' + esc(m.headline) + '</h2>' +
+                '  <p class="turn-detail">' + esc(m.detail) + '</p>' +
+                   diffHtml +
+                   (m.boundary ? '<div class="boundary-note">' + esc(m.boundary) + '</div>' : '') +
+                   citesHtml +
+                   traceHtml +
+                   footerHtml +
+                '</div>'
+              );
+            }).join('');
+
+        const panel = document.getElementById('panel-b');
+        panel.innerHTML =
+          '<div class="ask-canvas">' +
+          '  <div class="arch-intro">' +
+          '    <div><strong>从提问开始</strong> · 看完回答，还可以接着问。</div>' +
+          '    <div class="arch-intro-meta">' +
+          (sb.messages.length ? '      <button type="button" class="btn btn-sm" data-action="b-new-thread">+ 问个新问题</button>' : '') +
+          '    </div>' +
+          '  </div>' +
+          '  <details class="scenario-strip"' + (state[state.activeTab].showScenarios ? ' open' : '') + '>' +
+          '    <summary class="scenario-label">如果情况变了呢？</summary>' +
+          '    <div class="scenario-buttons">' +
+          '      <button type="button" class="scenario-btn" data-action="b-followup" data-kind="update">馆方更新了公告</button>' +
+          '      <button type="button" class="scenario-btn" data-action="b-followup" data-kind="cancel">我已经在线续借</button>' +
+          '      <button type="button" class="scenario-btn" data-action="b-followup" data-kind="dup">这份公告有人转发过</button>' +
+          '      <button type="button" class="scenario-btn is-warn" data-action="b-followup" data-kind="fail">暂时连不上滴答清单</button>' +
+          '    </div>' +
+          '  </details>' +
+             renderScopePanel(sb.showScopePanel, 'b') +
+             toastHtml +
+             renderSourceViewer(sb.openSource, 'b') +
+          '  <section class="paper" aria-label="这次对话">' +
+          '    <div class="ask-topbar" style="border-bottom:1px solid var(--hairline);">' +
+          '      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '        <strong style="font-size:13px;">这次对话</strong>' +
+                   (sb.restoredNotice && sb.messages.length > 0
+                     ? '<span class="badge badge-neutral">接着上次聊</span>'
+                     : '') +
+          '      </div>' +
+          '      <button type="button" class="btn btn-sm" data-action="toggle-scope" data-arch="b">查看示例资料 ▾</button>' +
+          '    </div>' +
+          '    <div class="ask-thread">' + turnsHtml + '</div>' +
+          '  </section>' +
+          '  <section class="paper ask-composer-paper" aria-label="提问或继续追问">' +
+          '    <form class="input-row" data-form="b-ask">' +
+          '      <input type="text" class="text-input" id="b-question-input" value="' + esc(sb.draftQuestion) + '" aria-label="提问或追问" placeholder="' + (sb.messages.length ? '继续追问，例如：我已经续借了，还需要去吗？' : '例如：周末去图书馆还书会受影响吗？') + '" />' +
+          '      <button type="submit" class="btn btn-primary">发送</button>' +
+          '    </form>' +
+          '    <div class="ask-composer-tools">' +
+          '      <span style="font-size:11.5px;color:var(--ink-tertiary);">示例里有还书计划、手工课记录和场地预约。</span>' +
+          '    </div>' +
+          '  </section>' +
+          '</div>';
+        if (!sb.messages.length || sb.caseId !== 'lib' || !sb.messages.some(function (m) { return m.kind === 'found'; })) {
+          panel.querySelector('.scenario-strip')?.remove();
+        }
+      }
+
+      /* =======================================================================
+         RENDER DIRECTION C: 留意优先的主题工作台 (Watch-Topic Workbench)
+         ======================================================================= */
+      function topicStateMeta(watchState) {
+        switch (watchState) {
+          case 'changed':
+            return { label: '有新变化', badge: 'badge-blue', dot: 'dot-blue' };
+          case 'watching':
+            return { label: '留意中', badge: 'badge-green', dot: 'dot-green' };
+          case 'paused':
+            return { label: '已暂停', badge: 'badge-neutral', dot: 'dot-gray' };
+          case 'incomplete':
+            return { label: '还没查清', badge: 'badge-amber', dot: 'dot-amber' };
+          case 'resolved':
+            return { label: '不必再跑一趟', badge: 'badge-green', dot: 'dot-green' };
+          default:
+            return { label: '留意中', badge: 'badge-neutral', dot: 'dot-gray' };
+        }
+      }
+
+      function renderC() {
+        const sc = state.c;
+        const topic = sc.topics.find(function (t) { return t.id === sc.selectedTopicId; }) || sc.topics[0];
+        const meta = topicStateMeta(topic.watchState);
+
+        let toastHtml = '';
+        if (sc.toast) {
+          toastHtml =
+            '<div class="receipt-bar ' + esc(sc.toast.tone || '') + '" role="status">' +
+            '  <div class="receipt-left"><span>' + esc(sc.toast.text) + '</span></div>' +
+            '  <div class="receipt-actions">' +
+            (sc.toast.undo ? '<button type="button" class="btn btn-sm" data-action="c-undo">撤销</button>' : '') +
+            '    <button type="button" class="btn btn-sm btn-subtle" data-action="c-dismiss-toast">关闭</button>' +
+            '  </div>' +
+            '</div>';
+        }
+
+        const topicRowsHtml = sc.topics.map(function (t) {
+          const tm = topicStateMeta(t.watchState);
+          const sel = t.id === topic.id;
+          return (
+            '<button type="button" class="topic-row ' + (sel ? 'is-selected' : '') + '" data-action="c-select-topic" data-id="' + esc(t.id) + '">' +
+            '  <div class="topic-row-top">' +
+            '    <span class="badge ' + tm.badge + '"><span class="status-dot ' + tm.dot + '"></span>' + esc(tm.label) + '</span>' +
+            '    <span class="mono" style="font-size:11px;color:var(--ink-tertiary);">v' + t.version + '</span>' +
+            '  </div>' +
+            '  <div class="topic-row-title">' + esc(t.title) + '</div>' +
+            '  <div class="topic-row-meta">' +
+            '    <span>' + t.timeline.length + ' 条记录</span>' +
+            '    <span class="mono">' + esc(t.lastChecked) + '</span>' +
+            '  </div>' +
+            '</button>'
+          );
+        }).join('');
+
+        let stateBannerHtml = '';
+        if (topic.watchState === 'incomplete') {
+          stateBannerHtml =
+            '<div class="receipt-bar is-amber" role="alert">' +
+            '  <div class="receipt-left">' +
+            '    <span class="badge badge-amber">上次没查完</span>' +
+            '    <span>' + esc(topic.incompleteReason) + '</span>' +
+            '  </div>' +
+            '  <div class="receipt-actions">' +
+            '    <button type="button" class="btn btn-sm btn-amber" data-action="c-retry-topic">再试一次</button>' +
+            '  </div>' +
+            '</div>';
+        } else if (topic.watchState === 'paused') {
+          stateBannerHtml =
+            '<div class="receipt-bar is-neutral">' +
+            '  <div class="receipt-left">' +
+            '    <span class="badge badge-neutral">已暂停</span>' +
+            '    <span>' + esc(topic.pauseReason || '这件事先放一放，之前的记录还在。') + '</span>' +
+            '  </div>' +
+            '  <div class="receipt-actions">' +
+            '    <button type="button" class="btn btn-sm btn-primary" data-action="c-toggle-pause">继续留意</button>' +
+            '  </div>' +
+            '</div>';
+        }
+
+        const diffHtml = topic.prevVersion && sc.showDiff
+          ? '<div class="diff-box">' +
+            '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '    <span class="diff-label">这次改了什么</span>' +
+            '    <div style="display:flex;gap:6px;">' +
+            '      <button type="button" class="btn btn-sm" data-action="c-undo">撤销这次修改</button>' +
+            '      <button type="button" class="btn btn-sm btn-subtle" data-action="c-toggle-diff">收起</button>' +
+            '    </div>' +
+            '  </div>' +
+            '  <div class="diff-line diff-old">之前（v' + topic.prevVersion.version + '）　' + esc(topic.prevVersion.headline) + '</div>' +
+            '  <div class="diff-line diff-new">现在（v' + topic.version + '）　' + esc(topic.headline) + '</div>' +
+            '</div>'
+          : '';
+
+        const timelineHtml = topic.timeline.map(function (ev) {
+          const nodeColor =
+            ev.kind === 'change' ? 'var(--accent)'
+              : ev.kind === 'incomplete' ? 'var(--amber)'
+                : ev.kind === 'quiet' ? '#94A3B8'
+                  : ev.kind === 'paused' ? '#71717A'
+                    : 'var(--green)';
+          const cardCls = ev.kind === 'incomplete' ? 'is-incomplete' : ev.kind === 'quiet' ? 'is-quiet' : '';
+          const badgeCls =
+            ev.kind === 'change' ? 'badge-blue'
+              : ev.kind === 'incomplete' ? 'badge-amber'
+                : ev.kind === 'created' || ev.kind === 'resumed' ? 'badge-green'
+                  : 'badge-neutral';
+
+          return (
+            '<div class="timeline-item">' +
+            '  <div class="timeline-rail">' +
+            '    <span class="timeline-node" style="background:' + nodeColor + ';"></span>' +
+            '    <span class="timeline-line"></span>' +
+            '  </div>' +
+            '  <div class="timeline-card ' + cardCls + '">' +
+            '    <div class="timeline-card-top">' +
+            '      <span class="badge ' + badgeCls + '">' + esc(ev.badge) + '</span>' +
+            '      <span class="mono">' + esc(ev.time) + '</span>' +
+            '    </div>' +
+            '    <div class="timeline-card-title">' + esc(ev.title) + '</div>' +
+            (ev.desc ? '<div class="timeline-card-desc">' + esc(ev.desc) + '</div>' : '') +
+                 (ev.docRefs && ev.docRefs.length
+                   ? '<div class="turn-cites" style="padding-top:3px;">' + ev.docRefs.map(function (r) { return renderCiteChip(r, 'c'); }).join('') + '</div>'
+                   : '') +
+                 (ev.retryable && topic.watchState === 'incomplete'
+                   ? '<div style="padding-top:4px;"><button type="button" class="btn btn-sm btn-amber" data-action="c-retry-topic">再试一次</button></div>'
+                   : '') +
+            '  </div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const panel = document.getElementById('panel-c');
+        panel.innerHTML =
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '  <div class="arch-intro">' +
+          '    <div><strong>留意主题</strong> · 看看你关心的几件事，最近有没有新消息。</div>' +
+          '    <div class="arch-intro-meta">' +
+          '      <button type="button" class="btn btn-sm" data-action="toggle-scope" data-arch="c">查看示例资料 ▾</button>' +
+          '    </div>' +
+          '  </div>' +
+             renderScopePanel(sc.showScopePanel, 'c') +
+          '  <form class="paper topic-create-bar" data-form="c-create-topic" aria-label="新建留意主题">' +
+          '    <input type="text" class="text-input" id="c-new-topic-input" aria-label="想持续留意的事" value="' + esc(sc.draftNewTopic) + '" placeholder="你想持续留意哪件事？例如，周五的彩纸签收了吗？" />' +
+          '    <button type="submit" class="btn btn-primary">开始留意</button>' +
+          '  </form>' +
+          '  <details class="scenario-strip"' + (state[state.activeTab].showScenarios ? ' open' : '') + '>' +
+          '    <summary class="scenario-label">试试图书馆资料有变化时会怎样</summary>' +
+          '    <div class="scenario-buttons">' +
+          '      <button type="button" class="scenario-btn" data-action="c-sim-change">馆方宣布周日加开</button>' +
+          '      <button type="button" class="scenario-btn" data-action="c-sim-cancel">收到续借成功记录</button>' +
+          '      <button type="button" class="scenario-btn" data-action="c-sim-dup">再收到同一份公告</button>' +
+          '      <button type="button" class="scenario-btn is-warn" data-action="c-sim-fail">暂时打不开滴答清单</button>' +
+          '    </div>' +
+          '  </details>' +
+             toastHtml +
+             renderSourceViewer(sc.openSource, 'c') +
+          '  <div class="topic-layout">' +
+          '    <aside class="paper topic-list-paper" aria-label="正在留意的主题列表">' +
+          '      <div class="panel-header">' +
+          '        <h2 class="panel-title">我在留意的事</h2>' +
+          '        <span class="panel-sub">' + sc.topics.length + ' 件事</span>' +
+          '      </div>' +
+          '      <div class="topic-list">' + topicRowsHtml + '</div>' +
+          '    </aside>' +
+          '    <section class="paper topic-stage" aria-label="这件事的近况和记录">' +
+          '      <div class="topic-head">' +
+          '        <div class="topic-head-info">' +
+          '          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+          '            <span class="badge ' + meta.badge + '"><span class="status-dot ' + meta.dot + '"></span>' + esc(meta.label) + '</span>' +
+          '            <span class="badge badge-neutral mono">当前 v' + topic.version + '</span>' +
+          '            <span style="font-size:11.5px;color:var(--ink-tertiary);">最近记录 <span class="mono">' + esc(topic.lastChecked) + '</span></span>' +
+          '          </div>' +
+          '          <h1 class="topic-head-title">' + esc(topic.title) + '</h1>' +
+          '        </div>' +
+          '        <div class="topic-head-controls">' +
+          '          <button type="button" class="btn btn-sm" data-action="c-recheck-now">再看一眼</button>' +
+          '          <button type="button" class="btn btn-sm ' + (topic.watchState === 'paused' ? 'btn-primary' : '') + '" data-action="c-toggle-pause">' + (topic.watchState === 'paused' ? '继续留意' : '暂停留意') + '</button>' +
+          (topic.watchState === 'changed'
+            ? '<button type="button" class="btn btn-sm btn-accent" data-action="c-ack-change">知道了</button>'
+            : '') +
+          '        </div>' +
+          '      </div>' +
+                 stateBannerHtml +
+          '      <div class="current-truth-card ' + (topic.watchState === 'changed' ? 'is-changed' : topic.watchState === 'paused' ? 'is-paused' : '') + '">' +
+          '        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+          '          <span style="font-size:11.5px;font-weight:600;color:var(--ink-tertiary);">近况</span>' +
+                     (topic.prevVersion && !sc.showDiff
+                       ? '<button type="button" class="btn btn-sm btn-subtle" data-action="c-toggle-diff">和上次比比</button>'
+                       : '') +
+          '        </div>' +
+          '        <div style="font-size:16px;font-weight:650;color:var(--ink-primary);line-height:1.42;">' + esc(topic.headline) + '</div>' +
+          '        <div style="font-size:13.5px;color:var(--ink-body);line-height:1.62;">' + esc(topic.summary) + '</div>' +
+          (topic.boundary ? '<div class="boundary-note">' + esc(topic.boundary) + '</div>' : '') +
+          (topic.sources.length ? '<div class="turn-cites">' + topic.sources.map(function (r) { return renderCiteChip(r, 'c'); }).join('') + '</div>' : '') +
+          '      </div>' +
+                 diffHtml +
+          '      <section style="display:flex;flex-direction:column;gap:9px;">' +
+          '        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+          '          <strong style="font-size:13px;color:var(--ink-primary);">之前的记录</strong>' +
+          '        </div>' +
+          '        <div class="timeline">' + timelineHtml + '</div>' +
+          '      </section>' +
+          '    </section>' +
+          '  </div>' +
+          '</div>';
+        if (topic.id !== 'topic-lib') panel.querySelector('.scenario-strip')?.remove();
+      }
+
+      /* =======================================================================
+         TAB SWITCHING & HASH ROUTING (Safe in file:// and inline iframe)
+         ======================================================================= */
+      function setActiveTab(tab, updateHash) {
+        if (tab !== 'a' && tab !== 'b' && tab !== 'c') tab = 'a';
+        state.activeTab = tab;
+
+        ['a', 'b', 'c'].forEach(function (k) {
+          const btn = document.getElementById('tab-' + k);
+          const panel = document.getElementById('panel-' + k);
+          const active = k === tab;
+          if (btn) {
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.setAttribute('tabindex', active ? '0' : '-1');
+          }
+          if (panel) {
+            panel.classList.toggle('hidden', !active);
+          }
+        });
+
+        renderCurrent();
+
+        if (updateHash) {
+          try {
+            if (window.history && typeof window.history.replaceState === 'function') {
+              window.history.replaceState(null, '', '#' + tab);
+            } else {
+              window.location.hash = '#' + tab;
+            }
+          } catch (_) {
+            // Safe fallback inside sandboxed inline-render frames
+          }
+        }
+      }
+
+      function parseInitialHash() {
+        try {
+          const h = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+          if (h === 'b' || h === 'ask' || h === 'inquiry') return 'b';
+          if (h === 'c' || h === 'topic' || h === 'watch') return 'c';
+          if (h === 'a' || h === 'brief' || h === 'finding') return 'a';
+        } catch (_) {}
+        return 'a';
+      }
+
+      function renderCurrent() {
+        if (state.activeTab === 'a') renderA();
+        else if (state.activeTab === 'b') renderB();
+        else renderC();
+      }
+
+      function scrollSourceIntoView(archKey) {
+        const el = document.getElementById('source-viewer-' + archKey);
+        if (el && typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      /* =======================================================================
+         ACTIONS FOR DIRECTION A
+         ======================================================================= */
+      function unchangedLibraryImpact(sources, update) {
+        if (sources.some(function (s) { return s.docId === 'B04' && s.rev === 'cancelled'; })) {
+          return '还书计划已取消，周末公告不再影响这次还书。';
+        }
+        if (update && sources.some(function (s) { return s.docId === 'A17' && s.rev === 'v2'; })) {
+          return '这版周日加开公告已经核对过，判断没有变化。';
+        }
+        return '';
+      }
+
+      function applyALibUpdate(reasonLabel, correction) {
+        const sa = state.a;
+        const lib = sa.findings.lib;
+        const unchanged = unchangedLibraryImpact(lib.sources, true) ||
+          (lib.status === 'resolved' ? '你已经改了去东馆的安排，这份公告不会影响这次还书。' : '');
+        if (unchanged) {
+          sa.incompleteError = null;
+          sa.toast = { tone: 'is-neutral', text: unchanged, undo: false };
+          renderA();
+          return;
+        }
+        lib.prevVersion = {
+          version: lib.version,
+          title: lib.title,
+          whatHappened: lib.whatHappened,
+          whyRelevant: lib.whyRelevant,
+          boundary: lib.boundary,
+          status: lib.status,
+          sources: lib.sources.slice()
+        };
+        if (correction) lib.corrections.unshift({ input: correction, outcome: '馆方确认周日加开' });
+        lib.version = lib.version + 1;
+        lib.updatedAt = nowLabel();
+        lib.status = 'attention';
+        lib.title = '东馆周日加开，晚一天还书也免逾期费';
+        lib.whatHappened = '馆方 12 月 4 日补发了通知。东馆周六仍然闭馆，周日 09:00–17:00 临时开放。原定周六到期的书免两天逾期费。';
+        lib.whyRelevant = '你的两本书都是周六到期，可以周日去东馆还，不用赶在周五跑一趟。';
+        lib.boundary = '你的待办仍然记在周六。如果已经续借，可以在下面补充一句。';
+        lib.sources = [
+          { docId: 'A17', rev: 'v2' },
+          { docId: 'B04', rev: 'active' }
+        ];
+        sa.selectedId = 'lib';
+        sa.showDiff = true;
+        sa.incompleteError = null;
+        sa.toast = {
+          tone: 'is-green',
+          text: reasonLabel + '。周日去东馆也来得及。',
+          undo: true
+        };
+        announce(sa.toast.text);
+        renderA();
+      }
+
+      function applyALibCancel(reasonLabel, correction) {
+        const sa = state.a;
+        const lib = sa.findings.lib;
+        const unchanged = unchangedLibraryImpact(lib.sources, false);
+        if (unchanged) {
+          sa.incompleteError = null;
+          sa.toast = { tone: 'is-neutral', text: unchanged, undo: false };
+          renderA();
+          return;
+        }
+        lib.prevVersion = {
+          version: lib.version,
+          title: lib.title,
+          whatHappened: lib.whatHappened,
+          whyRelevant: lib.whyRelevant,
+          boundary: lib.boundary,
+          status: lib.status,
+          sources: lib.sources.slice()
+        };
+        lib.version = lib.version + 1;
+        lib.updatedAt = nowLabel();
+        lib.status = 'resolved';
+        if (correction) lib.corrections.unshift({ input: correction, outcome: '看到了续借记录，已收起提醒' });
+        lib.title = '书已续借到 12 月 19 日，周六不用跑一趟了';
+        lib.whatHappened = '12 月 4 日的借阅记录写着，两本书都已续借到 12 月 19 日。滴答清单里的周六还书待办也取消了。';
+        lib.whyRelevant = '这两本书可以晚些再还。周六东馆闭馆的提醒已经收起来了。';
+        lib.boundary = '这份续借记录只提到这两本书。';
+        lib.sources = [
+          { docId: 'D12', rev: 'v1' },
+          { docId: 'B04', rev: 'cancelled' }
+        ];
+        sa.quietLogs.unshift({
+          time: nowLabel(),
+          title: '两本书已经续借',
+          detail: '新到期日是 12 月 19 日，原来的周六还书待办已取消。',
+          docRef: { docId: 'D12', rev: 'v1' }
+        });
+        sa.selectedId = 'lib';
+        sa.showDiff = true;
+        sa.incompleteError = null;
+        sa.toast = {
+          tone: 'is-green',
+          text: reasonLabel + '。已收起周六的还书提醒。',
+          undo: true
+        };
+        announce(sa.toast.text);
+        renderA();
+      }
+
+      function applyACorrectionText(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+        const sa = state.a;
+        const f = sa.findings[sa.selectedId];
+        sa.draftCorrection = '';
+
+        if (f.id === 'lib' && (text.indexOf('续借') !== -1 || text.indexOf('不去') !== -1 || text.indexOf('不用去') !== -1 || text.indexOf('取消') !== -1)) {
+          applyALibCancel('看到你说的续借记录了', text);
+          return;
+        }
+        if (f.id === 'lib' && (text.indexOf('周日') !== -1 || text.indexOf('加开') !== -1 || text.indexOf('新公告') !== -1 || text.indexOf('补发') !== -1)) {
+          applyALibUpdate('馆方确实补发了通知', text);
+          return;
+        }
+        if (f.id === 'lib' && text.indexOf('西馆') !== -1) {
+          if (f.status === 'resolved' || unchangedLibraryImpact(f.sources, false)) {
+            sa.toast = { tone: 'is-neutral', text: '这次本来就不用去东馆，原来的提醒已经收起来了。', undo: false };
+            renderA();
+            return;
+          }
+          f.prevVersion = {
+            version: f.version,
+            title: f.title,
+            whatHappened: f.whatHappened,
+            whyRelevant: f.whyRelevant,
+            boundary: f.boundary,
+            status: f.status,
+            sources: f.sources.slice()
+          };
+          f.version += 1;
+          f.updatedAt = nowLabel();
+          f.status = 'resolved';
+          f.title = '改去西馆的话，周六照常开放';
+          f.whatHappened = '馆方公告说，12 月 5 日只有东馆检修，西馆当天照常开放。';
+          f.whyRelevant = '你打算去西馆，东馆闭馆这件事就不用再提醒你了。';
+          f.boundary = '你在这里补充了新地点，滴答清单里的待办还写着东馆。';
+          f.corrections.unshift({ input: text, outcome: '馆方公告说西馆当天照常开放' });
+          sa.showDiff = true;
+          sa.toast = {
+            tone: 'is-green',
+            text: '西馆周六照常开放，已收起东馆的提醒。',
+            undo: true
+          };
+          renderA();
+          return;
+        }
+
+        // Honest local demo response for arbitrary free text
+        f.corrections.unshift({
+          input: text,
+          outcome: '已记下你的补充'
+        });
+        sa.toast = {
+          tone: 'is-neutral',
+          text: '这句补充已经记下。它超出了离线示例，目前还不能据此更新这条发现。',
+          undo: false
+        };
+        renderA();
+      }
+
+      /* =======================================================================
+         ACTIONS FOR DIRECTION B
+         ======================================================================= */
+      function startBCase(c, question) {
+        state.b = Object.assign(createStateB(), { caseId: c });
+        state.b.restoredNotice = false;
+        if (c === 'lib') {
+          state.b.messages[0].time = nowLabel();
+          state.b.messages[1].time = nowLabel();
+        } else if (c === 'pattern') {
+          state.b.messages = [
+            { id: 'bp1', role: 'user', time: nowLabel(), text: '最近几次手工课为什么常常晚开场？' },
+            {
+              id: 'bp2',
+              role: 'assistant',
+              kind: 'found',
+              time: nowLabel(),
+              headline: '有记录的 6 次手工课里，晚开场的 3 次都是到签到时才分材料。',
+              detail: '翻看 9 到 11 月的记录，第 2、4、6 次课都晚了 10 到 15 分钟。第 1、3、5 次提前分好了材料，三次都准时开场。',
+              boundary: '另外两次课的记录不全。分材料可能耽误了开场，也可能还有别的原因。',
+              sources: [{ docId: 'E03', rev: 'v1' }],
+              versionTag: 'v1'
+            }
+          ];
+          state.b.savedVersion = 1;
+          state.b.savedRemoved = false;
+          state.b.savedMessageId = 'bp2';
+        } else if (c === 'tradeoff') {
+          state.b.messages = [
+            { id: 'bt1', role: 'user', time: nowLabel(), text: '这次手工课要不要提前到周六？' },
+            {
+              id: 'bt2',
+              role: 'assistant',
+              kind: 'found',
+              time: nowLabel(),
+              headline: '这次先按周日安排更稳妥。',
+              detail: '12 月 6 日周日的二楼活动室已经订好，周六的申请还没回音。彩纸预计周五送到。等场地有了答复、彩纸也签收了，再考虑提前。',
+              boundary: '如果你更在意家长能不能来，也值得看看哪天方便的人更多。',
+              sources: [{ docId: 'F08', rev: 'v1' }],
+              versionTag: 'v1'
+            }
+          ];
+          state.b.savedVersion = 1;
+          state.b.savedRemoved = false;
+          state.b.savedMessageId = 'bt2';
+        }
+        if (question) state.b.messages[0].text = question;
+        renderB();
+      }
+
+      function runBFollowup(kind, question) {
+        const sb = state.b;
+        sb.restoredNotice = false;
+        const idBase = 'm' + (sb.messages.length + 1);
+        if (!sb.messages.length || sb.caseId !== 'lib') return;
+        const firstNewMessage = sb.messages.length;
+        if ((kind === 'update' || kind === 'cancel') &&
+            (sb.savedResolved || (kind === 'update' && sb.savedVersion >= 2))) {
+          sb.messages.push(
+            { id: idBase + 'u', role: 'user', time: nowLabel(), text: question || (kind === 'update' ? '公告有新变化吗？' : '已经续借了，还要去吗？') },
+            {
+              id: idBase + 'a', role: 'assistant', kind: 'quiet', time: nowLabel(),
+              headline: sb.savedResolved ? '周六的还书计划已经取消，不用专程去东馆。' : '还是上次那份周日加开的公告。',
+              detail: sb.savedResolved ? '两本书都已经续借到 12 月 19 日。' : '周日的还书窗口仍是早上 9 点到下午 5 点开放。',
+              sources: sb.savedResolved ? [{docId:'B04', rev:'cancelled'}] : [{docId:'A17', rev:'v2'}]
+            }
+          );
+          sb.toast = null;
+          renderB();
+          return;
+        }
+
+        if (kind === 'update') {
+          sb.prevSavedState = { previous: sb.prevSavedState, savedMessageId: sb.savedMessageId, savedVersion: sb.savedVersion, savedRemoved: sb.savedRemoved, savedResolved: sb.savedResolved };
+          sb.savedMessageId = idBase + 'a';
+          sb.savedVersion = Math.max(2, (sb.savedVersion || 1) + 1);
+          sb.savedRemoved = false;
+          sb.savedResolved = false;
+          sb.messages.push(
+            { id: idBase + 'u', role: 'user', time: nowLabel(), text: '馆方更新了公告，我哪天去还书合适？' },
+            {
+              id: idBase + 'a',
+              role: 'assistant',
+              kind: 'updated',
+              time: nowLabel(),
+              headline: '可以周日（12 月 6 日）去东馆还。',
+              detail: '馆方在 12 月 4 日早上 8:30 补了通知。东馆周六仍然闭馆，周日早上 9 点到下午 5 点会加开还书窗口。你的两本书原定周六到期，按新通知可以免两天逾期费。',
+              boundary: '滴答清单里还记着周六还书，你可以按自己的安排改期。',
+              sources: [
+                { docId: 'A17', rev: 'v2' },
+                { docId: 'B04', rev: 'active' }
+              ],
+              versionTag: 'v' + sb.savedVersion,
+              diff: {
+                oldText: '周六（12 月 5 日）去东馆还书会扑空。',
+                newText: '周日多开了一天还书窗口，现在可以晚一天去。'
+              }
+            }
+          );
+          sb.toast = {
+            tone: 'is-green',
+            text: '还书这条发现已更新。',
+            undo: true
+          };
+        } else if (kind === 'cancel') {
+          sb.prevSavedState = { previous: sb.prevSavedState, savedMessageId: sb.savedMessageId, savedVersion: sb.savedVersion, savedRemoved: sb.savedRemoved, savedResolved: sb.savedResolved };
+          sb.savedMessageId = idBase + 'a';
+          sb.savedResolved = true;
+          sb.savedVersion += 1;
+          sb.messages.push(
+            { id: idBase + 'u', role: 'user', time: nowLabel(), text: '我已经在线续借了，还要去吗？' },
+            {
+              id: idBase + 'a',
+              role: 'assistant',
+              kind: 'quiet',
+              time: nowLabel(),
+              headline: '两本书都续借到了 12 月 19 日，周六不用去了。',
+              detail: '12 月 4 日上午 10:05 的借阅记录写着两本书都已续借。滴答清单里的周六还书待办也已经取消。',
+              sources: [
+                { docId: 'D12', rev: 'v1' },
+                { docId: 'B04', rev: 'cancelled' }
+              ]
+            }
+          );
+          sb.toast = { tone: 'is-green', text: '已收起原来的还书提醒。', undo: true };
+        } else if (kind === 'dup') {
+          sb.messages.push(
+            { id: idBase + 'u', role: 'user', time: nowLabel(), text: '又有人转发了《周末开放调整》，内容有变吗？' },
+            {
+              id: idBase + 'a',
+              role: 'assistant',
+              kind: 'quiet',
+              time: nowLabel(),
+              headline: '还是之前那份公告。',
+              detail: '这份转发和 12 月 3 日上午 9:10 的公告日期、正文都一样。你的还书安排不用跟着改。',
+              sources: [{ docId: 'A17', rev: 'v1' }]
+            }
+          );
+          sb.toast = { tone: 'is-neutral', text: '原来的发现没有变化。', undo: false };
+        } else if (kind === 'fail') {
+          sb.messages.push(
+            { id: idBase + 'u', role: 'user', time: nowLabel(), text: '周六还有什么事可以顺路办吗？' },
+            {
+              id: idBase + 'a',
+              role: 'assistant',
+              kind: 'incomplete',
+              time: nowLabel(),
+              headline: '暂时连不上滴答清单。',
+              detail: '我还没看到你周六的待办，所以现在说不准还有什么事可以顺路办。',
+              sources: [],
+              retryable: true
+            }
+          );
+          sb.toast = { tone: 'is-amber', text: '等滴答清单连上后，可以接着查。', undo: false };
+        }
+
+        if (question && sb.messages[firstNewMessage]) sb.messages[firstNewMessage].text = question;
+        renderB();
+      }
+
+      /* =======================================================================
+         ACTIONS FOR DIRECTION C
+         ======================================================================= */
+      function runCSim(kind) {
+        const sc = state.c;
+        const topic = sc.topics.find(function (t) { return t.id === sc.selectedTopicId; });
+        if (!topic || topic.id !== 'topic-lib') return;
+
+        if (topic.watchState === 'paused') {
+          sc.toast = {
+            tone: 'is-neutral',
+            text: '这件事已经暂停了。点「继续留意」就能看新消息。',
+            undo: false
+          };
+          renderC();
+          return;
+        }
+
+        if (kind === 'change' || kind === 'cancel') {
+          const unchanged = unchangedLibraryImpact(topic.sources, kind === 'change');
+          if (unchanged) {
+            sc.toast = { tone: 'is-neutral', text: unchanged, undo: false };
+            renderC();
+            return;
+          }
+        }
+        if (kind === 'change') {
+          topic.prevVersion = {
+            version: topic.version,
+            headline: topic.headline,
+            summary: topic.summary,
+            boundary: topic.boundary,
+            watchState: topic.watchState,
+            sources: topic.sources.slice()
+          };
+          topic.version += 1;
+          topic.watchState = 'changed';
+          topic.lastChecked = nowLabel();
+          topic.headline = '东馆周日会开门，你可以晚一天还书';
+          topic.summary = '馆方在 12 月 4 日上午补发了通知。12 月 6 日周日，东馆从 9 点开到 17 点。原定周六到期的书，晚两天还也免收逾期费。';
+          topic.boundary = '';
+          topic.sources = [
+            { docId: 'A17', rev: 'v2' },
+            { docId: 'B04', rev: 'active' }
+          ];
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'change',
+            time: nowLabel(),
+            badge: '新消息',
+            title: '馆方补发了周日开馆的通知',
+            desc: '之前只知道周六闭馆，现在有了另一个还书时间。',
+            docRefs: [
+              { docId: 'A17', rev: 'v2' },
+              { docId: 'B04', rev: 'active' }
+            ]
+          });
+          sc.showDiff = true;
+          sc.toast = {
+            tone: 'is-green',
+            text: '已记下周日加开的消息。',
+            undo: true
+          };
+        } else if (kind === 'cancel') {
+          topic.prevVersion = {
+            version: topic.version,
+            headline: topic.headline,
+            summary: topic.summary,
+            boundary: topic.boundary,
+            watchState: topic.watchState,
+            sources: topic.sources.slice()
+          };
+          topic.version += 1;
+          topic.watchState = 'resolved';
+          topic.lastChecked = nowLabel();
+          topic.headline = '书已经续借到 12 月 19 日，周六不用跑了';
+          topic.summary = '12 月 4 日的借阅记录写着，两本书都续借成功了。滴答清单里周六的还书待办也已取消。';
+          topic.boundary = '';
+          topic.sources = [
+            { docId: 'D12', rev: 'v1' },
+            { docId: 'B04', rev: 'cancelled' }
+          ];
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'quiet',
+            time: nowLabel(),
+            badge: '已续借',
+            title: '两本书都续借成功了',
+            desc: '新的到期日是 12 月 19 日。',
+            docRefs: [
+              { docId: 'D12', rev: 'v1' },
+              { docId: 'B04', rev: 'cancelled' }
+            ]
+          });
+          sc.showDiff = true;
+          sc.toast = { tone: 'is-green', text: '周六的还书提醒已经收起。', undo: true };
+        } else if (kind === 'dup') {
+          topic.lastChecked = nowLabel();
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'quiet',
+            time: nowLabel(),
+            badge: '没有新消息',
+            title: '这份公告之前看过了',
+            desc: '内容和 12 月 3 日那份一样。',
+            docRefs: [{ docId: 'A17', rev: 'v1' }]
+          });
+          sc.toast = { tone: 'is-neutral', text: '收到的是同一份公告。还书安排没变。', undo: false };
+        } else if (kind === 'fail') {
+          topic.watchState = 'incomplete';
+          topic.incompleteReason = '滴答清单的连接已过期，暂时看不到最新待办。';
+          topic.lastChecked = nowLabel();
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'incomplete',
+            time: nowLabel(),
+            badge: '还没查清',
+            title: '还书待办暂时打不开',
+            desc: '还不清楚行程有没有改。上面显示的是上次的消息。',
+            retryable: true
+          });
+          sc.toast = { tone: 'is-amber', text: '还没查清还书安排，可以稍后再试。', undo: false };
+        }
+
+        renderC();
+      }
+
+      /* =======================================================================
+         UNIFIED EVENT DELEGATION
+         ======================================================================= */
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        // Top A/B/C tab switch
+        if (btn.dataset.tab) {
+          setActiveTab(btn.dataset.tab, true);
+          return;
+        }
+
+        // Reset current direction
+        if (btn.id === 'btn-reset-current') {
+          if (state.activeTab === 'a') state.a = createStateA();
+          else if (state.activeTab === 'b') state.b = createBlankQuestion();
+          else state.c = createStateC();
+          renderCurrent();
+          announce('可以从头体验这个方案了');
+          return;
+        }
+
+        const action = btn.dataset.action;
+        if (!action) return;
+
+        // Shared: Open / Switch / Close Source Original Viewer
+        if (action === 'open-source') {
+          const arch = btn.dataset.arch;
+          const panel = document.getElementById('panel-' + arch);
+          sourceFocus[arch] = [...panel.querySelectorAll('[data-action="open-source"]')].indexOf(btn);
+          state[arch].openSource = { docId: btn.dataset.doc, rev: btn.dataset.rev };
+          renderCurrent();
+          scrollSourceIntoView(arch);
+          panel.querySelector('[data-action="close-source"]')?.focus({ preventScroll: true });
+          return;
+        }
+        if (action === 'switch-source-rev') {
+          const arch = btn.dataset.arch;
+          state[arch].openSource = { docId: btn.dataset.doc, rev: btn.dataset.rev };
+          renderCurrent();
+          return;
+        }
+        if (action === 'close-source') {
+          const arch = btn.dataset.arch;
+          closeSource(arch);
+          return;
+        }
+        if (action === 'toggle-scope') {
+          const arch = btn.dataset.arch;
+          state[arch].showScopePanel = !state[arch].showScopePanel;
+          renderCurrent();
+          return;
+        }
+
+        // Direction A actions
+        if (action === 'a-select') {
+          state.a.selectedId = btn.dataset.id;
+          state.a.toast = null;
+          state.a.openSource = null;
+          state.a.showDiff = false;
+          renderA();
+          return;
+        }
+        if (action === 'a-toggle-quiet') {
+          state.a.showQuietDrawer = !state.a.showQuietDrawer;
+          renderA();
+          return;
+        }
+        if (action === 'a-toggle-diff') {
+          state.a.showDiff = !state.a.showDiff;
+          renderA();
+          return;
+        }
+        if (action === 'a-sim-update') {
+          applyALibUpdate('馆方补发了新公告');
+          return;
+        }
+        if (action === 'a-sim-cancel') {
+          applyALibCancel('看到新的续借记录了');
+          return;
+        }
+        if (action === 'a-sim-dup') {
+          state.a.quietLogs.unshift({
+            time: nowLabel(),
+            title: '又收到了 12 月 3 日的闭馆通知',
+            detail: '这份转发和上次收到的通知内容一样。',
+            docRef: { docId: 'A17', rev: 'v1' }
+          });
+          state.a.incompleteError = null;
+          state.a.toast = {
+            tone: 'is-neutral',
+            text: '还是之前那份公告，还书安排没有变化。',
+            undo: false
+          };
+          renderA();
+          return;
+        }
+        if (action === 'a-sim-fail') {
+          state.a.incompleteError = {
+            reason: '暂时连不上滴答清单，还不知道还书计划有没有变。',
+            pending: 'recheck'
+          };
+          state.a.toast = null;
+          renderA();
+          return;
+        }
+        if (action === 'a-retry-incomplete') {
+          state.a.incompleteError = null;
+          state.a.toast = {
+            tone: 'is-green', text: '连上滴答清单了，还书安排和刚才一样。', undo: false
+          };
+          renderA();
+          return;
+        }
+        if (action === 'a-dismiss-incomplete') {
+          state.a.incompleteError = null;
+          renderA();
+          return;
+        }
+        if (action === 'a-quick-correct') {
+          const map = {
+            renew: '我已在线上续借，周六不用去了',
+            sunday: '馆方刚补发周日临时加开公告',
+            west: '我其实打算改去西馆还书'
+          };
+          applyACorrectionText(map[btn.dataset.preset] || '');
+          return;
+        }
+        if (action === 'a-undo') {
+          const f = state.a.findings[state.a.selectedId];
+          if (f && f.prevVersion) {
+            f.version = f.prevVersion.version;
+            f.title = f.prevVersion.title;
+            f.whatHappened = f.prevVersion.whatHappened;
+            f.whyRelevant = f.prevVersion.whyRelevant;
+            f.boundary = f.prevVersion.boundary;
+            f.status = f.prevVersion.status;
+            f.sources = f.prevVersion.sources;
+            f.prevVersion = null;
+            state.a.showDiff = false;
+            state.a.toast = { tone: 'is-neutral', text: '已撤销，回到了之前的说法。', undo: false };
+          }
+          renderA();
+          return;
+        }
+        if (action === 'a-dismiss-toast') {
+          state.a.toast = null;
+          renderA();
+          return;
+        }
+        if (action === 'a-mark-handled') {
+          const f = state.a.findings[state.a.selectedId];
+          f.status = f.status === 'handled' ? 'attention' : 'handled';
+          state.a.toast = { tone: 'is-neutral', text: f.status === 'handled' ? '这件事已处理。' : '这件事可以继续跟进。', undo: false };
+          renderA();
+          return;
+        }
+        if (action === 'a-mark-snoozed') {
+          const f = state.a.findings[state.a.selectedId];
+          f.status = f.status === 'snoozed' ? 'attention' : 'snoozed';
+          state.a.toast = { tone: 'is-neutral', text: f.status === 'snoozed' ? '明天再看这条。' : '已改回今天。', undo: false };
+          renderA();
+          return;
+        }
+        if (action === 'a-toggle-watch') {
+          const f = state.a.findings[state.a.selectedId];
+          f.watching = !f.watching;
+          state.a.toast = {
+            tone: 'is-green',
+            text: f.watching ? '会继续帮你留意这件事。' : '已取消留意。',
+            undo: false
+          };
+          renderA();
+          return;
+        }
+
+        // Direction B actions
+        if (action === 'b-followup') {
+          runBFollowup(btn.dataset.kind);
+          return;
+        }
+        if (action === 'b-new-thread') {
+          state.b.messages = [];
+          state.b.caseId = null;
+          state.b.savedMessageId = null;
+          state.b.prevSavedState = null;
+          state.b.draftQuestion = '';
+          state.b.restoredNotice = false;
+          state.b.toast = null;
+          state.b.openSource = null;
+          renderB();
+          const inp = document.getElementById('b-question-input');
+          if (inp) inp.focus();
+          return;
+        }
+        if (action === 'b-start-case') {
+          startBCase(btn.dataset.case);
+          return;
+        }
+        if (action === 'b-retry-turn') {
+          const msgId = btn.dataset.msgId;
+          const target = state.b.messages.find(function (m) { return m.id === msgId; });
+          if (target) target.retryable = false;
+          state.b.messages.push({
+            id: 'm-retry-' + Date.now(),
+            role: 'assistant',
+            kind: 'quiet',
+            time: nowLabel(),
+            headline: state.b.savedResolved ? '周六的还书待办已经取消，清单里当天没有别的事。' : '周六的清单里只有还书这件事。',
+            detail: '我重新打开了 12 月 5 日的滴答清单，里面只有《周六还书计划》这一条。',
+            sources: [{ docId: 'B04', rev: state.b.savedResolved ? 'cancelled' : 'active' }]
+          });
+          state.b.toast = { tone: 'is-green', text: '已经连上滴答清单了。', undo: false };
+          renderB();
+          return;
+        }
+        if (action === 'b-undo-save' || action === 'b-undo') {
+          if (state.b.prevSavedState) {
+            state.b.savedMessageId = state.b.prevSavedState.savedMessageId;
+            state.b.savedVersion = state.b.prevSavedState.savedVersion;
+            state.b.savedRemoved = state.b.prevSavedState.savedRemoved;
+            state.b.savedResolved = state.b.prevSavedState.savedResolved;
+            state.b.prevSavedState = state.b.prevSavedState.previous || null;
+            state.b.toast = { tone: 'is-neutral', text: '已恢复上一次的发现。', undo: false };
+          } else {
+            state.b.savedRemoved = true;
+            state.b.toast = { tone: 'is-neutral', text: '已从发现里移除，这段对话还在。', undo: false };
+          }
+          renderB();
+          return;
+        }
+        if (action === 'b-restore-save') {
+          state.b.savedRemoved = false;
+          state.b.toast = { tone: 'is-green', text: '已放回发现 · v' + state.b.savedVersion + '', undo: false };
+          renderB();
+          return;
+        }
+        if (action === 'b-dismiss-toast') {
+          state.b.toast = null;
+          renderB();
+          return;
+        }
+
+        // Direction C actions
+        if (action === 'c-select-topic') {
+          state.c.selectedTopicId = btn.dataset.id;
+          state.c.toast = null;
+          state.c.showDiff = false;
+          state.c.openSource = null;
+          renderC();
+          return;
+        }
+        if (action === 'c-sim-change') {
+          runCSim('change');
+          return;
+        }
+        if (action === 'c-sim-cancel') {
+          runCSim('cancel');
+          return;
+        }
+        if (action === 'c-sim-dup') {
+          runCSim('dup');
+          return;
+        }
+        if (action === 'c-sim-fail') {
+          runCSim('fail');
+          return;
+        }
+        if (action === 'c-toggle-pause') {
+          const topic = state.c.topics.find(function (t) { return t.id === state.c.selectedTopicId; });
+          if (!topic) return;
+          if (topic.watchState === 'paused') {
+            topic.watchState = topic.beforePause || 'watching';
+            delete topic.beforePause;
+            topic.pauseReason = '';
+            topic.lastChecked = nowLabel();
+            topic.timeline.unshift({
+              id: 'ev-' + Date.now(),
+              kind: 'resumed',
+              time: nowLabel(),
+              badge: '已恢复',
+              title: '又开始留意这件事了',
+              desc: ''
+            });
+            state.c.toast = { tone: 'is-green', text: '继续留意「' + topic.title + '」。', undo: false };
+          } else {
+            topic.beforePause = topic.watchState;
+            topic.watchState = 'paused';
+            topic.pauseReason = '之前的记录都在，随时可以继续。';
+            topic.timeline.unshift({
+              id: 'ev-' + Date.now(),
+              kind: 'paused',
+              time: nowLabel(),
+              badge: '已暂停',
+              title: '暂时放一放这件事',
+              desc: ''
+            });
+            state.c.toast = { tone: 'is-neutral', text: '已暂停「' + topic.title + '」。', undo: false };
+          }
+          renderC();
+          return;
+        }
+        if (action === 'c-recheck-now') {
+          const topic = state.c.topics.find(function (t) { return t.id === state.c.selectedTopicId; });
+          if (!topic) return;
+          topic.lastChecked = nowLabel();
+          if (topic.watchState === 'incomplete') topic.watchState = 'watching';
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'quiet',
+            time: nowLabel(),
+            badge: '看过了',
+            title: topic.sources.length ? '再看了一遍，没有新消息' : '查看了这个主题',
+            desc: topic.sources.length ? '' : '这个主题还没有配套的示例资料。'
+          });
+          state.c.toast = { tone: 'is-neutral', text: topic.sources.length ? '手头的资料还是上次那些。' : '这个离线示例还没有相关资料。', undo: false };
+          renderC();
+          return;
+        }
+        if (action === 'c-ack-change') {
+          const topic = state.c.topics.find(function (t) { return t.id === state.c.selectedTopicId; });
+          if (topic) topic.watchState = 'watching';
+          state.c.toast = { tone: 'is-neutral', text: '已读，继续留意这件事。', undo: false };
+          renderC();
+          return;
+        }
+        if (action === 'c-retry-topic') {
+          const topic = state.c.topics.find(function (t) { return t.id === state.c.selectedTopicId; });
+          if (!topic || topic.watchState !== 'incomplete') return;
+          topic.watchState = 'watching';
+          topic.incompleteReason = '';
+          topic.lastChecked = nowLabel();
+          topic.timeline.forEach(function (ev) { ev.retryable = false; });
+          topic.timeline.unshift({
+            id: 'ev-' + Date.now(),
+            kind: 'resumed',
+            time: nowLabel(),
+            badge: '已查清',
+            title: '还书待办又能打开了',
+            desc: '看过最新的待办，还书安排没有再变。',
+            docRefs: topic.sources
+          });
+          state.c.toast = { tone: 'is-green', text: '已经看到了，待办和上次一样。', undo: false };
+          renderC();
+          return;
+        }
+        if (action === 'c-undo') {
+          const topic = state.c.topics.find(function (t) { return t.id === state.c.selectedTopicId; });
+          if (topic && topic.prevVersion) {
+            topic.version = topic.prevVersion.version;
+            topic.headline = topic.prevVersion.headline;
+            topic.summary = topic.prevVersion.summary;
+            topic.boundary = topic.prevVersion.boundary;
+            if (topic.watchState === 'paused') topic.beforePause = topic.prevVersion.watchState;
+            else topic.watchState = topic.prevVersion.watchState;
+            topic.sources = topic.prevVersion.sources;
+            topic.prevVersion = null;
+            topic.timeline.unshift({
+              id: 'ev-' + Date.now(),
+              kind: 'quiet',
+              time: nowLabel(),
+              badge: '已撤销',
+              title: '已恢复上一次的记录（v' + topic.version + '）',
+              desc: ''
+            });
+            state.c.showDiff = false;
+            state.c.toast = { tone: 'is-neutral', text: '已撤销这次修改。', undo: false };
+          }
+          renderC();
+          return;
+        }
+        if (action === 'c-toggle-diff') {
+          state.c.showDiff = !state.c.showDiff;
+          renderC();
+          return;
+        }
+        if (action === 'c-dismiss-toast') {
+          state.c.toast = null;
+          renderC();
+          return;
+        }
+      });
+
+      document.addEventListener('toggle', function (event) {
+        if (event.target.matches('details.scenario-strip') && event.target.isConnected) {
+          const panel = event.target.closest('[role="tabpanel"]');
+          if (panel) state[panel.id.slice(-1)].showScenarios = event.target.open;
+        }
+      }, true);
+
+      // Keep drafts intact across tab switches
+      document.addEventListener('input', function (e) {
+        const el = e.target;
+        if (el.id === 'a-correction-input') state.a.draftCorrection = el.value;
+        else if (el.id === 'b-question-input') state.b.draftQuestion = el.value;
+        else if (el.id === 'c-new-topic-input') state.c.draftNewTopic = el.value;
+      });
+
+      // Form submissions
+      document.addEventListener('submit', function (e) {
+        const form = e.target;
+        const type = form.dataset.form;
+        if (!type) return;
+        e.preventDefault();
+
+        if (type === 'a-correct') {
+          const inp = document.getElementById('a-correction-input');
+          applyACorrectionText(inp ? inp.value : state.a.draftCorrection);
+          return;
+        }
+
+        if (type === 'b-ask') {
+          const inp = document.getElementById('b-question-input');
+          const txt = (inp ? inp.value : state.b.draftQuestion).trim();
+          if (!txt) return;
+          state.b.draftQuestion = '';
+          const hasFinding = state.b.messages.some(function (m) { return m.kind === 'found'; });
+          const libraryFollowup = hasFinding && state.b.caseId === 'lib';
+          if (!hasFinding && /手工课/.test(txt) && /晚|推迟|迟到/.test(txt)) {
+            startBCase('pattern', txt);
+          } else if (!hasFinding && /手工课/.test(txt) && /提前|周六/.test(txt)) {
+            startBCase('tradeoff', txt);
+          } else if (!hasFinding && /还书/.test(txt) && /周末|周六|东馆|小桥/.test(txt) && !/续借|取消/.test(txt)) {
+            startBCase('lib', txt);
+          } else if (libraryFollowup && /重复|转发/.test(txt)) {
+            runBFollowup('dup', txt);
+          } else if (libraryFollowup && /续借|取消还书|不用去还书/.test(txt)) {
+            runBFollowup('cancel', txt);
+          } else if (libraryFollowup && /新公告|最新公告|公告.*变|加开/.test(txt)) {
+            runBFollowup('update', txt);
+          } else if (libraryFollowup && /顺路|滴答.*不可读/.test(txt)) {
+            runBFollowup('fail', txt);
+          } else {
+            state.b.restoredNotice = false;
+            state.b.messages.push(
+              { id: 'mu-' + Date.now(), role: 'user', time: nowLabel(), text: txt },
+              {
+                id: 'ma-' + Date.now(),
+                role: 'assistant',
+                kind: 'demo-note',
+                time: nowLabel(),
+                headline: '这个问题暂时演示不了。',
+                detail: '这里用的是几份示例资料。可以试问周末还书，或是手工课为什么晚开场。',
+                sources: []
+              }
+            );
+            renderB();
+          }
+          return;
+        }
+
+        if (type === 'c-create-topic') {
+          const inp = document.getElementById('c-new-topic-input');
+          const txt = (inp ? inp.value : state.c.draftNewTopic).trim();
+          if (!txt) return;
+          state.c.draftNewTopic = '';
+          const newId = 'topic-custom-' + Date.now();
+          state.c.topics.unshift({
+            id: newId,
+            title: txt,
+            watchState: 'watching',
+            version: 1,
+            lastChecked: nowLabel(),
+            pauseReason: '',
+            incompleteReason: '',
+            headline: '待补充相关资料',
+            summary: '这个主题已存在当前标签页。离线演示只为预设的几件事准备了资料。',
+            boundary: '',
+            prevVersion: null,
+            sources: [],
+            timeline: [
+              {
+                id: 'ev-new-' + Date.now(),
+                kind: 'created',
+                time: nowLabel(),
+                badge: '已添加',
+                title: '你把这件事加进了留意列表',
+                desc: ''
+              }
+            ]
+          });
+          state.c.selectedTopicId = newId;
+          state.c.toast = { tone: 'is-green', text: '已记下「' + txt + '」。', undo: false };
+          renderC();
+          return;
+        }
+      });
+
+      // Keyboard navigation: Esc closes source viewer/scope panel; Arrow keys navigate A/B/C tablist
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const cur = state[state.activeTab];
+          if (cur.openSource) {
+            closeSource(state.activeTab);
+            return;
+          }
+          if (cur.showScopePanel) {
+            cur.showScopePanel = false;
+            renderCurrent();
+            return;
+          }
+        }
+
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.getAttribute('role') === 'tab' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          e.preventDefault();
+          const order = ['a', 'b', 'c'];
+          const idx = order.indexOf(activeEl.dataset.tab);
+          const next = order[(idx + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
+          setActiveTab(next, true);
+          const nextBtn = document.getElementById('tab-' + next);
+          if (nextBtn) nextBtn.focus();
+        }
+      });
+
+      // Hash change support
+      window.addEventListener('hashchange', function () {
+        const target = parseInitialHash();
+        if (target !== state.activeTab) setActiveTab(target, false);
+      });
+
+      // Boot
+      setActiveTab(parseInitialHash(), false);
+    })();
+  </script>
+</body>
+</html>

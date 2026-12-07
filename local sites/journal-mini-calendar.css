@@ -1,0 +1,60 @@
+.journal-mini-calendar { font-variant-numeric: tabular-nums; }
+.journal-mini-calendar header, .journal-mini-calendar footer, .journal-mini-actions {
+  display: flex;
+  align-items: center;
+}
+.journal-mini-calendar header { justify-content: space-between; padding: 0 4px 4px; }
+.journal-mini-calendar header strong { color: var(--ink-primary); font-size: 13px; font-weight: 600; }
+.journal-mini-actions button {
+  display: grid; place-items: center; width: 24px; height: 26px;
+  border-radius: 6px; color: var(--ink-secondary); cursor: pointer;
+}
+.journal-mini-actions svg { width: 14px; height: 14px; }
+.journal-mini-actions button:disabled { opacity: .4; cursor: default; }
+.journal-mini-actions button:hover:not(:disabled), .journal-mini-cell:hover { background: var(--bg-hover); }
+.journal-mini-paper { padding: 8px; }
+.journal-mini-week, .journal-mini-dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; column-gap: 2px; }
+.journal-mini-week { margin-bottom: 4px; line-height: 18px; color: var(--ink-muted); font-size: 10px; }
+.journal-mini-dates { row-gap: 4px; }
+.journal-mini-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; height: 28px; border-radius: 7px;
+  color: var(--ink-muted); font-family: var(--font-mono); font-size: 11px; line-height: 1; font-weight: 400; cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.journal-mini-cell:where(:has(.journal-mini-dots i)) { color: var(--ink-primary); font-weight: 500; }
+.journal-mini-cell.is-dense { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.journal-mini-cell[aria-current="date"]:not([aria-pressed="true"]) {
+  color: var(--accent); font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+.journal-mini-cell[aria-pressed="true"] { color: #fff; background: var(--accent); font-weight: 600; box-shadow: none; }
+.journal-mini-cell:focus-visible { outline-offset: -1px; }
+.journal-mini-dots {
+  height: 4px; display: flex; gap: 2px; align-items: center; justify-content: center;
+}
+.journal-mini-dots i { width: 3.5px; height: 3.5px; border-radius: 999px; background: var(--accent); }
+.journal-mini-dots i.pending { background: var(--ink-tertiary); }
+.journal-mini-dots i.done { background: var(--accent-green); }
+.journal-mini-cell[aria-pressed="true"] .journal-mini-dots i { background: #fff; }
+.journal-mini-cell[aria-pressed="true"] .journal-mini-dots i:is(.pending, .done) { background: rgb(255 255 255 / 75%); }
+.journal-mini-calendar footer {
+  justify-content: space-between; flex-wrap: wrap; gap: 4px;
+  margin: 6px 2px 0; padding: 5px 2px 0; border-top: 0.5px solid var(--hairline);
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-tertiary);
+}
+.journal-mini-calendar footer button { color: var(--ink-primary); text-decoration: underline; cursor: pointer; }
+
+.journal-mini-layout { display: flex; height: 100%; min-height: 0; }
+.journal-mini-sidebar { flex: 0 0 224px; padding: 12px; overflow: auto; border-right: 1px solid var(--hairline); }
+@media (max-width: 767px) {
+  #main-stage > .animate-view:has(#btn-j-nav-toggle) { position: relative; }
+  #main-stage aside:has(.journal-mini-calendar) {
+    display: flex; position: absolute; inset: 2.75rem auto 0 0; z-index: 10;
+    max-width: 100%; background: var(--bg-paper); border-right: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .journal-mini-layout { display: block; overflow: auto; }
+  .journal-mini-sidebar { max-width: 280px; margin: 0 auto; border: 0; }
+}

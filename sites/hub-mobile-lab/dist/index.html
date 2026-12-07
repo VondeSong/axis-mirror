@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Hub 的独立手机端交互原型。">
+<title>Hub 手机端原型</title>
+<link rel="icon" href="hub.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="agents.css?v=30">
+<link rel="stylesheet" href="task-tools.css">
+<link rel="stylesheet" href="workspace-tools.css">
+<link rel="stylesheet" href="widgets.css">
+<link rel="stylesheet" href="mobile-polish.css?v=34">
+<link rel="stylesheet" href="journal-studio.css?v=27">
+<script src="mobile.js?v=34" defer></script>
+<script src="mobile-features.js?v=34" defer></script>
+<script src="workflows.js" defer></script>
+<script src="agents-runtime.js" defer></script>
+<script src="agents-preferences.js" defer></script>
+<script src="agents-ui.js?v=30" defer></script>
+<script src="task-tools.js" defer></script>
+<script src="workspace-tools.js" defer></script>
+<script src="widgets.js" defer></script>
+<script src="journal-studio.js?v=27" defer></script>
+<script src="journal-feed-tools.js?v=26" defer></script>
+<link rel="stylesheet" href="voice.css">
+<script src="voice.js" defer></script>
+<script src="app.js?v=34" defer></script>
+</head>
+<body>
+<div class="app">
+  <header id="header" class="top"></header>
+  <main id="content" tabindex="-1"></main>
+  <nav id="tabs" class="tabs nav-dock" aria-label="主要导航"></nav>
+</div>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+</body>
+</html>

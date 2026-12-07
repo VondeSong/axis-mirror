@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>移动端会话切换器 · 三方案交互原型</title>
+  <style>
+    /* ========================================================================
+       Base Tokens · Hub Mobile Design Language
+       ======================================================================== */
+    :root {
+      --studio-bg: #EAEEF4;
+      --studio-surface: rgba(255, 255, 255, 0.86);
+      --studio-border: rgba(15, 23, 42, 0.09);
+
+      --canvas: #FFFFFF;
+      --canvas-subtle: #F7F8FA;
+      --canvas-warm: #FAF9F6;
+      --surface-pill: #F1F3F6;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #8A96A8;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --hairline-strong: rgba(15, 23, 42, 0.14);
+
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --accent-border: rgba(37, 99, 235, 0.24);
+      --accent-ink: #1D4ED8;
+
+      --danger: #DC2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+
+      --scrim: rgba(15, 23, 42, 0.28);
+      --shadow-phone: 0 28px 70px -18px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 12px 32px -6px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-sheet: 0 -10px 36px rgba(15, 23, 42, 0.14);
+      --shadow-drawer: 14px 0 38px rgba(15, 23, 42, 0.14);
+      --shadow-row-active: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --toolbar-h: 56px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       Prototype Shell · Full Mobile Width / Desktop Studio Frame
+       ======================================================================== */
+    .proto-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: var(--canvas);
+    }
+
+    /* Comparison Toolbar: ONLY the three A / B / C buttons */
+    .compare-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      background: #F4F6F9;
+      border-bottom: 1px solid var(--hairline);
+      z-index: 100;
+    }
+
+    .compare-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      max-width: 430px;
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.055);
+      border-radius: 13px;
+    }
+
+    .compare-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 6px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .compare-btn:hover {
+      color: var(--ink);
+    }
+
+    .compare-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1), 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+
+    .compare-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    .compare-btn[aria-pressed="true"] .compare-key {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .device-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--canvas);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Wide Desktop Presentation Frame */
+    @media (min-width: 680px) {
+      .proto-shell {
+        background:
+          radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.06), transparent 42%),
+          radial-gradient(circle at 84% 88%, rgba(15, 23, 42, 0.05), transparent 45%),
+          var(--studio-bg);
+      }
+
+      .compare-bar {
+        padding: 16px 20px 12px;
+        background: transparent;
+        border-bottom: none;
+      }
+
+      .compare-group {
+        max-width: 440px;
+        padding: 4px;
+        background: var(--studio-surface);
+        border: 1px solid var(--studio-border);
+        border-radius: 16px;
+        box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.12);
+        backdrop-filter: blur(12px);
+      }
+
+      .compare-btn {
+        font-size: 13.5px;
+        gap: 6px;
+        padding: 0 12px;
+        border-radius: 12px;
+      }
+
+      .compare-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: #FFFFFF;
+        box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.35);
+      }
+
+      .compare-btn[aria-pressed="true"] .compare-key {
+        background: rgba(255, 255, 255, 0.2);
+        color: #FFFFFF;
+      }
+
+      .stage {
+        align-items: center;
+        padding: 4px 24px 26px;
+      }
+
+      .device-frame {
+        width: 390px;
+        height: min(780px, calc(100vh - 102px));
+        min-height: 580px;
+        border-radius: 34px;
+        border: 1px solid rgba(15, 23, 42, 0.11);
+        box-shadow: var(--shadow-phone);
+      }
+    }
+
+    /* ========================================================================
+       Illustrative Chat Backdrop (Shared Across A / B / C)
+       ======================================================================== */
+    .chat-backdrop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      transition: filter 240ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .device-frame[data-variant="c"][data-open="true"] .chat-backdrop {
+      filter: blur(2.5px);
+    }
+
+    .chat-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 54px;
+      padding: 6px 10px 6px 10px;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .chat-trigger {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      text-align: left;
+      transition: background 150ms ease;
+    }
+
+    .chat-trigger:hover {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .chat-trigger:active {
+      background: rgba(15, 23, 42, 0.07);
+    }
+
+    .chat-trigger-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+
+    .chat-trigger-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .chat-trigger-title-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .chat-trigger-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-trigger-model {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .model-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .chat-new-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      color: var(--ink-2);
+      transition: background 150ms ease, color 150ms ease;
+    }
+
+    .chat-new-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink);
+    }
+
+    .chat-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat-user-bubble {
+      align-self: flex-end;
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 16px 16px 4px 16px;
+      background: #F2F4F8;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .chat-assistant-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #1E293B;
+    }
+
+    .chat-assistant-heading {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .chat-assistant-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-assistant-list li strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chat-empty-state {
+      margin: auto 0;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-3);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .chat-empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .chat-composer-hint {
+      flex: 0 0 auto;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--hairline);
+      background: #FFFFFF;
+    }
+
+    .chat-composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 22px;
+      background: #F4F6F9;
+      color: var(--ink-3);
+      font-size: 13.5px;
+    }
+
+    /* ========================================================================
+       Shared Utility Controls (Strict >=44px Touch Targets)
+       ======================================================================== */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(15, 23, 42, 0.055);
+      color: var(--ink);
+    }
+
+    .icon-btn:active {
+      background: rgba(15, 23, 42, 0.09);
+    }
+
+    .search-clear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -6px;
+      border-radius: 10px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn:hover {
+      color: var(--ink);
+    }
+
+    .empty-list {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-3);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .empty-action {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+    }
+
+    /* Undo Toast */
+    .toast-layer {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      z-index: 80;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+
+    .device-frame[data-variant="a"][data-open="true"] .toast-layer,
+    .device-frame[data-variant="c"][data-open="true"] .toast-layer {
+      bottom: 74px;
+    }
+
+    .toast-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      min-height: 48px;
+      padding: 4px 6px 4px 14px;
+      border-radius: 14px;
+      background: #141B29;
+      color: #F8FAFC;
+      font-size: 13.5px;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.34);
+      animation: toastIn 200ms var(--ease-out);
+    }
+
+    .toast-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-undo {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 56px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #93C5FD;
+    }
+
+    .toast-undo:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================================================================
+       PROPOSAL A · 全屏编辑式时间目录 (Full-Screen Editorial Index)
+       ======================================================================== */
+    .panel-a {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas-warm);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+    }
+
+    .panel-a.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .a-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px 4px 20px;
+    }
+
+    .a-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .a-title {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #161513;
+    }
+
+    .a-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: #8C857B;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .a-search-wrap {
+      flex: 0 0 auto;
+      padding: 6px 20px 10px;
+    }
+
+    .a-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 6px 0 2px;
+      border-bottom: 1px solid rgba(22, 21, 19, 0.13);
+      transition: border-color 160ms ease;
+    }
+
+    .a-search-box:focus-within {
+      border-bottom-color: var(--accent);
+    }
+
+    .a-search-icon {
+      color: #8C857B;
+    }
+
+    .a-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 14.5px;
+      color: #161513;
+      outline: none;
+    }
+
+    .a-search-input::placeholder {
+      color: #9A9389;
+    }
+
+    .a-list-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 4px 0 20px;
+    }
+
+    .a-group-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #8C857B;
+    }
+
+    .a-group-label::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: rgba(22, 21, 19, 0.07);
+    }
+
+    .a-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      padding: 2px 6px 2px 18px;
+      border-bottom: 1px solid rgba(22, 21, 19, 0.06);
+      transition: background 150ms ease;
+    }
+
+    .a-item:last-child {
+      border-bottom: none;
+    }
+
+    .a-item.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+    }
+
+    .a-item-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 6px 12px 0;
+      min-height: 44px;
+      text-align: left;
+    }
+
+    .a-item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .a-item-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 15px;
+      line-height: 1.44;
+      font-weight: 500;
+      color: #1B1917;
+      text-wrap: pretty;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .a-item.is-active .a-item-title {
+      font-weight: 600;
+      color: #0F172A;
+    }
+
+    .a-item-time {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #948D83;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .a-item-excerpt {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #78716C;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .a-item-more {
+      margin-top: 6px;
+      color: #8C857B;
+    }
+
+    .a-item-more:hover {
+      color: #161513;
+      background: rgba(22, 21, 19, 0.06);
+    }
+
+    /* Inline editorial rename inside A */
+    .a-rename-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 10px 12px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .a-rename-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .a-rename-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.055);
+      color: var(--ink);
+    }
+
+    .btn-primary-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary-soft:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .a-restore-btn {
+      flex: 0 0 auto;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      margin-right: 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    .a-restore-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .a-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(22, 21, 19, 0.08);
+      background: rgba(250, 249, 246, 0.94);
+    }
+
+    .a-archive-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #6B655D;
+    }
+
+    .a-archive-toggle:hover {
+      background: rgba(22, 21, 19, 0.05);
+      color: #161513;
+    }
+
+    .a-archive-toggle[aria-pressed="true"] {
+      background: rgba(22, 21, 19, 0.08);
+      color: #161513;
+      font-weight: 600;
+    }
+
+    .a-new-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-left: auto;
+      transition: background 150ms ease;
+    }
+
+    .a-new-btn:hover {
+      background: rgba(37, 99, 235, 0.14);
+    }
+
+    /* Proposal A Floating Context Popover */
+    .a-popover-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: transparent;
+    }
+
+    .a-popover {
+      position: absolute;
+      right: 14px;
+      width: 168px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 21, 19, 0.1);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: popIn 150ms var(--ease-out);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .a-popover-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .a-popover-item:hover {
+      background: #F4F5F7;
+    }
+
+    .a-popover-item.is-danger {
+      color: var(--danger);
+    }
+
+    .a-popover-item.is-danger:hover {
+      background: var(--danger-soft);
+    }
+
+    /* ========================================================================
+       PROPOSAL B · 左侧导航抽屉 (Left Navigation Drawer)
+       ======================================================================== */
+    .panel-b-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .panel-b-layer.is-open {
+      pointer-events: auto;
+    }
+
+    .b-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--scrim);
+      opacity: 0;
+      transition: opacity 240ms var(--ease-out);
+    }
+
+    .panel-b-layer.is-open .b-scrim {
+      opacity: 1;
+    }
+
+    .b-drawer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(85%, 324px);
+      background: #F4F6F9;
+      border-right: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-drawer);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-104%);
+      transition: transform 280ms var(--ease-out);
+    }
+
+    .panel-b-layer.is-open .b-drawer {
+      transform: translateX(0);
+    }
+
+    .b-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 8px 6px 14px;
+    }
+
+    .b-header-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .b-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .b-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .b-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .b-new-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      white-space: nowrap;
+    }
+
+    .b-new-pill:hover {
+      background: #F8FAFC;
+    }
+
+    .b-search-wrap {
+      flex: 0 0 auto;
+      padding: 4px 12px 10px;
+    }
+
+    .b-search-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 6px 0 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid transparent;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .b-search-pill:focus-within {
+      background: #FFFFFF;
+      border-color: var(--accent-border);
+    }
+
+    .b-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .b-search-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .b-list-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 2px 10px 14px;
+    }
+
+    .b-section-title {
+      padding: 8px 8px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+
+    .b-row {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 2px 2px 10px;
+      border-radius: 12px;
+      margin-bottom: 3px;
+      transition: background 150ms ease, box-shadow 150ms ease;
+    }
+
+    .b-row:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .b-row.is-active {
+      background: #FFFFFF;
+      box-shadow: var(--shadow-row-active);
+    }
+
+    .b-row-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-height: 46px;
+      padding: 7px 4px 7px 0;
+      text-align: left;
+    }
+
+    .b-row-title {
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: 450;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .b-row.is-active .b-row-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .b-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .b-active-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .b-footer {
+      flex: 0 0 auto;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--hairline);
+      background: #F4F6F9;
+    }
+
+    .b-archive-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .b-archive-btn:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink);
+    }
+
+    .b-archive-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .b-restore-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    .b-restore-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Proposal B Action Sheet + Rename Dialog */
+    .b-modal-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      background: rgba(15, 23, 42, 0.34);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+      animation: fadeIn 150ms ease;
+    }
+
+    .b-modal-scrim.is-center {
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .b-action-sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: sheetUp 200ms var(--ease-out);
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .b-sheet-group {
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-float);
+    }
+
+    .b-sheet-caption {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .b-sheet-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .b-sheet-btn:last-child {
+      border-bottom: none;
+    }
+
+    .b-sheet-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .b-sheet-btn.is-danger {
+      color: var(--danger);
+    }
+
+    .b-sheet-cancel {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: var(--shadow-float);
+    }
+
+    .b-dialog {
+      width: 100%;
+      max-width: 312px;
+      padding: 18px 16px 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: popIn 160ms var(--ease-out);
+    }
+
+    .b-dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .b-dialog-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--hairline-strong);
+      background: #F8FAFC;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .b-dialog-input:focus {
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .b-dialog-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       PROPOSAL C · 底部轻切面板 (Thumb-First Floating Bottom Switcher)
+       ======================================================================== */
+    .panel-c-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .panel-c-layer.is-open {
+      pointer-events: auto;
+    }
+
+    .c-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transition: opacity 220ms var(--ease-out);
+    }
+
+    .panel-c-layer.is-open .c-scrim {
+      opacity: 1;
+    }
+
+    .c-sheet {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      max-height: 76%;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-sheet);
+      transform: translateY(104%);
+      transition: transform 280ms var(--ease-out);
+      overflow: hidden;
+    }
+
+    .panel-c-layer.is-open .c-sheet {
+      transform: translateY(0);
+    }
+
+    .c-grabber-row {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 2px;
+    }
+
+    .c-grabber {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14);
+    }
+
+    .c-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 8px 6px 18px;
+    }
+
+    .c-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .c-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .c-count {
+      font-size: 13px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-header-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .c-archive-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .c-archive-chip:hover {
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--ink);
+    }
+
+    .c-archive-chip[aria-pressed="true"] {
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .c-list-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 2px 12px 10px;
+    }
+
+    .c-list-well {
+      background: #F7F8FA;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .c-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 54px;
+      padding: 2px 4px 2px 12px;
+      background: transparent;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      transition: background 140ms ease;
+    }
+
+    .c-row:last-child {
+      border-bottom: none;
+    }
+
+    .c-row-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 6px 4px 6px 0;
+      text-align: left;
+    }
+
+    .c-check-slot {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .c-check-placeholder {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    .c-row-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 14.5px;
+      font-weight: 450;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .c-row.is-active .c-row-title {
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    .c-row-time {
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      padding-left: 4px;
+    }
+
+    /* Proposal C Inline Action Swap (zero nested boxes!) */
+    .c-row.is-swapped {
+      padding: 4px 6px;
+      background: #FFFFFF;
+    }
+
+    .c-swap-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-swap-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: #F2F4F7;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .c-swap-btn:hover {
+      background: #E8ECF2;
+    }
+
+    .c-swap-btn.is-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .c-swap-btn.is-danger:hover {
+      background: rgba(220, 38, 38, 0.14);
+    }
+
+    /* Proposal C Inline Rename inside the same row */
+    .c-row.is-renaming {
+      padding: 10px 12px;
+      background: #FFFFFF;
+    }
+
+    .c-rename-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .c-rename-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: #FFFFFF;
+      font-size: 14.5px;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .c-rename-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .c-restore-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    .c-restore-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Proposal C Bottom Thumb Dock */
+    .c-thumb-dock {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--hairline);
+      background: #FFFFFF;
+    }
+
+    .c-search-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 4px 0 12px;
+      border-radius: 13px;
+      background: #F2F4F7;
+      border: 1px solid transparent;
+    }
+
+    .c-search-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--accent-border);
+    }
+
+    .c-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 44px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .c-search-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .c-new-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #FFFFFF;
+      white-space: nowrap;
+      transition: filter 140ms ease;
+    }
+
+    .c-new-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-shell">
+    <!-- Prototype Comparison Toolbar: ONLY the three clickable A / B / C options -->
+    <nav class="compare-bar" aria-label="方案切换">
+      <div class="compare-group" role="group" aria-label="移动端会话界面方案">
+        <button type="button" class="compare-btn" data-select-variant="a" aria-pressed="true">
+          <span class="compare-key">A</span>
+          <span>全屏目录</span>
+        </button>
+        <button type="button" class="compare-btn" data-select-variant="b" aria-pressed="false">
+          <span class="compare-key">B</span>
+          <span>侧边抽屉</span>
+        </button>
+        <button type="button" class="compare-btn" data-select-variant="c" aria-pressed="false">
+          <span class="compare-key">C</span>
+          <span>底部轻切</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <div class="device-frame" id="deviceFrame" data-variant="a" data-open="true">
+        <!-- Illustrative Chat Backdrop -->
+        <section class="chat-backdrop" id="chatBackdrop" aria-label="当前会话内容示意">
+          <header class="chat-topbar">
+            <button type="button" class="chat-trigger" id="chatOpenTrigger" aria-label="打开会话列表">
+              <span class="chat-trigger-icon" id="chatTriggerIcon" aria-hidden="true"></span>
+              <span class="chat-trigger-copy">
+                <span class="chat-trigger-title-row">
+                  <span class="chat-trigger-title" id="chatTitle"></span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+                <span class="chat-trigger-model">
+                  <span class="model-dot"></span>
+                  <span>DeepSeek V4.1 Flash</span>
+                </span>
+              </span>
+            </button>
+            <button type="button" class="chat-new-btn" id="chatQuickNewBtn" aria-label="新建会话" title="新建会话">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+          </header>
+
+          <div class="chat-body" id="chatBody"></div>
+
+          <div class="chat-composer-hint" aria-hidden="true">
+            <div class="chat-composer-bar">
+              <span>继续追问…</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Variant Overlay Container -->
+        <div id="variantMount"></div>
+
+        <!-- Undo Toast Layer -->
+        <div class="toast-layer" id="toastLayer" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         Initial Sample Data (3 Identical Realistic Samples Across A / B / C)
+         ====================================================================== */
+      const INITIAL_SESSIONS = [
+        {
+          id: 's1',
+          title: '梳理拿破仑关于命运观的史料与关键脉络',
+          time: '22:28',
+          excerpt: '已按时间线整理约瑟芬、波拿巴家族旁系与圣赫勒拿时期自述要点。',
+          archived: false,
+          prompt: '帮我梳理拿破仑关于命运的态度、关键亲属脉络和常见误解。',
+          heading: '关键脉络',
+          bullets: [
+            ['早期宿命感：', '在土伦与意大利战役期间，常将个人机遇称为“星辰”，但强调必须以果断行动兑现。'],
+            ['家族与继承：', '约瑟芬皇后无亲生子女；玛丽·路易丝皇后生下拿破仑二世（1811–1832），早逝无后。'],
+            ['晚年反思：', '圣赫勒拿岛口述中反复对比“时势”与“意志”，认为失误源于过度延展战线。']
+          ]
+        },
+        {
+          id: 's2',
+          title: '手机显示受限的私有网络是什么意思？',
+          time: '22:13',
+          excerpt: '通常由 Wi-Fi 隐私地址、AP 隔离或代理路由限制引起。',
+          archived: false,
+          prompt: '手机连接 Wi-Fi 后提示“通过受限的私有网络”，具体指什么？',
+          heading: '常见触发原因',
+          bullets: [
+            ['私有地址机制：', '系统默认启用随机 MAC 地址，路由器若按设备白名单分配权限，会被降级为受限网段。'],
+            ['局域网隔离：', '公共或访客 Wi-Fi 开启 AP Isolation 后，终端无法互访局域网内其他主机。'],
+            ['排查顺序：', '先核对当前 Wi-Fi 是否开启代理或 VPN，再检查路由器访客网络与 MAC 绑定规则。']
+          ]
+        },
+        {
+          id: 's3',
+          title: '调研报告怎么写',
+          time: '19:50',
+          excerpt: '建议按结论先行、核心证据、方案对比与风险清单四段展开。',
+          archived: false,
+          prompt: '写一份能直接拿去讨论的调研报告，结构怎么安排最清楚？',
+          heading: '四段清晰结构',
+          bullets: [
+            ['结论与建议：', '开篇三行写明判断、适用边界和待拍板事项，避免读者翻到末尾才见答案。'],
+            ['样本与依据：', '标清数据来源、时间范围和口径差异，区分已核实事实与合理推断。'],
+            ['方案对比与风险：', '用统一维度对比备选路径，并列出实施成本与回退条件。']
+          ]
+        }
+      ];
+
+      /* ======================================================================
+         Application State (Shared Across A / B / C for Seamless Comparison)
+         ====================================================================== */
+      const state = {
+        variant: 'a',
+        open: true,
+        sessions: INITIAL_SESSIONS.map(function (s) { return Object.assign({}, s); }),
+        activeId: 's1',
+        nextCounter: 4,
+        searchQuery: '',
+        showArchived: false,
+
+        // Variant A sub-states
+        aMenuId: null,
+        aMenuAnchorTop: 0,
+        aRenameId: null,
+        aRenameDraft: '',
+
+        // Variant B sub-states
+        bSheetId: null,
+        bRenameId: null,
+        bRenameDraft: '',
+
+        // Variant C sub-states
+        cSwapId: null,
+        cRenameId: null,
+        cRenameDraft: '',
+
+        // Undo toast
+        toast: null,
+        toastTimer: null
+      };
+
+      /* ======================================================================
+         Inline Crisp SVG Icons (Offline / file:// Safe)
+         ====================================================================== */
+      const ICONS = {
+        menuA: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h14"/></svg>',
+        menuB: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>',
+        menuC: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14h18"/></svg>',
+        close: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+        search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+        clear: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+        plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+        more: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="18.5" cy="12" r="1.65"/></svg>',
+        edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        archive: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+      };
+
+      /* ======================================================================
+         DOM References
+         ====================================================================== */
+      const deviceFrame = document.getElementById('deviceFrame');
+      const chatOpenTrigger = document.getElementById('chatOpenTrigger');
+      const chatTriggerIcon = document.getElementById('chatTriggerIcon');
+      const chatTitle = document.getElementById('chatTitle');
+      const chatBody = document.getElementById('chatBody');
+      const chatQuickNewBtn = document.getElementById('chatQuickNewBtn');
+      const variantMount = document.getElementById('variantMount');
+      const toastLayer = document.getElementById('toastLayer');
+      const compareButtons = Array.prototype.slice.call(document.querySelectorAll('[data-select-variant]'));
+
+      /* ======================================================================
+         Helpers
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getActiveSessions() {
+        return state.sessions.filter(function (s) { return !s.archived; });
+      }
+
+      function getArchivedSessions() {
+        return state.sessions.filter(function (s) { return s.archived; });
+      }
+
+      function getFilteredSessions() {
+        const list = state.showArchived ? getArchivedSessions() : getActiveSessions();
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) return list;
+        return list.filter(function (s) {
+          return s.title.toLowerCase().indexOf(q) !== -1 ||
+            (s.excerpt && s.excerpt.toLowerCase().indexOf(q) !== -1);
+        });
+      }
+
+      function getSessionById(id) {
+        return state.sessions.find(function (s) { return s.id === id; }) || null;
+      }
+
+      function clearSubStates() {
+        state.aMenuId = null;
+        state.aRenameId = null;
+        state.aRenameDraft = '';
+        state.bSheetId = null;
+        state.bRenameId = null;
+        state.bRenameDraft = '';
+        state.cSwapId = null;
+        state.cRenameId = null;
+        state.cRenameDraft = '';
+      }
+
+      function showToast(text, undoId) {
+        if (state.toastTimer) {
+          clearTimeout(state.toastTimer);
+          state.toastTimer = null;
+        }
+        state.toast = { text: text, undoId: undoId || null };
+        renderToast();
+        state.toastTimer = setTimeout(function () {
+          state.toast = null;
+          state.toastTimer = null;
+          renderToast();
+        }, 5500);
+      }
+
+      function dismissToast() {
+        if (state.toastTimer) {
+          clearTimeout(state.toastTimer);
+          state.toastTimer = null;
+        }
+        state.toast = null;
+        renderToast();
+      }
+
+      /* ======================================================================
+         Core Actions (Open/Close, Switch, Search, New, Rename, Archive/Restore)
+         ====================================================================== */
+      function setVariant(variant, shouldUpdateHash) {
+        if (variant !== 'a' && variant !== 'b' && variant !== 'c') variant = 'a';
+        state.variant = variant;
+        state.open = true;
+        state.showArchived = false;
+        clearSubStates();
+
+        if (shouldUpdateHash) {
+          const targetHash = '#' + variant;
+          if (window.location.hash.toLowerCase() !== targetHash) {
+            try {
+              window.history.replaceState(null, '', targetHash);
+            } catch (err) {
+              window.location.hash = targetHash;
+            }
+          }
+        }
+
+        renderAll();
+      }
+
+      function openPanel() {
+        state.open = true;
+        clearSubStates();
+        renderAll();
+      }
+
+      function closePanel() {
+        state.open = false;
+        clearSubStates();
+        renderAll();
+      }
+
+      function selectSession(id) {
+        const target = getSessionById(id);
+        if (!target || target.archived) return;
+        state.activeId = id;
+        state.open = false;
+        clearSubStates();
+        renderAll();
+      }
+
+      function createNewSession() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const id = 's' + Date.now() + '-' + state.nextCounter;
+        const newSession = {
+          id: id,
+          title: '新会话 ' + state.nextCounter,
+          time: hh + ':' + mm,
+          excerpt: '空白会话，等待输入首条问题。',
+          archived: false,
+          prompt: '',
+          heading: '',
+          bullets: []
+        };
+        state.nextCounter += 1;
+        state.sessions.unshift(newSession);
+        state.activeId = id;
+        state.searchQuery = '';
+        state.showArchived = false;
+        state.open = false;
+        clearSubStates();
+        renderAll();
+        showToast('已新建「' + newSession.title + '」', null);
+      }
+
+      function saveRename(id, rawValue) {
+        const trimmed = String(rawValue || '').trim();
+        if (!trimmed) return;
+        const target = getSessionById(id);
+        if (!target) return;
+        target.title = trimmed;
+        clearSubStates();
+        renderAll();
+        showToast('已更新会话名称', null);
+      }
+
+      function archiveSession(id) {
+        const target = getSessionById(id);
+        if (!target || target.archived) return;
+        target.archived = true;
+        if (state.activeId === id) {
+          const remaining = getActiveSessions();
+          state.activeId = remaining.length ? remaining[0].id : null;
+        }
+        clearSubStates();
+        renderAll();
+        showToast('已归档「' + target.title + '」', id);
+      }
+
+      function restoreSession(id) {
+        const target = getSessionById(id);
+        if (!target || !target.archived) return;
+        target.archived = false;
+        if (!state.activeId) {
+          state.activeId = target.id;
+        }
+        if (getArchivedSessions().length === 0) {
+          state.showArchived = false;
+        }
+        clearSubStates();
+        dismissToast();
+        renderAll();
+        showToast('已恢复「' + target.title + '」', null);
+      }
+
+      /* ======================================================================
+         Render: Header & Illustrative Chat Backdrop
+         ====================================================================== */
+      function renderCompareBar() {
+        compareButtons.forEach(function (btn) {
+          const v = btn.getAttribute('data-select-variant');
+          btn.setAttribute('aria-pressed', v === state.variant ? 'true' : 'false');
+        });
+      }
+
+      function renderChatBackdrop() {
+        deviceFrame.setAttribute('data-variant', state.variant);
+        deviceFrame.setAttribute('data-open', state.open ? 'true' : 'false');
+        document.getElementById('chatBackdrop').inert = state.open;
+
+        chatTriggerIcon.innerHTML =
+          state.variant === 'a' ? ICONS.menuA :
+          state.variant === 'b' ? ICONS.menuB :
+          ICONS.menuC;
+
+        const current = getSessionById(state.activeId);
+        if (!current) {
+          chatTitle.textContent = '暂无活动会话';
+          chatBody.innerHTML =
+            '<div class="chat-empty-state">' +
+              '<strong>当前没有展开的会话</strong>' +
+              '可点击上方标题打开会话列表恢复归档，或点击右上角新建。' +
+            '</div>';
+          return;
+        }
+
+        chatTitle.textContent = current.title;
+
+        if (!current.bullets || current.bullets.length === 0) {
+          chatBody.innerHTML =
+            '<div class="chat-empty-state">' +
+              '<strong>' + escapeHtml(current.title) + '</strong>' +
+              '新会话已就绪，点击顶部标题可随时返回会话列表切换或重命名。' +
+            '</div>';
+          return;
+        }
+
+        const bulletsHtml = current.bullets.map(function (b) {
+          return '<li><strong>' + escapeHtml(b[0]) + '</strong>' + escapeHtml(b[1]) + '</li>';
+        }).join('');
+
+        chatBody.innerHTML =
+          '<div class="chat-user-bubble">' + escapeHtml(current.prompt) + '</div>' +
+          '<div class="chat-assistant-block">' +
+            '<p class="chat-assistant-heading">' + escapeHtml(current.heading) + '</p>' +
+            '<ul class="chat-assistant-list">' + bulletsHtml + '</ul>' +
+          '</div>';
+      }
+
+      function renderToast() {
+        if (!state.toast) {
+          toastLayer.innerHTML = '';
+          return;
+        }
+        const undoBtn = state.toast.undoId
+          ? '<button type="button" class="toast-undo" data-action="undo-archive" data-id="' + escapeHtml(state.toast.undoId) + '">撤销</button>'
+          : '';
+        toastLayer.innerHTML =
+          '<div class="toast-bar" role="status">' +
+            '<span class="toast-text">' + escapeHtml(state.toast.text) + '</span>' +
+            undoBtn +
+          '</div>';
+      }
+
+      /* ======================================================================
+         Render: Proposal A (Full-Screen Editorial Index)
+         ====================================================================== */
+      function renderVariantA() {
+        const activeCount = getActiveSessions().length;
+        const archivedCount = getArchivedSessions().length;
+        const list = getFilteredSessions();
+
+        let listHtml = '';
+        if (list.length === 0) {
+          listHtml = state.searchQuery.trim()
+            ? '<div class="empty-list">未找到匹配「' + escapeHtml(state.searchQuery.trim()) + '」的会话<br><button type="button" class="empty-action" data-action="clear-search">清除搜索</button></div>'
+            : '<div class="empty-list">' + (state.showArchived ? '暂无已归档会话' : '暂无会话，点击右下角新建会话') + '</div>';
+        } else {
+          const groupTitle = state.showArchived ? '已归档' : '今天';
+          const rowsHtml = list.map(function (s) {
+            const isActive = !s.archived && s.id === state.activeId;
+            if (state.aRenameId === s.id) {
+              const disabled = !state.aRenameDraft.trim() ? ' disabled' : '';
+              return (
+                '<div class="a-item' + (isActive ? ' is-active' : '') + '" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<form class="a-rename-box" data-form="a-rename" data-id="' + escapeHtml(s.id) + '">' +
+                    '<input type="text" class="a-rename-input" data-input="a-rename" value="' + escapeHtml(state.aRenameDraft) + '" aria-label="重命名会话" maxlength="60">' +
+                    '<div class="a-rename-actions">' +
+                      '<button type="button" class="btn-ghost" data-action="a-rename-cancel">取消</button>' +
+                      '<button type="submit" class="btn-primary-soft" data-action="a-rename-save"' + disabled + '>保存</button>' +
+                    '</div>' +
+                  '</form>' +
+                '</div>'
+              );
+            }
+
+            if (s.archived) {
+              return (
+                '<div class="a-item" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<div class="a-item-main">' +
+                    '<div class="a-item-top">' +
+                      '<span class="a-item-title">' + escapeHtml(s.title) + '</span>' +
+                      '<span class="a-item-time">' + escapeHtml(s.time) + '</span>' +
+                    '</div>' +
+                    '<span class="a-item-excerpt">' + escapeHtml(s.excerpt) + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="a-restore-btn" data-action="restore" data-id="' + escapeHtml(s.id) + '">恢复</button>' +
+                '</div>'
+              );
+            }
+
+            return (
+              '<div class="a-item' + (isActive ? ' is-active' : '') + '" data-row-id="' + escapeHtml(s.id) + '">' +
+                '<button type="button" class="a-item-main" data-action="select" data-id="' + escapeHtml(s.id) + '">' +
+                  '<span class="a-item-top">' +
+                    '<span class="a-item-title">' + escapeHtml(s.title) + '</span>' +
+                    '<span class="a-item-time">' + escapeHtml(s.time) + '</span>' +
+                  '</span>' +
+                  '<span class="a-item-excerpt">' + escapeHtml(s.excerpt) + '</span>' +
+                '</button>' +
+                '<button type="button" class="icon-btn a-item-more" data-action="a-more" data-id="' + escapeHtml(s.id) + '" aria-label="更多操作：' + escapeHtml(s.title) + '">' +
+                  ICONS.more +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+
+          listHtml = '<div class="a-group-label">' + groupTitle + '</div>' + rowsHtml;
+        }
+
+        // Contextual Popover for Proposal A
+        let popoverHtml = '';
+        if (state.aMenuId) {
+          const topStyle = Math.max(88, Math.min(state.aMenuAnchorTop, (deviceFrame.clientHeight || 660) - 180));
+          popoverHtml =
+            '<div class="a-popover-scrim" data-action="a-popover-close">' +
+              '<div class="a-popover" style="top:' + topStyle + 'px" role="menu" aria-label="会话操作">' +
+                '<button type="button" class="a-popover-item" role="menuitem" data-action="a-start-rename" data-id="' + escapeHtml(state.aMenuId) + '">' +
+                  ICONS.edit + '<span>重命名</span>' +
+                '</button>' +
+                '<button type="button" class="a-popover-item is-danger" role="menuitem" data-action="archive" data-id="' + escapeHtml(state.aMenuId) + '">' +
+                  ICONS.archive + '<span>归档会话</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        const archiveToggleHtml = (archivedCount > 0 || state.showArchived)
+          ? '<button type="button" class="a-archive-toggle" data-action="toggle-archived" aria-pressed="' + (state.showArchived ? 'true' : 'false') + '">' +
+              (state.showArchived ? ICONS.back + '<span>返回会话</span>' : ICONS.archive + '<span>已归档 (' + archivedCount + ')</span>') +
+            '</button>'
+          : '<span></span>';
+
+        variantMount.innerHTML =
+          '<section class="panel-a' + (state.open ? ' is-open' : '') + '" aria-label="全屏编辑式会话目录" aria-hidden="' + (!state.open) + '">' +
+            '<header class="a-header">' +
+              '<div class="a-title-wrap">' +
+                '<h1 class="a-title">' + (state.showArchived ? '已归档' : '会话') + '</h1>' +
+                '<span class="a-count">' + (state.showArchived ? archivedCount : activeCount) + '</span>' +
+              '</div>' +
+              '<button type="button" class="icon-btn" data-action="close" aria-label="关闭会话目录">' + ICONS.close + '</button>' +
+            '</header>' +
+            '<div class="a-search-wrap">' +
+              '<div class="a-search-box">' +
+                '<span class="a-search-icon" aria-hidden="true">' + ICONS.search + '</span>' +
+                '<input type="search" class="a-search-input" data-input="search" value="' + escapeHtml(state.searchQuery) + '" placeholder="搜索会话标题或摘要…" aria-label="搜索会话">' +
+                (state.searchQuery ? '<button type="button" class="search-clear-btn" data-action="clear-search" aria-label="清除搜索">' + ICONS.clear + '</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="a-list-scroll">' + listHtml + '</div>' +
+            '<footer class="a-footer">' +
+              archiveToggleHtml +
+              '<button type="button" class="a-new-btn" data-action="new">' + ICONS.plus + '<span>新建会话</span></button>' +
+            '</footer>' +
+            popoverHtml +
+          '</section>';
+      }
+
+      /* ======================================================================
+         Render: Proposal B (Left Navigation Drawer)
+         ====================================================================== */
+      function renderVariantB() {
+        const activeCount = getActiveSessions().length;
+        const archivedCount = getArchivedSessions().length;
+        const list = getFilteredSessions();
+
+        let listHtml = '';
+        if (list.length === 0) {
+          listHtml = state.searchQuery.trim()
+            ? '<div class="empty-list">未找到匹配会话<br><button type="button" class="empty-action" data-action="clear-search">清除搜索</button></div>'
+            : '<div class="empty-list">' + (state.showArchived ? '暂无已归档会话' : '暂无会话，点上方新建') + '</div>';
+        } else {
+          const sectionTitle = state.showArchived ? '已归档会话' : '今天';
+          const rowsHtml = list.map(function (s) {
+            const isActive = !s.archived && s.id === state.activeId;
+            if (s.archived) {
+              return (
+                '<div class="b-row" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<div class="b-row-main">' +
+                    '<span class="b-row-title">' + escapeHtml(s.title) + '</span>' +
+                    '<span class="b-row-meta">' + escapeHtml(s.time) + ' · 已归档</span>' +
+                  '</div>' +
+                  '<button type="button" class="b-restore-btn" data-action="restore" data-id="' + escapeHtml(s.id) + '">恢复</button>' +
+                '</div>'
+              );
+            }
+
+            return (
+              '<div class="b-row' + (isActive ? ' is-active' : '') + '" data-row-id="' + escapeHtml(s.id) + '">' +
+                '<button type="button" class="b-row-main" data-action="select" data-id="' + escapeHtml(s.id) + '">' +
+                  '<span class="b-row-title">' + escapeHtml(s.title) + '</span>' +
+                  '<span class="b-row-meta">' +
+                    (isActive ? '<span class="b-active-dot" aria-hidden="true"></span><span>当前 · </span>' : '') +
+                    '<span>' + escapeHtml(s.time) + '</span>' +
+                  '</span>' +
+                '</button>' +
+                '<button type="button" class="icon-btn" data-action="b-more" data-id="' + escapeHtml(s.id) + '" aria-label="更多操作：' + escapeHtml(s.title) + '">' +
+                  ICONS.more +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+          listHtml = '<div class="b-section-title">' + sectionTitle + '</div>' + rowsHtml;
+        }
+
+        // Proposal B Action Sheet or Rename Dialog
+        let modalHtml = '';
+        if (state.bSheetId) {
+          const target = getSessionById(state.bSheetId);
+          if (target) {
+            modalHtml =
+              '<div class="b-modal-scrim" data-action="b-modal-close">' +
+                '<div class="b-action-sheet" role="dialog" aria-label="会话操作">' +
+                  '<div class="b-sheet-group">' +
+                    '<div class="b-sheet-caption">' + escapeHtml(target.title) + '</div>' +
+                    '<button type="button" class="b-sheet-btn" data-action="b-start-rename" data-id="' + escapeHtml(target.id) + '">' +
+                      ICONS.edit + '<span>重命名</span>' +
+                    '</button>' +
+                    '<button type="button" class="b-sheet-btn is-danger" data-action="archive" data-id="' + escapeHtml(target.id) + '">' +
+                      ICONS.archive + '<span>归档会话</span>' +
+                    '</button>' +
+                  '</div>' +
+                  '<button type="button" class="b-sheet-cancel" data-action="b-modal-close">取消</button>' +
+                '</div>' +
+              '</div>';
+          }
+        } else if (state.bRenameId) {
+          const disabled = !state.bRenameDraft.trim() ? ' disabled' : '';
+          modalHtml =
+            '<div class="b-modal-scrim is-center" data-action="b-modal-close">' +
+              '<form class="b-dialog" data-form="b-rename" data-id="' + escapeHtml(state.bRenameId) + '">' +
+                '<h2 class="b-dialog-title">重命名会话</h2>' +
+                '<input type="text" class="b-dialog-input" data-input="b-rename" value="' + escapeHtml(state.bRenameDraft) + '" aria-label="新会话名称" maxlength="60">' +
+                '<div class="b-dialog-actions">' +
+                  '<button type="button" class="btn-ghost" data-action="b-modal-close">取消</button>' +
+                  '<button type="submit" class="btn-primary-soft" data-action="b-rename-save"' + disabled + '>保存</button>' +
+                '</div>' +
+              '</form>' +
+            '</div>';
+        }
+
+        const footerHtml = (archivedCount > 0 || state.showArchived)
+          ? '<footer class="b-footer">' +
+              '<button type="button" class="b-archive-btn" data-action="toggle-archived">' +
+                '<span class="b-archive-btn-left">' +
+                  (state.showArchived ? ICONS.back + '<span>返回全部会话</span>' : ICONS.archive + '<span>已归档会话</span>') +
+                '</span>' +
+                '<span class="b-count-badge">' + (state.showArchived ? activeCount : archivedCount) + '</span>' +
+              '</button>' +
+            '</footer>'
+          : '';
+
+        variantMount.innerHTML =
+          '<div class="panel-b-layer' + (state.open ? ' is-open' : '') + '" aria-hidden="' + (!state.open) + '">' +
+            '<div class="b-scrim" data-action="close"></div>' +
+            '<aside class="b-drawer" aria-label="左侧会话导航抽屉">' +
+              '<header class="b-header">' +
+                '<div class="b-header-left">' +
+                  '<h1 class="b-title">' + (state.showArchived ? '已归档' : '会话') + '</h1>' +
+                  '<span class="b-count-badge">' + (state.showArchived ? archivedCount : activeCount) + '</span>' +
+                '</div>' +
+                '<div class="b-header-actions">' +
+                  '<button type="button" class="b-new-pill" data-action="new">' + ICONS.plus + '<span>新建</span></button>' +
+                  '<button type="button" class="icon-btn" data-action="close" aria-label="收起抽屉">' + ICONS.close + '</button>' +
+                '</div>' +
+              '</header>' +
+              '<div class="b-search-wrap">' +
+                '<div class="b-search-pill">' +
+                  '<span aria-hidden="true" style="color:var(--ink-3)">' + ICONS.search + '</span>' +
+                  '<input type="search" class="b-search-input" data-input="search" value="' + escapeHtml(state.searchQuery) + '" placeholder="搜索会话…" aria-label="搜索会话">' +
+                  (state.searchQuery ? '<button type="button" class="search-clear-btn" data-action="clear-search" aria-label="清除搜索">' + ICONS.clear + '</button>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="b-list-scroll">' + listHtml + '</div>' +
+              footerHtml +
+            '</aside>' +
+            modalHtml +
+          '</div>';
+      }
+
+      /* ======================================================================
+         Render: Proposal C (Thumb-First Floating Bottom Switcher)
+         ====================================================================== */
+      function renderVariantC() {
+        const activeCount = getActiveSessions().length;
+        const archivedCount = getArchivedSessions().length;
+        const list = getFilteredSessions();
+
+        let listHtml = '';
+        if (list.length === 0) {
+          listHtml = state.searchQuery.trim()
+            ? '<div class="empty-list">未找到匹配会话<br><button type="button" class="empty-action" data-action="clear-search">清除搜索</button></div>'
+            : '<div class="empty-list">' + (state.showArchived ? '暂无已归档会话' : '暂无会话，点击下方新会话') + '</div>';
+        } else {
+          const rowsHtml = list.map(function (s) {
+            const isActive = !s.archived && s.id === state.activeId;
+
+            if (state.cRenameId === s.id) {
+              const disabled = !state.cRenameDraft.trim() ? ' disabled' : '';
+              return (
+                '<div class="c-row is-renaming" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<form class="c-rename-form" data-form="c-rename" data-id="' + escapeHtml(s.id) + '">' +
+                    '<input type="text" class="c-rename-input" data-input="c-rename" value="' + escapeHtml(state.cRenameDraft) + '" aria-label="重命名会话" maxlength="60">' +
+                    '<div class="c-rename-actions">' +
+                      '<button type="button" class="btn-ghost" data-action="c-rename-cancel">取消</button>' +
+                      '<button type="submit" class="btn-primary-soft" data-action="c-rename-save"' + disabled + '>保存</button>' +
+                    '</div>' +
+                  '</form>' +
+                '</div>'
+              );
+            }
+
+            if (state.cSwapId === s.id) {
+              return (
+                '<div class="c-row is-swapped" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<div class="c-swap-strip" role="group" aria-label="行操作">' +
+                    '<button type="button" class="c-swap-btn" data-action="c-start-rename" data-id="' + escapeHtml(s.id) + '">' +
+                      ICONS.edit + '<span>重命名</span>' +
+                    '</button>' +
+                    '<button type="button" class="c-swap-btn is-danger" data-action="archive" data-id="' + escapeHtml(s.id) + '">' +
+                      ICONS.archive + '<span>归档</span>' +
+                    '</button>' +
+                    '<button type="button" class="icon-btn" data-action="c-swap-close" aria-label="返回行内容">' +
+                      ICONS.close +
+                    '</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }
+
+            if (s.archived) {
+              return (
+                '<div class="c-row" data-row-id="' + escapeHtml(s.id) + '">' +
+                  '<div class="c-row-main">' +
+                    '<span class="c-check-slot" aria-hidden="true">' + ICONS.archive + '</span>' +
+                    '<span class="c-row-title">' + escapeHtml(s.title) + '</span>' +
+                    '<span class="c-row-time">' + escapeHtml(s.time) + '</span>' +
+                  '</div>' +
+                  '<button type="button" class="c-restore-btn" data-action="restore" data-id="' + escapeHtml(s.id) + '">恢复</button>' +
+                '</div>'
+              );
+            }
+
+            return (
+              '<div class="c-row' + (isActive ? ' is-active' : '') + '" data-row-id="' + escapeHtml(s.id) + '">' +
+                '<button type="button" class="c-row-main" data-action="select" data-id="' + escapeHtml(s.id) + '">' +
+                  '<span class="c-check-slot" aria-hidden="true">' +
+                    (isActive ? ICONS.check : '<span class="c-check-placeholder"></span>') +
+                  '</span>' +
+                  '<span class="c-row-title">' + escapeHtml(s.title) + '</span>' +
+                  '<span class="c-row-time">' + escapeHtml(s.time) + '</span>' +
+                '</button>' +
+                '<button type="button" class="icon-btn" data-action="c-more" data-id="' + escapeHtml(s.id) + '" aria-label="更多操作：' + escapeHtml(s.title) + '">' +
+                  ICONS.more +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+          listHtml = '<div class="c-list-well">' + rowsHtml + '</div>';
+        }
+
+        const archiveChipHtml = (archivedCount > 0 || state.showArchived)
+          ? '<button type="button" class="c-archive-chip" data-action="toggle-archived" aria-pressed="' + (state.showArchived ? 'true' : 'false') + '">' +
+              (state.showArchived ? '返回' : '已归档 ' + archivedCount) +
+            '</button>'
+          : '';
+
+        variantMount.innerHTML =
+          '<div class="panel-c-layer' + (state.open ? ' is-open' : '') + '" aria-hidden="' + (!state.open) + '">' +
+            '<div class="c-scrim" data-action="close"></div>' +
+            '<section class="c-sheet" aria-label="底部轻量会话切换器">' +
+              '<div class="c-grabber-row" aria-hidden="true"><span class="c-grabber"></span></div>' +
+              '<header class="c-header">' +
+                '<div class="c-header-left">' +
+                  '<h1 class="c-title">' + (state.showArchived ? '已归档会话' : '切换会话') + '</h1>' +
+                  '<span class="c-count">' + (state.showArchived ? archivedCount : activeCount) + '</span>' +
+                '</div>' +
+                '<div class="c-header-right">' +
+                  archiveChipHtml +
+                  '<button type="button" class="icon-btn" data-action="close" aria-label="关闭切换器">' + ICONS.close + '</button>' +
+                '</div>' +
+              '</header>' +
+              '<div class="c-list-scroll">' + listHtml + '</div>' +
+              '<footer class="c-thumb-dock">' +
+                '<div class="c-search-box">' +
+                  '<span aria-hidden="true" style="color:var(--ink-3)">' + ICONS.search + '</span>' +
+                  '<input type="search" class="c-search-input" data-input="search" value="' + escapeHtml(state.searchQuery) + '" placeholder="搜索会话…" aria-label="搜索会话">' +
+                  (state.searchQuery ? '<button type="button" class="search-clear-btn" data-action="clear-search" aria-label="清除搜索">' + ICONS.clear + '</button>' : '') +
+                '</div>' +
+                '<button type="button" class="c-new-btn" data-action="new">' + ICONS.plus + '<span>新会话</span></button>' +
+              '</footer>' +
+            '</section>' +
+          '</div>';
+      }
+
+      /* ======================================================================
+         Master Render (Preserves Focus on Search/Rename Input)
+         ====================================================================== */
+      function renderAll(focusTarget) {
+        const activeEl = document.activeElement;
+        const activeInputType = activeEl && activeEl.getAttribute ? activeEl.getAttribute('data-input') : null;
+        const selStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+        const selEnd = activeEl && typeof activeEl.selectionEnd === 'number' ? activeEl.selectionEnd : null;
+
+        renderCompareBar();
+        renderChatBackdrop();
+
+        if (state.variant === 'a') renderVariantA();
+        else if (state.variant === 'b') renderVariantB();
+        else renderVariantC();
+
+        renderToast();
+
+        // Restore or apply focus cleanly
+        const desired = focusTarget || activeInputType;
+        if (desired) {
+          const nextInput = variantMount.querySelector('[data-input="' + desired + '"]');
+          if (nextInput) {
+            nextInput.focus();
+            if (focusTarget && desired !== 'search') {
+              nextInput.select();
+            } else if (selStart !== null && selEnd !== null) {
+              try { nextInput.setSelectionRange(selStart, selEnd); } catch (e) {}
+            }
+          }
+        }
+      }
+
+      /* ======================================================================
+         Event Delegation
+         ====================================================================== */
+      compareButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setVariant(btn.getAttribute('data-select-variant'), true);
+        });
+      });
+
+      chatOpenTrigger.addEventListener('click', openPanel);
+      chatQuickNewBtn.addEventListener('click', createNewSession);
+
+      variantMount.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+
+        // Prevent scrim clicks from bubbling when clicking inside popover/dialog
+        if (
+          (target.classList.contains('a-popover-scrim') || target.classList.contains('b-modal-scrim')) &&
+          e.target !== target
+        ) {
+          return;
+        }
+
+        const action = target.getAttribute('data-action');
+        const id = target.getAttribute('data-id');
+
+        switch (action) {
+          case 'close':
+            closePanel();
+            break;
+          case 'select':
+            selectSession(id);
+            break;
+          case 'new':
+            createNewSession();
+            break;
+          case 'clear-search':
+            state.searchQuery = '';
+            renderAll('search');
+            break;
+          case 'toggle-archived':
+            state.showArchived = !state.showArchived;
+            clearSubStates();
+            renderAll();
+            break;
+          case 'archive':
+            archiveSession(id);
+            break;
+          case 'restore':
+            restoreSession(id);
+            break;
+
+          // Proposal A specific
+          case 'a-more': {
+            const btnRect = target.getBoundingClientRect();
+            const frameRect = deviceFrame.getBoundingClientRect();
+            state.aMenuId = id;
+            state.aMenuAnchorTop = Math.round(btnRect.bottom - frameRect.top + 4);
+            renderAll();
+            break;
+          }
+          case 'a-popover-close':
+            state.aMenuId = null;
+            renderAll();
+            break;
+          case 'a-start-rename': {
+            const item = getSessionById(id);
+            if (!item) return;
+            state.aMenuId = null;
+            state.aRenameId = id;
+            state.aRenameDraft = item.title;
+            renderAll('a-rename');
+            break;
+          }
+          case 'a-rename-cancel':
+            state.aRenameId = null;
+            state.aRenameDraft = '';
+            renderAll();
+            break;
+
+          // Proposal B specific
+          case 'b-more':
+            state.bSheetId = id;
+            state.bRenameId = null;
+            renderAll();
+            break;
+          case 'b-modal-close':
+            state.bSheetId = null;
+            state.bRenameId = null;
+            state.bRenameDraft = '';
+            renderAll();
+            break;
+          case 'b-start-rename': {
+            const item = getSessionById(id);
+            if (!item) return;
+            state.bSheetId = null;
+            state.bRenameId = id;
+            state.bRenameDraft = item.title;
+            renderAll('b-rename');
+            break;
+          }
+
+          // Proposal C specific
+          case 'c-more':
+            state.cSwapId = state.cSwapId === id ? null : id;
+            state.cRenameId = null;
+            renderAll();
+            break;
+          case 'c-swap-close':
+            state.cSwapId = null;
+            renderAll();
+            break;
+          case 'c-start-rename': {
+            const item = getSessionById(id);
+            if (!item) return;
+            state.cSwapId = null;
+            state.cRenameId = id;
+            state.cRenameDraft = item.title;
+            renderAll('c-rename');
+            break;
+          }
+          case 'c-rename-cancel':
+            state.cRenameId = null;
+            state.cRenameDraft = '';
+            renderAll();
+            break;
+        }
+      });
+
+      function filterSessions(input) {
+        state.searchQuery = input.value;
+        clearSubStates();
+        renderAll('search');
+      }
+
+      let composing = false;
+      variantMount.addEventListener('compositionstart', function () { composing = true; });
+      variantMount.addEventListener('compositionend', function (e) {
+        composing = false;
+        if (e.target.dataset.input === 'search') filterSessions(e.target);
+      });
+      variantMount.addEventListener('focusout', function () { composing = false; });
+      variantMount.addEventListener('input', function (e) {
+        const inputType = e.target.getAttribute('data-input');
+        if (inputType === 'search') {
+          if (!composing && !e.isComposing) filterSessions(e.target);
+        } else if (inputType === 'a-rename') {
+          state.aRenameDraft = e.target.value;
+          const saveBtn = variantMount.querySelector('[data-action="a-rename-save"]');
+          if (saveBtn) saveBtn.disabled = !state.aRenameDraft.trim();
+        } else if (inputType === 'b-rename') {
+          state.bRenameDraft = e.target.value;
+          const saveBtn = variantMount.querySelector('[data-action="b-rename-save"]');
+          if (saveBtn) saveBtn.disabled = !state.bRenameDraft.trim();
+        } else if (inputType === 'c-rename') {
+          state.cRenameDraft = e.target.value;
+          const saveBtn = variantMount.querySelector('[data-action="c-rename-save"]');
+          if (saveBtn) saveBtn.disabled = !state.cRenameDraft.trim();
+        }
+      });
+
+      variantMount.addEventListener('submit', function (e) {
+        const formType = e.target.getAttribute('data-form');
+        if (!formType) return;
+        e.preventDefault();
+        if (composing) return;
+        const id = e.target.getAttribute('data-id');
+        if (formType === 'a-rename') saveRename(id, state.aRenameDraft);
+        else if (formType === 'b-rename') saveRename(id, state.bRenameDraft);
+        else if (formType === 'c-rename') saveRename(id, state.cRenameDraft);
+      });
+
+      toastLayer.addEventListener('click', function (e) {
+        const undoBtn = e.target.closest('[data-action="undo-archive"]');
+        if (!undoBtn) return;
+        const id = undoBtn.getAttribute('data-id');
+        if (id) restoreSession(id);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (composing || e.isComposing || e.keyCode === 229) return;
+        if (e.key !== 'Escape') return;
+        if (state.aMenuId || state.aRenameId || state.bSheetId || state.bRenameId || state.cSwapId || state.cRenameId) {
+          clearSubStates();
+          renderAll();
+        } else if (state.open) {
+          closePanel();
+        }
+      });
+
+      function syncFromHash() {
+        const raw = (window.location.hash || '').replace('#', '').trim().toLowerCase();
+        if (raw === 'a' || raw === 'b' || raw === 'c') {
+          setVariant(raw, false);
+        } else {
+          setVariant('a', false);
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+
+      // Initialize
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>

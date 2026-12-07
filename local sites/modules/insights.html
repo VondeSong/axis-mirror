@@ -1,0 +1,4134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub 洞察 · Base White</title>
+  <style>
+    :root {
+      /* Base White Architecture Tokens (aligned with Hub workspace & tags) */
+      --bg-app: #F5F6F8;
+      --bg-bar: rgba(246, 247, 249, 0.86);
+      --bg-paper: #FFFFFF;
+      --bg-subtle: rgba(15, 23, 42, 0.04);
+      --bg-hover: rgba(15, 23, 42, 0.055);
+      --bg-active: rgba(0, 122, 255, 0.085);
+      --bg-well: #F7F8FA;
+
+      --ink-primary: #18181B;
+      --ink-body: #27272A;
+      --ink-secondary: #52525B;
+      --ink-tertiary: #8A8F98;
+      --ink-muted: #A1A6B0;
+
+      --accent: #007AFF;
+      --accent-soft: rgba(0, 122, 255, 0.085);
+      --accent-border: rgba(0, 122, 255, 0.22);
+      --primary-action: #18181B;
+      --primary-action-hover: #27272A;
+
+      --green: #1E8E5A;
+      --green-soft: rgba(30, 142, 90, 0.09);
+      --amber: #B4690E;
+      --amber-soft: rgba(196, 127, 23, 0.09);
+      --amber-border: rgba(196, 127, 23, 0.24);
+      --red: #D13B34;
+      --red-soft: rgba(209, 59, 52, 0.085);
+      --red-border: rgba(209, 59, 52, 0.22);
+      --purple: #6E56CF;
+      --purple-soft: rgba(110, 86, 207, 0.09);
+
+      --hairline: rgba(15, 23, 42, 0.075);
+      --hairline-strong: rgba(15, 23, 42, 0.13);
+      --paper-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 24px -8px rgba(15, 23, 42, 0.055);
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 3px 10px -3px rgba(15, 23, 42, 0.04);
+      --popover-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.14), 0 0 0 0.5px rgba(15, 23, 42, 0.11);
+      --modal-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), 0 0 0 0.5px rgba(15, 23, 42, 0.13);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Inter", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+      --list-width: 344px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    body.assistant-docked {
+      --list-width: 296px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.13); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.24); }
+
+    .hidden { display: none !important; }
+
+    /* =====================================================================
+       APP SHELL: Single-Row Top Bar + Workspace Canvas
+       ===================================================================== */
+    .app-root {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-app);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Ambient Sweep Bar for background source verification */
+    .sweep-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 60;
+    }
+    .sweep-bar::after {
+      content: "";
+      display: block;
+      width: 36%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: sweepSlide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes sweepSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(310%); }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      height: 48px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-bar);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-bottom: 0.5px solid var(--hairline);
+      flex-shrink: 0;
+      z-index: 25;
+      user-select: none;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.055);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .mode-btn {
+      height: 27px;
+      padding: 0 13px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+    }
+    .mode-btn:hover { color: var(--ink-primary); }
+    .mode-btn.active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+    }
+    .mode-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .mode-btn.active .mode-count { color: var(--ink-secondary); }
+
+    .spacer { flex: 1; }
+
+    .search-pill {
+      width: 240px;
+      max-width: 28vw;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.045);
+      border: 0.5px solid transparent;
+      transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .search-pill:focus-within {
+      background: var(--bg-paper);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-pill svg { color: var(--ink-tertiary); flex-shrink: 0; }
+    .search-pill input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-pill input::placeholder { color: var(--ink-muted); }
+    .search-kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .search-clear {
+      border: none;
+      background: transparent;
+      color: var(--ink-tertiary);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear:hover { background: var(--bg-hover); color: var(--ink-primary); }
+
+    .btn-primary {
+      height: 30px;
+      padding: 0 13px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary-action);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, transform 80ms ease;
+    }
+    .btn-primary:hover { background: var(--primary-action-hover); }
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-ghost {
+      height: 30px;
+      padding: 0 10px;
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 999px;
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .btn-ghost:hover { background: var(--bg-well); color: var(--ink-primary); border-color: rgba(15, 23, 42, 0.2); }
+
+    .btn-icon {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .btn-icon:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .btn-icon.is-active { background: var(--accent-soft); color: var(--accent); }
+
+    .btn-ask {
+      height: 28px;
+      padding: 0 11px;
+      border: 0.5px solid var(--accent-border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .btn-ask:hover { background: rgba(0, 122, 255, 0.14); border-color: rgba(0, 122, 255, 0.34); }
+
+    /* =====================================================================
+       WORKSPACE STAGE: Two Floating Papers (Master + Detail)
+       ===================================================================== */
+    .stage {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      padding: 10px 12px 12px;
+      gap: 0;
+      position: relative;
+    }
+
+    .paper {
+      background: var(--bg-paper);
+      border-radius: 14px;
+      border: 0.5px solid var(--hairline);
+      box-shadow: var(--paper-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left List Paper */
+    .list-paper {
+      width: var(--list-width);
+      min-width: 260px;
+      max-width: 500px;
+      flex-shrink: 0;
+      transition: width 140ms ease;
+    }
+    .list-paper.is-resizing { transition: none; }
+    .list-paper.full-width {
+      width: 100% !important;
+      max-width: none;
+      flex: 1;
+    }
+
+    .split-handle {
+      width: 10px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+    .split-handle::after {
+      content: "";
+      width: 2.5px;
+      height: 36px;
+      border-radius: 999px;
+      background: transparent;
+      transition: background-color 150ms ease, height 150ms ease;
+    }
+    .split-handle:hover::after, .split-handle.dragging::after {
+      background: rgba(0, 122, 255, 0.36);
+      height: 56px;
+    }
+
+    /* List Filter Header (2 clean, conflict-free rows) */
+    .list-header {
+      padding: 10px 12px 8px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.94);
+      user-select: none;
+    }
+
+    .scope-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .scope-pills::-webkit-scrollbar { display: none; }
+
+    .scope-pill {
+      height: 26px;
+      padding: 0 9px;
+      border: 0.5px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .scope-pill:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+    .scope-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .scope-pill .pill-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+    .scope-pill.has-review .review-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .scope-pill.has-review.active .review-dot {
+      background: var(--amber);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .filter-selects {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .mini-select {
+      height: 24px;
+      padding: 0 20px 0 8px;
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 7px;
+      background-color: var(--bg-well);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%238A8F98' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      appearance: none;
+      -webkit-appearance: none;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+    .mini-select:hover { border-color: rgba(15, 23, 42, 0.22); color: var(--ink-primary); }
+    .mini-select.is-filtered {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .list-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sort-btn {
+      height: 24px;
+      padding: 0 7px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      font-size: 11.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .sort-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); }
+
+    .layout-seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.05);
+      gap: 1px;
+    }
+    .layout-seg button {
+      width: 22px;
+      height: 20px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+    .layout-seg button:hover { color: var(--ink-primary); }
+    .layout-seg button.active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Candidate Inbox Conditional Strip */
+    .candidate-strip {
+      border-bottom: 0.5px solid var(--hairline);
+      background: rgba(0, 122, 255, 0.035);
+      flex-shrink: 0;
+    }
+    .candidate-banner {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-primary);
+      transition: background-color 120ms ease;
+    }
+    .candidate-banner:hover { background: rgba(0, 122, 255, 0.055); }
+    .candidate-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+    .candidate-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .candidate-toggle {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .candidate-drawer {
+      padding: 0 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .candidate-card {
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .candidate-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .candidate-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+    .candidate-meta {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .candidate-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .btn-mini {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0.5px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .btn-mini:hover { background: var(--bg-well); color: var(--ink-primary); }
+    .btn-mini.primary {
+      border-color: transparent;
+      background: var(--primary-action);
+      color: #FFFFFF;
+    }
+    .btn-mini.primary:hover { background: var(--primary-action-hover); }
+    .btn-mini.danger:hover { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+
+    /* Stream Card List */
+    .stream-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .insight-card {
+      position: relative;
+      padding: 10px 11px 10px 12px;
+      border-radius: 10px;
+      border: 0.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .insight-card:hover {
+      background: var(--bg-subtle);
+    }
+    .insight-card.is-selected {
+      background: var(--accent-soft);
+      border-color: rgba(0, 122, 255, 0.16);
+    }
+    .insight-card.is-selected::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .card-check-wrap {
+      padding-top: 2px;
+      width: 15px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+    .insight-card:hover .card-check-wrap,
+    .insight-card.is-checked .card-check-wrap,
+    .stream-scroll.has-selection .card-check-wrap {
+      opacity: 1;
+    }
+    .hub-chk {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .card-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .pers-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .pers-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+    .card-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+    .card-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card-source span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .card-source svg { flex-shrink: 0; color: var(--ink-tertiary); }
+    .card-rev {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Quiet Semantic Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-secondary); }
+
+    .star-ico {
+      color: #D99018;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* List Footer */
+    .list-footer {
+      height: 36px;
+      padding: 0 12px;
+      border-top: 0.5px solid var(--hairline);
+      background: rgba(249, 250, 251, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 5px;
+    }
+    .link-btn:hover { background: var(--accent-soft); }
+
+    /* Full-Width Property Table */
+    .table-scroll {
+      flex: 1;
+      overflow: auto;
+    }
+    .prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .prop-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #FAFAFB;
+      border-bottom: 0.5px solid var(--hairline-strong);
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+    }
+    .prop-table tbody tr {
+      border-bottom: 0.5px solid var(--hairline);
+      cursor: pointer;
+      transition: background-color 100ms ease;
+    }
+    .prop-table tbody tr:hover { background: var(--bg-subtle); }
+    .prop-table tbody tr.is-selected { background: var(--accent-soft); }
+    .prop-table tbody td {
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       RIGHT PAPER: Pure White Floating Detail Paper
+       ===================================================================== */
+    .detail-paper {
+      flex: 1;
+      min-width: 0;
+    }
+    .detail-paper.as-sheet {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      bottom: 12px;
+      width: min(680px, 72vw);
+      z-index: 30;
+      box-shadow: var(--modal-shadow);
+    }
+
+    .detail-topbar {
+      height: 46px;
+      padding: 0 14px 0 16px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.92);
+      user-select: none;
+    }
+
+    .detail-crumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .detail-crumb svg { color: var(--ink-tertiary); flex-shrink: 0; }
+    .detail-crumb-title {
+      font-weight: 500;
+      color: var(--ink-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .detail-crumb-sep { color: var(--ink-muted); }
+    .detail-crumb-date {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+    .detail-actions button,
+    .detail-topbar button {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-pair {
+      display: inline-flex;
+      align-items: center;
+      padding-right: 6px;
+      margin-right: 2px;
+      border-right: 0.5px solid var(--hairline-strong);
+      gap: 2px;
+    }
+
+    .status-trigger {
+      height: 28px;
+      padding: 0 9px;
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 999px;
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .status-trigger:hover { background: var(--bg-well); }
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .btn-quote {
+      height: 28px;
+      padding: 0 10px;
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 999px;
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .btn-quote:hover { background: var(--bg-well); color: var(--ink-primary); }
+    .btn-quote.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-quote .dot-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--amber);
+    }
+
+    /* Guard Banners */
+    .guard-banner {
+      padding: 9px 16px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .guard-banner.readonly {
+      background: rgba(196, 127, 23, 0.06);
+      border-bottom-color: var(--amber-border);
+      color: #8A4F08;
+    }
+    .guard-banner.restricted {
+      background: var(--red-soft);
+      border-bottom-color: var(--red-border);
+      color: var(--red);
+    }
+    .guard-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* Scrollable Reading Canvas */
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px 28px 40px;
+    }
+    .detail-article {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Inline Review & Diff Decision Card */
+    .review-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: rgba(196, 127, 23, 0.055);
+      border: 0.5px solid var(--amber-border);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .review-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .review-head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .review-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(196, 127, 23, 0.14);
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .review-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #7A4608;
+    }
+    .review-sub {
+      font-size: 12px;
+      color: #9A5B10;
+      margin-top: 2px;
+    }
+    .diff-box {
+      background: var(--bg-paper);
+      border: 0.5px solid rgba(196, 127, 23, 0.2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .diff-line {
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .diff-line.removed {
+      background: rgba(209, 59, 52, 0.065);
+      color: #B42318;
+      text-decoration: line-through;
+    }
+    .diff-line.added {
+      background: rgba(30, 142, 90, 0.08);
+      color: #16653E;
+    }
+    .review-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-amber-solid {
+      height: 28px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 8px;
+      background: #B4690E;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-amber-solid:hover { background: #9A580B; }
+    .btn-amber-ghost {
+      height: 28px;
+      padding: 0 11px;
+      border: 0.5px solid var(--amber-border);
+      border-radius: 8px;
+      background: var(--bg-paper);
+      color: #7A4608;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-amber-ghost:hover { background: rgba(196, 127, 23, 0.1); }
+
+    /* Article Title & Inline Meta */
+    .article-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .article-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .meta-chip {
+      height: 24px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .meta-chip:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .meta-sep { color: var(--ink-muted); font-size: 11px; }
+
+    .article-divider {
+      height: 0.5px;
+      background: var(--hairline);
+    }
+
+    /* Prose */
+    .article-prose {
+      font-size: 14.5px;
+      line-height: 1.76;
+      color: var(--ink-body);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .article-prose p { margin: 0; }
+    .article-prose.is-masked {
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      color: var(--ink-tertiary);
+      font-size: 13px;
+    }
+
+    /* Core Evidence Quote Card */
+    .evidence-card {
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 0.5px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .evidence-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+    .evidence-quote {
+      margin: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-well);
+      border-left: 2.5px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    /* User Supplements List */
+    .supplements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .supplement-item {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 0.5px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-body);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .supplement-meta {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    /* Feedback Input Row */
+    .feedback-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 0.5px solid var(--hairline);
+    }
+    .feedback-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+    .feedback-hint { font-size: 11px; font-weight: 400; color: var(--ink-tertiary); }
+    .feedback-row {
+      display: flex;
+      gap: 8px;
+    }
+    .text-input {
+      flex: 1;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 0.5px solid var(--hairline-strong);
+      background: var(--bg-well);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .text-input:focus {
+      background: var(--bg-paper);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .text-input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Collapsible Version & Activity History */
+    .history-details {
+      border-top: 0.5px solid var(--hairline);
+      padding-top: 12px;
+    }
+    .history-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px 0;
+      user-select: none;
+    }
+    .history-summary::-webkit-details-marker { display: none; }
+    .history-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .history-chevron { transition: transform 140ms ease; color: var(--ink-tertiary); }
+    .history-details[open] .history-chevron { transform: rotate(90deg); }
+    .history-content {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .provenance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 0.5px solid var(--hairline);
+      font-size: 12px;
+    }
+    .prov-label { font-size: 11px; color: var(--ink-tertiary); margin-bottom: 2px; }
+    .prov-val { color: var(--ink-primary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .timeline-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.02);
+    }
+    .timeline-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Slide-Over Source Quote Drawer (Single clean drawer) */
+    .quote-drawer {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      bottom: 0;
+      width: min(372px, 100%);
+      background: var(--bg-paper);
+      border-left: 0.5px solid var(--hairline-strong);
+      box-shadow: -12px 0 32px -12px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      animation: slideInRight 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(18px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-head {
+      height: 42px;
+      padding: 0 12px 0 14px;
+      border-bottom: 0.5px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+    .source-box {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 0.5px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .source-box-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .source-box-path {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+    .excerpt-lines {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 0.5px solid var(--hairline);
+      font-size: 12px;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--ink-secondary);
+    }
+    .excerpt-line {
+      display: flex;
+      gap: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .excerpt-line.hl {
+      background: rgba(0, 122, 255, 0.09);
+      color: var(--ink-primary);
+      font-weight: 500;
+      border-left: 2px solid var(--accent);
+    }
+    .line-no {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      width: 22px;
+      text-align: right;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       MODE 2 & MODE 3: Period Review & Monitored Topics (Base White)
+       ===================================================================== */
+    .module-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 36px;
+    }
+    .module-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .module-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .module-hero h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .module-hero p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-tertiary); }
+    .kpi-val { font-size: 22px; font-weight: 650; letter-spacing: -0.02em; color: var(--ink-primary); }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-secondary); }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .topic-card {
+      background: var(--bg-paper);
+      border: 0.5px solid var(--hairline);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .topic-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--paper-shadow);
+    }
+    .topic-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .topic-name { font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+    .topic-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; margin: 0; }
+    .topic-foot {
+      padding-top: 10px;
+      border-top: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* =====================================================================
+       POPOVERS, MODALS, BATCH PILL & TOASTS
+       ===================================================================== */
+    .popover-menu {
+      position: fixed;
+      min-width: 176px;
+      background: var(--bg-paper);
+      border-radius: 12px;
+      border: 0.5px solid var(--hairline-strong);
+      box-shadow: var(--popover-shadow);
+      padding: 5px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12.5px;
+    }
+    .popover-item {
+      width: 100%;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 100ms ease;
+    }
+    .popover-item:hover { background: var(--bg-subtle); }
+    .popover-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+    .popover-item-left { display: inline-flex; align-items: center; gap: 8px; }
+    .popover-sep { height: 0.5px; background: var(--hairline); margin: 3px 6px; }
+    .popover-sub { font-size: 11px; color: var(--ink-tertiary); }
+
+    .batch-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      padding: 7px 12px 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 0.5px solid var(--hairline-strong);
+      box-shadow: var(--modal-shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 70;
+      font-size: 12px;
+    }
+    .batch-count { font-weight: 600; color: var(--ink-primary); }
+    .batch-sep { width: 0.5px; height: 14px; background: var(--hairline-strong); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(3px);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-paper);
+      border-radius: 16px;
+      border: 0.5px solid var(--hairline-strong);
+      box-shadow: var(--modal-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 0.5px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 62vh;
+      overflow-y: auto;
+      font-size: 12.5px;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      border-top: 0.5px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .pick-list {
+      border: 0.5px solid var(--hairline-strong);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .pick-row:hover { background: var(--bg-subtle); }
+    .pick-row-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      text-align: center;
+      gap: 8px;
+      color: var(--ink-tertiary);
+    }
+    .empty-state h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-secondary); }
+    .empty-state p { margin: 0; font-size: 12.5px; max-width: 280px; }
+
+    .toast-stack {
+      position: fixed;
+      top: 56px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: rgba(24, 24, 27, 0.92);
+      color: #FFFFFF;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.32);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .search-pill { width: 160px; }
+      .list-paper { width: 280px; min-width: 240px; }
+    }
+    @media (max-width: 760px) {
+      .top-bar { overflow-x: auto; }
+      .top-bar .search-pill, .top-bar > button { flex-shrink: 0; }
+    }
+  .gallery-index{width:min(calc(100% - 32px),900px);margin:24px auto;padding:24px}.gallery-index header{display:flex;align-items:center;justify-content:space-between}.gallery-index #recent-capsules{display:flex;flex-wrap:wrap;gap:8px}.direct-list{display:none}.direct-reading .direct-list{display:inline-flex}.direct-reading #list-paper,.direct-reading #split-handle{display:none}.stage:not(:has(#detail-paper:not(.hidden))) #list-paper{margin-inline:auto;max-width:1100px}.direct-reading #detail-paper{margin:auto;width:min(100%,960px);height:100%}
+  @media (prefers-color-scheme:dark) {
+    :root {color-scheme:dark;--bg-app:#191b1f;--bg-bar:#212327;--bg-paper:#26292e;--bg-well:#1e2024;--bg-subtle:#ffffff0c;--bg-hover:#ffffff12;--bg-active:#4195ff26;--ink-primary:#f1f2f4;--ink-body:#e1e3e7;--ink-secondary:#bac0c9;--ink-tertiary:#a3aab5;--hairline:#ffffff1a;--hairline-strong:#ffffff36;--accent:#79b6ff;--green:#72d5a1;--amber:#efbd77;--red:#ffa6a0}
+    .gallery-index button,.finding-panes button {color:var(--ink-primary)}
+  }
+  </style>
+  <link rel="stylesheet" href="insight-questions.css" />
+  <link rel="stylesheet" href="insight-workflows.css" />
+</head>
+<body>
+  <div class="app-root">
+    <!-- Subtle ambient progress sweep for source verification -->
+    <div id="sweep-bar" class="sweep-bar hidden"></div>
+
+    <!-- ==================== 1. SINGLE-ROW TOP BAR (48px) ==================== -->
+    <header class="top-bar">
+      <button class="btn-ghost hidden" id="gallery-back" onclick="galleryHome()">← 返回 Axis 洞察</button><strong id="gallery-name">Axis 洞察</strong>
+      <div class="mode-switch" role="tablist" aria-label="洞察工作区视图">
+        <button type="button" class="mode-btn active" id="mode-DISCOVERIES" onclick="switchMode('DISCOVERIES')">发现 <span id="mode-cnt-all" class="mode-count"></span></button>
+        <button type="button" class="mode-btn" id="mode-ASK" onclick="switchMode('ASK')">提问</button>
+        <button type="button" class="mode-btn" id="mode-TOPICS" onclick="switchMode('TOPICS')">留意 <span id="mode-cnt-topics" class="mode-count"></span></button>
+        <button type="button" class="mode-btn" id="mode-REVIEW" onclick="switchMode('REVIEW')">阶段回顾</button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <!-- Recessed Search Pill -->
+      <div class="search-pill">
+        <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search" type="text" placeholder="搜索发现、引文或笔记..." oninput="handleSearch(this.value)" />
+        <button type="button" id="btn-search-clear" class="search-clear hidden" onclick="clearSearch()" title="清除搜索">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <span id="search-kbd" class="search-kbd">/</span>
+      </div>
+
+      <!-- Primary Charcoal Action -->
+      <button type="button" id="new-question" class="btn-primary" onclick="switchMode('ASK'); questionView.receive({})">
+        <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>新提问</span>
+      </button>
+
+      <!-- Quiet Overflow Menu -->
+      <button type="button" id="btn-more-menu" class="btn-icon" onclick="toggleMoreMenu(event)" title="更多操作" aria-label="更多操作">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+      </button>
+    </header>
+
+    <!-- ==================== 2. MODE: 全部发现 (Dual Floating Papers) ==================== -->
+    <main id="view-HOME" class="paper gallery-index"><h1>Axis 洞察</h1><button class="btn-ghost" onclick="switchMode('ASK')">向资料提问</button><header><h2>最近的发现</h2><button id="show-all" class="btn-ghost" onclick="showFindingList()">查看全部</button></header><div id="recent-capsules"></div></main>
+    <main id="view-ASK" aria-label="洞察提问"></main>
+    <main id="view-DISCOVERIES" class="stage hidden">
+      <!-- LEFT PAPER: High-Signal List / Full-Width Property Table -->
+      <section id="list-paper" class="paper list-paper">
+        <!-- 2-Row Conflict-Free Filter Header -->
+        <div class="list-header">
+          <div class="scope-pills" role="tablist" aria-label="快捷范围">
+            <button type="button" id="scope-ALL" class="scope-pill active" onclick="setQuickScope('ALL')">
+              <span>全部</span>
+              <span id="cnt-scope-ALL" class="pill-num">6</span>
+            </button>
+            <button type="button" id="scope-PENDING" class="scope-pill" onclick="setQuickScope('PENDING')">
+              <span>待关注</span>
+              <span id="cnt-scope-PENDING" class="pill-num">3</span>
+            </button>
+            <button type="button" id="scope-NEED_REVIEW" class="scope-pill has-review" onclick="setQuickScope('NEED_REVIEW')">
+              <span id="review-scope-dot" class="review-dot"></span>
+              <span>待复核</span>
+              <span id="cnt-scope-REVIEW" class="pill-num">2</span>
+            </button>
+            <button type="button" id="scope-STARRED" class="scope-pill" onclick="setQuickScope('STARRED')">
+              <span>星标</span>
+              <span id="cnt-scope-STARRED" class="pill-num">2</span>
+            </button>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-selects">
+              <select id="sel-perspective" class="mini-select" aria-label="按视角筛选" onchange="setPerspectiveFilter(this.value)">
+                <option value="ALL">全部视角</option>
+                <option value="WORK">知识与工作</option>
+                <option value="DECISION">决定与变化</option>
+                <option value="LIFE">生活与进展</option>
+              </select>
+              <select id="sel-status" class="mini-select" aria-label="按处理状态筛选" onchange="setStatusFilter(this.value)">
+                <option value="ALL">全部状态</option>
+                <option value="PENDING">待关注</option>
+                <option value="LATER">稍后</option>
+                <option value="DONE">已处理</option>
+              </select>
+            </div>
+
+            <div class="list-tools">
+              <button type="button" id="btn-sort" class="sort-btn" onclick="toggleSortOrder()" title="切换排序方式">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4M7 4v16M21 16l-4 4-4-4M17 20V4"/></svg>
+                <span id="txt-sort">最近</span>
+              </button>
+              <div class="layout-seg" aria-label="视图切换">
+                <button type="button" id="btn-layout-STREAM" class="active" onclick="setLayoutMode('STREAM')" title="双栏列表">
+                  <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg>
+                </button>
+                <button type="button" id="btn-layout-TABLE" onclick="setLayoutMode('TABLE')" title="全宽表格">
+                  <svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stream Card List -->
+        <div id="stream-list" class="stream-scroll"></div>
+
+        <!-- Full-Width Property Table -->
+        <div id="table-view" class="table-scroll hidden">
+          <table class="prop-table">
+            <thead>
+              <tr>
+                <th style="width: 34px; text-align: center;">
+                  <input type="checkbox" id="chk-select-all" class="hub-chk" onchange="toggleSelectAllVisible(this.checked)" />
+                </th>
+                <th style="width: 88px;">处理状态</th>
+                <th>发现结论</th>
+                <th style="width: 96px;">依据状态</th>
+                <th style="width: 96px;">视角</th>
+                <th style="width: 164px;">来源笔记</th>
+                <th style="width: 56px;">版本</th>
+                <th style="width: 96px; text-align: right;">更新时间</th>
+              </tr>
+            </thead>
+            <tbody id="table-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Quiet Footer -->
+        <div class="list-footer">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="demo-label">演示资料</span><span id="txt-list-count">共 6 条发现</span>
+            <button type="button" id="btn-reset-filters" class="link-btn hidden" onclick="resetFilters()">重置筛选</button>
+          </div>
+          <button type="button" id="btn-load-more" class="link-btn" onclick="loadMoreInsights()">加载更多 (还有 3 条)</button>
+        </div>
+      </section>
+
+      <!-- Resizable Split Handle -->
+      <div id="split-handle" class="split-handle" role="separator" tabindex="0" aria-label="调整发现列表宽度" aria-orientation="vertical" aria-valuemin="260" aria-valuemax="500" aria-valuenow="344" title="拖动或按左右方向键调整宽度"></div>
+
+      <!-- RIGHT PAPER: Pure White Floating Detail Paper -->
+      <section id="detail-paper" class="paper detail-paper">
+        <!-- Single-Row Quiet Detail Topbar -->
+        <div class="detail-topbar">
+          <button class="link-btn narrow-back" onclick="backToFindings()">← 返回列表</button>
+          <div class="detail-crumb">
+            <span id="detail-crumb-icon" style="display:inline-flex;"></span>
+            <span id="detail-crumb-source" class="detail-crumb-title">实机台架202611.md</span>
+            <span class="detail-crumb-sep">·</span>
+            <span id="detail-crumb-date" class="detail-crumb-date">11-20</span>
+          </div>
+
+          <div class="detail-actions">
+            <div class="nav-pair">
+              <button type="button" class="btn-icon" onclick="navigateInsight(-1)" title="上一条 (K)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
+              <button type="button" class="btn-icon" onclick="navigateInsight(1)" title="下一条 (J)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+
+            <!-- Status Pill Dropdown -->
+            <button type="button" id="btn-detail-status" class="status-trigger" onclick="toggleStatusMenu(event)">
+              <span id="dot-detail-status" class="status-dot" style="background: var(--green);"></span>
+              <span id="txt-detail-status">已处理</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+
+            <!-- Star & Follow -->
+            <button type="button" id="btn-detail-star" class="btn-icon" onclick="toggleStarCurrent()" title="星标">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" id="btn-detail-follow" class="btn-icon" onclick="toggleFollowCurrent()" title="持续追踪变动">
+              <svg width="14.5" height="14.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </button>
+
+            <!-- Unified Ask Assistant (connects directly to Hub Quick Assistant) -->
+            <button type="button" id="btn-ask-assistant" class="btn-ask" onclick="askHubAssistantCurrent()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>问助手</span>
+            </button>
+
+            <!-- Source Quote & Diff Drawer Toggle -->
+            <button type="button" id="btn-quote-drawer" class="btn-quote" onclick="toggleQuoteDrawer()">
+              <span id="quote-drawer-dot" class="dot-indicator hidden"></span>
+              <span>原文核对</span>
+            </button>
+
+            <!-- Close Sheet Button (visible only in Table slide-over mode) -->
+            <button type="button" onclick="showFindingList()" class="btn-ghost direct-list">查看全部</button><button type="button" onclick="askFromSource()" class="btn-ghost">继续追问</button><button type="button" id="btn-close-sheet" class="btn-icon hidden" onclick="closeTableSheet()" title="关闭详情 (Esc)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Readonly Historical Revision Guard -->
+        <div id="banner-readonly" class="guard-banner readonly hidden">
+          <div class="guard-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="txt-readonly-msg">正在查看历史版本 v1（只读），补充与修订仅对当前版本开放</span>
+          </div>
+          <button type="button" class="btn-amber-ghost" onclick="switchViewRevision(null)">回到当前版本</button>
+        </div>
+
+        <!-- Source Restricted Security Guard -->
+        <div id="banner-restricted" class="guard-banner restricted hidden">
+          <div class="guard-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>原笔记权限已撤回或来源已停用，为保护隐私已隐藏正文与引文</span>
+          </div>
+          <button type="button" class="btn-mini danger" onclick="recheckPermissionCurrent()">重新核对权限</button>
+        </div>
+
+        <!-- Scrollable Reading Canvas -->
+        <div id="detail-scroll" class="detail-scroll">
+          <article id="detail-article" class="detail-article"></article>
+        </div>
+
+        <!-- Single Clean Slide-Over Drawer: 原文核对 -->
+        <aside id="quote-drawer" class="quote-drawer hidden" aria-label="原文引文与改动核对">
+          <div class="drawer-head">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <span id="drawer-page-icon" style="display:inline-flex; color: var(--accent);"></span>
+              <span>原文核对</span>
+            </span>
+            <button type="button" class="btn-icon" onclick="closeQuoteDrawer()" title="关闭">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div id="quote-drawer-body" class="drawer-body"></div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- ==================== 3. MODE: 阶段回顾 ==================== -->
+    <section id="view-REVIEW" class="module-scroll hidden">
+      <div class="flow-page"><h1>阶段回顾</h1><div id="review-workflow"></div><details class="sample-review"><summary>查看已有的回顾示例</summary><div class="module-container">
+        <div class="module-hero">
+          <div>
+            <h2>回顾结果示例</h2>
+            <p>按周期梳理已留存发现与依据覆盖度，严格区分「确定为零」与「资料不足」。</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div class="mode-switch" role="tablist">
+              <button type="button" class="mode-btn active" id="period-MONTH" onclick="setReviewPeriod('MONTH')">本月</button>
+              <button type="button" class="mode-btn" id="period-30D" onclick="setReviewPeriod('30D')">近 30 天</button>
+              <button type="button" class="mode-btn" id="period-YOY" onclick="setReviewPeriod('YOY')">对比去年同期</button>
+            </div>
+            <button type="button" class="btn-ask" onclick="askAssistantReview()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span>发给助手深挖</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="review-kpis" class="kpi-grid"></div>
+
+        <div class="paper">
+          <table class="prop-table">
+            <thead>
+              <tr>
+                <th>统计维度</th>
+                <th style="width: 140px;">本期结论</th>
+                <th style="width: 140px;">依据完整度</th>
+                <th>口径说明</th>
+                <th style="width: 96px; text-align: right;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="review-tbody"></tbody>
+          </table>
+        </div>
+      </div></details></div>
+    </section>
+
+    <!-- ==================== 4. MODE: 关注主题 ==================== -->
+    <section id="view-TOPICS" class="module-scroll hidden">
+      <div class="flow-page"><div class="flow-heading"><h1>留意问题</h1>
+        <button type="button" class="btn-primary" onclick="insightFlows.editTopic()">＋ 留意一个问题</button></div>
+        <div id="topics-grid"></div></div>
+    </section>
+
+    <!-- ==================== FLOATING BATCH TRIAGE PILL ==================== -->
+    <div id="batch-pill" class="batch-pill hidden">
+      <span id="batch-count" class="batch-count">已选 2 条</span>
+      <span class="batch-sep"></span>
+      <button type="button" class="btn-mini" onclick="applyBatchAction('DONE')" style="color: var(--green);">标为已处理</button>
+      <button type="button" class="btn-mini" onclick="applyBatchAction('LATER')" style="color: var(--accent);">稍后一天</button>
+      <button type="button" class="btn-mini" onclick="applyBatchAction('UNFOLLOW')">取消追踪</button>
+      <button type="button" class="btn-icon" style="width:24px;height:24px;" onclick="clearSelection()" title="取消选择">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- ==================== DYNAMIC POPOVER CONTAINER ==================== -->
+    <div id="active-popover" class="popover-menu hidden"></div>
+
+    <!-- ==================== MODALS ==================== -->
+    <div id="modal-import" class="modal-backdrop hidden" onclick="if(event.target===this) closeModals()">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span>从已有分析导入</span>
+          <button type="button" class="btn-icon" onclick="closeModals()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="import-list" class="modal-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn-ghost" onclick="closeModals()">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="flow-dialog" aria-labelledby="flow-dialog-title"><div class="flow-dialog-head"><h2 id="flow-dialog-title"></h2>
+      <button class="btn-icon" aria-label="关闭弹窗" onclick="this.closest('dialog').close()">×</button></div>
+      <div id="flow-dialog-content"></div></dialog>
+
+    <!-- Modal: 全部处理记录 -->
+    <div id="modal-history" class="modal-backdrop hidden" onclick="if(event.target===this) closeModals()">
+      <div class="modal-card" style="max-width: 560px;">
+        <div class="modal-head">
+          <span>全部处理记录</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="link-btn" style="color: var(--ink-tertiary);" onclick="clearGlobalLogs()">清空</button>
+            <button type="button" class="btn-icon" onclick="closeModals()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="global-history-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-stack" class="toast-stack"></div>
+  </div>
+
+  <script src="insight-library-demo.js"></script>
+  <script src="insight-workflows.js"></script>
+  <script src="insight-questions.js"></script>
+  <script>
+    // =========================================================================
+    // UNIFIED HUB ROUNDED PAGE SVG ICON (Apple/Craft Standard)
+    // =========================================================================
+    function pageIconSvg(size = 15) {
+      const sz = size < 14.5 ? 14.5 : size + 1;
+      return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.17 8.508a.5.5 0 0 0-.5.5v.334a.5.5 0 0 0 .5.5h5.66a.5.5 0 0 0 .5-.5v-.334a.5.5 0 0 0-.5-.5zm0 2.83a.5.5 0 0 0-.5.5v.334a.5.5 0 0 0 .5.5h5.66a.5.5 0 0 0 .5-.5v-.334a.5.5 0 0 0-.5-.5zm0 2.828a.5.5 0 0 0-.5.5V15a.5.5 0 0 0 .5.5h3.128a.5.5 0 0 0 .5-.5v-.334a.5.5 0 0 0-.5-.5z"></path><path fill-rule="evenodd" d="M6.867 3A2.867 2.867 0 0 0 4 5.867v12.266A2.867 2.867 0 0 0 6.867 21h10.266A2.867 2.867 0 0 0 20 18.133V5.867A2.867 2.867 0 0 0 17.133 3zm-1.2 2.867c0-.663.537-1.2 1.2-1.2h10.266c.663 0 1.2.537 1.2 1.2v12.266c0 .663-.537 1.2-1.2 1.2H6.867a1.2 1.2 0 0 1-1.2-1.2z" clip-rule="evenodd"></path></svg>`;
+    }
+
+    const PERSPECTIVE_META = {
+      WORK: { label: '知识与工作', color: '#007AFF' },
+      DECISION: { label: '决定与变化', color: '#6E56CF' },
+      LIFE: { label: '生活与进展', color: '#1E8E5A' }
+    };
+
+    const STATUS_META = {
+      PENDING: { label: '待关注', color: '#C47F17' },
+      LATER: { label: '稍后', color: '#007AFF' },
+      DONE: { label: '已处理', color: '#1E8E5A' }
+    };
+
+    // =========================================================================
+    // DOMAIN DATA
+    // =========================================================================
+    let insights = [
+      {
+        id: 'INS-01',
+        title: '图纸字段在纸面已经核对，仍缺实机台架验证',
+        status: 'DONE',
+        evidenceState: 'NEED_REVIEW',
+        perspective: 'WORK',
+        starred: true,
+        followed: true,
+        revision: 'v2',
+        generatedAt: '2026-11-20 14:32',
+        updatedAt: '2026-11-20 14:32',
+        observation: {
+          observedAt: '2026-11-20 14:18',
+          changes: [{ kind: 'changed', sourceKind: 'note' }]
+        },
+        analysisBasis: '纸面图纸比对已完成，但关联台架记录显示仍缺振动工况实测数据，直接影响 VFF 阶段验收结论。',
+        sourceNote: '实机台架202611.md',
+        sourcePath: 'Craft · 线束工程 / 硬件验证',
+        lineRange: '第 42–45 行',
+        body: '根据《工程交付图纸规范 v2.4》及 11 月 02 日现场盘点记录，各控制柜接线图纸中的编码规则已完成全量比对，符号与端子号符合 2026 工业桌面标准。\n\n但需要注意的是，目前核对仅停留在纸面与静态 CAD 规则层面。对于高频震动及极端工况下的物理接线稳定性，仍缺少台架实测数据的直接印证。',
+        quote: '图纸比对无误，已归档。台架测试预定于下个周期补充，目前无实机数据。',
+        diffOriginal: '图纸比对无误，已归档。台架测试预定于下个周期补充，目前无实机数据。',
+        diffUpdated: '台架测试已于 11-21 完成首轮振动试验，发现接线端子在 40Hz 发生微幅偏移。',
+        excerptLines: [
+          { no: 39, text: '# 硬件与图纸复核记录' },
+          { no: 40, text: '- 参与人：Alex, Chen' },
+          { no: 41, text: '- 时间：2026-11-02' },
+          { no: 42, text: '图纸比对无误，已归档。台架测试预定于下个周期补充，目前无实机数据。', hl: true },
+          { no: 43, text: '- 关键接线端子：T-01 到 T-48 全量核对通过' }
+        ],
+        versions: [
+          {
+            rev: 'v2',
+            date: '2026-11-20 14:32',
+            note: '补充静态 CAD 规则核对范围与台架实测缺口说明',
+            body: '根据《工程交付图纸规范 v2.4》及 11 月 02 日现场盘点记录，各控制柜接线图纸中的编码规则已完成全量比对，符号与端子号符合 2026 工业桌面标准。\n\n但需要注意的是，目前核对仅停留在纸面与静态 CAD 规则层面。对于高频震动及极端工况下的物理接线稳定性，仍缺少台架实测数据的直接印证。',
+            quote: '图纸比对无误，已归档。台架测试预定于下个周期补充，目前无实机数据。'
+          },
+          {
+            rev: 'v1',
+            date: '2026-11-03 10:12',
+            note: '首次从现场盘点记录提炼',
+            body: '控制柜接线图纸字段已核对完成，尚未安排台架验证。',
+            quote: '图纸比对无误，已归档。'
+          }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-21 18:10', text: '检测到原笔记《实机台架202611.md》更新，标为待复核' },
+          { time: '11-20 14:32', text: '修订结论至 v2，并标为已处理' },
+          { time: '11-03 10:12', text: '从本地笔记首次留存此发现 (v1)' }
+        ]
+      },
+      {
+        id: 'INS-02',
+        title: 'Local-first 状态解耦可在弱网环境下维持高响应',
+        status: 'PENDING',
+        evidenceState: 'VERIFIED',
+        perspective: 'WORK',
+        starred: true,
+        followed: true,
+        revision: 'v1',
+        generatedAt: '2026-11-19 11:15',
+        updatedAt: '2026-11-19 11:15',
+        analysisBasis: '针对离线与弱网响应边界做的手动调查总结，无自动变化观察记录。',
+        sourceNote: 'Local-first架构设计.md',
+        sourcePath: 'Obsidian · Architecture',
+        lineRange: '第 18–21 行',
+        body: '本地优先架构避免了高频远端请求阻塞主界面。所有编辑与筛选状态优先写入本地 SQLite FTS5，后台静默按增量补齐差异，显著降低交互抖动。',
+        quote: 'UI 响应延迟控制在 16ms 以内，弱网条件下无需阻断用户操作。',
+        excerptLines: [
+          { no: 16, text: '## 离线与弱网体验边界' },
+          { no: 17, text: '- 写入链路先落本地 WAL，再进入异步队列' },
+          { no: 18, text: 'UI 响应延迟控制在 16ms 以内，弱网条件下无需阻断用户操作。', hl: true },
+          { no: 19, text: '- 冲突合并仅针对字段级时间戳差异提示' }
+        ],
+        versions: [
+          {
+            rev: 'v1',
+            date: '2026-11-19 11:15',
+            note: '首次留存',
+            body: '本地优先架构避免了高频远端请求阻塞主界面。所有编辑与筛选状态优先写入本地 SQLite FTS5，后台静默按增量补齐差异，显著降低交互抖动。',
+            quote: 'UI 响应延迟控制在 16ms 以内，弱网条件下无需阻断用户操作。'
+          }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-19 11:15', text: '留存发现并开启持续追踪' }
+        ]
+      },
+      {
+        id: 'INS-03',
+        title: '决定采用 SQLite FTS5 替代全内存索引以控制内存峰值',
+        status: 'LATER',
+        laterDate: '11-25',
+        evidenceState: 'VERIFIED',
+        perspective: 'DECISION',
+        starred: false,
+        followed: false,
+        revision: 'v2',
+        generatedAt: '2026-11-18 16:40',
+        updatedAt: '2026-11-18 16:40',
+        observation: {
+          observedAt: null,
+          changes: [
+            { kind: 'added', sourceKind: 'note' },
+            { kind: 'changed', sourceKind: 'task' }
+          ]
+        },
+        sourceNote: 'FTS5索引优化观察.md',
+        sourcePath: 'Craft · Database',
+        lineRange: '第 63–66 行',
+        body: '经过压测发现，大文本全量载入内存时占用突破 800MB，在低配机器上容易触发闪退；改用 FTS5 磁盘分页索引后，常驻内存平稳维持在 45MB 左右。',
+        quote: '决定于 11-18 完成技术选型切换，放弃全内存索引方案。',
+        excerptLines: [
+          { no: 61, text: '## 内存压测对比（3,200 篇文档）' },
+          { no: 62, text: '- 全内存倒排：峰值 812MB，冷启动 2.4s' },
+          { no: 63, text: '决定于 11-18 完成技术选型切换，放弃全内存索引方案。', hl: true },
+          { no: 64, text: '- SQLite FTS5：常驻 45MB，首屏查询 < 12ms' }
+        ],
+        versions: [
+          {
+            rev: 'v2',
+            date: '2026-11-18 16:40',
+            note: '补充 45MB 常驻内存压测结论',
+            body: '经过压测发现，大文本全量载入内存时占用突破 800MB，在低配机器上容易触发闪退；改用 FTS5 磁盘分页索引后，常驻内存平稳维持在 45MB 左右。',
+            quote: '决定于 11-18 完成技术选型切换，放弃全内存索引方案。'
+          },
+          {
+            rev: 'v1',
+            date: '2026-11-12 09:50',
+            note: '初版评估草稿',
+            body: '全内存索引在大库下内存上涨明显，计划评估 SQLite FTS5 替代可行性。',
+            quote: '计划评估 SQLite FTS5 替代可行性。'
+          }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-18 16:45', text: '设为稍后处理（提醒日期 11-25）' },
+          { time: '11-18 16:40', text: '更新压测数据至 v2' }
+        ]
+      },
+      {
+        id: 'INS-04',
+        title: '长上下文 Prompt 预算需在 80% 处提前给出裁剪提示',
+        status: 'PENDING',
+        evidenceState: 'NEED_REVIEW',
+        perspective: 'WORK',
+        starred: false,
+        followed: true,
+        revision: 'v1',
+        updatedAt: '2026-11-17 09:20',
+        sourceNote: 'Prompt预算边界.md',
+        sourcePath: 'Obsidian · AI 工程',
+        lineRange: '第 27–30 行',
+        body: '当单次挂载笔记超过上下文窗口 80% 时，回答遗漏关键引文的概率显著升高。应在裁剪前明确提示用户哪些参考资料会被优先保留。',
+        quote: '建议在 80% 阈值处触发轻量提示，避免静默截断关键依据。',
+        diffOriginal: '建议在 80% 阈值处触发轻量提示，避免静默截断关键依据。',
+        diffUpdated: '实测改为 70% 阈值提示并允许手动勾选核心资料后，引用准确率提升 19%。',
+        excerptLines: [
+          { no: 26, text: '### 挂载材料上限策略' },
+          { no: 27, text: '建议在 80% 阈值处触发轻量提示，避免静默截断关键依据。', hl: true },
+          { no: 28, text: '- 优先保留用户手动点选的当前页面与高亮片段' }
+        ],
+        versions: [
+          {
+            rev: 'v1',
+            date: '2026-11-17 09:20',
+            note: '首次留存',
+            body: '当单次挂载笔记超过上下文窗口 80% 时，回答遗漏关键引文的概率显著升高。应在裁剪前明确提示用户哪些参考资料会被优先保留。',
+            quote: '建议在 80% 阈值处触发轻量提示，避免静默截断关键依据。'
+          }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-22 09:05', text: '检测到原笔记《Prompt预算边界.md》更新，标为待复核' },
+          { time: '11-17 09:20', text: '首次留存此发现 (v1)' }
+        ]
+      },
+      {
+        id: 'INS-05',
+        title: '第三方敏感服务对接授权凭证安全离线化',
+        status: 'DONE',
+        evidenceState: 'RESTRICTED',
+        perspective: 'WORK',
+        starred: false,
+        followed: false,
+        revision: 'v1',
+        updatedAt: '2026-11-15 18:00',
+        sourceNote: '安全凭据管理说明.md',
+        sourcePath: '已停用来源 · Private Vault',
+        lineRange: '受限',
+        body: '原笔记权限已撤回或来源已停用，正文已按隐私策略自动隐藏。',
+        quote: '受限引文已隐藏',
+        restoredBody: '所有第三方外部服务的访问令牌统一存入本机凭据库，不再写入纯文本配置文件或同步到云端对象存储。',
+        restoredQuote: '凭据仅保存在本机系统钥匙串中，同步清单显式排除认证文件。',
+        excerptLines: [
+          { no: 11, text: '## 本地凭据隔离原则' },
+          { no: 12, text: '凭据仅保存在本机系统钥匙串中，同步清单显式排除认证文件。', hl: true }
+        ],
+        versions: [
+          { rev: 'v1', date: '2026-11-15 18:00', note: '首次留存', body: '原笔记权限已撤回或来源已停用。', quote: '受限引文已隐藏' }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-16 08:30', text: '来源停用，自动隐藏受限正文与引文' }
+        ]
+      },
+      {
+        id: 'INS-06',
+        title: '每周复盘节奏改为 30 分钟精简流后，完成率明显提升',
+        status: 'PENDING',
+        evidenceState: 'VERIFIED',
+        perspective: 'LIFE',
+        starred: false,
+        followed: false,
+        revision: 'v1',
+        updatedAt: '2026-11-14 20:10',
+        sourceNote: '周报与节奏记录.md',
+        sourcePath: 'Personal · Review',
+        lineRange: '第 14–16 行',
+        body: '将周末 2 小时大复盘拆为每周五 30 分钟精简回顾，只看本周新增的 3 条关键变化与 1 个下周焦点，连续三周按时完成且无抵触感。',
+        quote: '连续三周复盘准时完成，主观满意度维持在 4.8 / 5.0。',
+        excerptLines: [
+          { no: 13, text: '### 11 月复盘节奏实验' },
+          { no: 14, text: '连续三周复盘准时完成，主观满意度维持在 4.8 / 5.0。', hl: true },
+          { no: 15, text: '- 关键改变：不再追求逐篇重读，改为按变化清单收口' }
+        ],
+        versions: [
+          {
+            rev: 'v1',
+            date: '2026-11-14 20:10',
+            note: '首次留存',
+            body: '将周末 2 小时大复盘拆为每周五 30 分钟精简回顾，只看本周新增的 3 条关键变化与 1 个下周焦点，连续三周按时完成且无抵触感。',
+            quote: '连续三周复盘准时完成，主观满意度维持在 4.8 / 5.0。'
+          }
+        ],
+        supplements: [],
+        logs: [
+          { time: '11-14 20:10', text: '从生活日志留存此发现' }
+        ]
+      }
+    ];
+
+    let extraLoadMoreData = [
+      {
+        id: 'INS-07',
+        title: '长列表超过 5,000 条时需启用虚拟滚动以稳定帧率',
+        status: 'PENDING',
+        evidenceState: 'VERIFIED',
+        perspective: 'WORK',
+        starred: true,
+        followed: false,
+        revision: 'v1',
+        updatedAt: '2026-11-12 10:00',
+        sourceNote: '前端性能基准.md',
+        sourcePath: 'Craft · Dev',
+        lineRange: '第 51–53 行',
+        body: 'DOM 节点过多会导致首屏绘制与滚动掉帧。改为固定视口虚拟列表后，万级条目滚动仍稳定在 60fps。',
+        quote: '启用虚拟滚动后，滚动帧率稳定在 60fps，内存下降 62%。',
+        excerptLines: [{ no: 51, text: '启用虚拟滚动后，滚动帧率稳定在 60fps，内存下降 62%。', hl: true }],
+        versions: [{ rev: 'v1', date: '2026-11-12 10:00', note: '首次留存', body: 'DOM 节点过多会导致首屏绘制与滚动掉帧。改为固定视口虚拟列表后，万级条目滚动仍稳定在 60fps。', quote: '启用虚拟滚动后，滚动帧率稳定在 60fps，内存下降 62%。' }],
+        supplements: [],
+        logs: [{ time: '11-12 10:00', text: '首次留存此发现' }]
+      },
+      {
+        id: 'INS-08',
+        title: '跨项目复用经验应沉淀为原子卡片而非整篇复制',
+        status: 'DONE',
+        evidenceState: 'VERIFIED',
+        perspective: 'DECISION',
+        starred: false,
+        followed: false,
+        revision: 'v1',
+        updatedAt: '2026-11-10 15:30',
+        sourceNote: '知识复用指南.md',
+        sourcePath: 'Obsidian · PKM',
+        lineRange: '第 9–11 行',
+        body: '直接复制整篇旧笔记会迅速产生多份过期副本；拆出带来源引用的原子发现卡片，既能复用又能感知原文变动。',
+        quote: '以带出处引用的原子发现替代副本复制。',
+        excerptLines: [{ no: 9, text: '以带出处引用的原子发现替代副本复制。', hl: true }],
+        versions: [{ rev: 'v1', date: '2026-11-10 15:30', note: '首次留存', body: '直接复制整篇旧笔记会迅速产生多份过期副本；拆出带来源引用的原子发现卡片，既能复用又能感知原文变动。', quote: '以带出处引用的原子发现替代副本复制。' }],
+        supplements: [],
+        logs: [{ time: '11-10 15:30', text: '留存并标为已处理' }]
+      },
+      {
+        id: 'INS-09',
+        title: '75°C 高温环境下控制模组连续运行 2 小时触发降频保护',
+        status: 'PENDING',
+        evidenceState: 'NEED_REVIEW',
+        perspective: 'WORK',
+        starred: false,
+        followed: false,
+        revision: 'v1',
+        updatedAt: '2026-11-08 17:00',
+        sourceNote: '温控测试记录.md',
+        sourcePath: 'Craft · 硬件验证',
+        lineRange: '第 72–75 行',
+        body: '高温箱 75°C 持续烤机 2 小时后，主控模组自动切入保护频率，响应延迟增加约 200ms。',
+        quote: '75°C 持续 2 小时触发降频，延迟增加 200ms。',
+        diffOriginal: '75°C 持续 2 小时触发降频，延迟增加 200ms。',
+        diffUpdated: '更换导热垫后，75°C 连续运行 4 小时未再触发降频。',
+        excerptLines: [{ no: 72, text: '75°C 持续 2 小时触发降频，延迟增加 200ms。', hl: true }],
+        versions: [{ rev: 'v1', date: '2026-11-08 17:00', note: '首次留存', body: '高温箱 75°C 持续烤机 2 小时后，主控模组自动切入保护频率，响应延迟增加约 200ms。', quote: '75°C 持续 2 小时触发降频，延迟增加 200ms。' }],
+        supplements: [],
+        logs: [{ time: '11-08 17:00', text: '首次留存此发现' }]
+      }
+    ];
+
+    const IMPORTABLE_ANALYSES = [
+      {
+        id: 'IMP-1',
+        title: '前舱湿区防水栓装配顺序需以实机支架 V2 为准',
+        sourceNote: '2023-04-14 · 左前门线束过孔与湿区密封核对.md',
+        sourcePath: 'Craft · OS / 线束工程',
+        perspective: 'WORK',
+        body: '比对设计评审稿 V2 与现场暂记后确认：应先安装卡扣 1 固定主分支，再安装卡扣 2 并复核防水栓唇边贴合度。',
+        quote: '先安装卡扣 1 固定主分支，再安装卡扣 2 并复核过孔防水栓。',
+        imported: false
+      },
+      {
+        id: 'IMP-2',
+        title: '闪卡记忆稳定性与单卡信息量呈明显负相关',
+        sourceNote: 'FSRS 复习记录复盘.md',
+        sourcePath: 'Obsidian · 学习方法',
+        perspective: 'LIFE',
+        body: '近 60 天复习统计显示，单张卡片超过 3 个知识点时遗忘次数上升 2.3 倍；拆分原子卡片后留存率明显改善。',
+        quote: '单卡超过 3 个要点时平均遗忘次数由 0.4 次升至 1.3 次。',
+        imported: false
+      }
+    ];
+
+    const PERIOD_REVIEWS = {
+      MONTH: {
+        label: '本月（2026 年 11 月）',
+        kpis: [
+          { label: '本期留存发现', val: '6 条', sub: '其中 2 条因原笔记变动待复核' },
+          { label: '依据完整覆盖', val: '83%', sub: '5 项维度资料完整，1 项资料不足' },
+          { label: '已落地处理', val: '2 条', sub: '1 条已安排稍后跟进' }
+        ],
+        rows: [
+          { dim: '硬件图纸与台架验证', result: '2 条发现', completeness: '完整', status: 'ok', note: '已纳入全部 11 月盘点与台架笔记，确定无漏项', kw: '台架' },
+          { dim: '检索与存储架构演进', result: '2 条发现', completeness: '完整', status: 'ok', note: 'FTS5 选型与弱网解耦依据均已核对', kw: 'FTS5' },
+          { dim: '第三方外协费用核算', result: '资料不足', completeness: '缺 2 份账单', status: 'warn', note: '注意：当前并非确定为零，尚缺 11 月两份对账单', kw: '' },
+          { dim: '线上崩溃回归事故', result: '0 起（确定为零）', completeness: '完整', status: 'ok', note: '已核对本月全部运行日志，确认无同类回归', kw: '' }
+        ]
+      },
+      '30D': {
+        label: '近 30 天',
+        kpis: [
+          { label: '近 30 天新增', val: '9 条', sub: '涵盖工作、决策与生活节奏' },
+          { label: '依据完整覆盖', val: '89%', sub: '8 项资料完整，1 项待补录' },
+          { label: '复盘完成率', val: '100%', sub: '连续 4 周保持 30 分钟精简复盘' }
+        ],
+        rows: [
+          { dim: '工程与架构决策', result: '4 条发现', completeness: '完整', status: 'ok', note: '全部附带压测记录与原文行号引用', kw: '索引' },
+          { dim: '硬件环境与台架测试', result: '3 条发现', completeness: '完整', status: 'ok', note: '含高温降频与 40Hz 振动最新实测变动', kw: '台架' },
+          { dim: '跨设备同步异常统计', result: '资料不足', completeness: '缺手机端日志', status: 'warn', note: '尚未拉取本周安卓端同步回执，暂不计为零', kw: '' }
+        ]
+      },
+      YOY: {
+        label: '对比去年同期',
+        kpis: [
+          { label: '发现沉淀增幅', val: '+140%', sub: '去年同期无结构化依据留存' },
+          { label: '依据可追溯率', val: '92%', sub: '较去年手动摘录提升显著' },
+          { label: '同比口径状态', val: '部分缺失', sub: '去年 11 月缺少硬件台架原始记录' }
+        ],
+        rows: [
+          { dim: '周复盘坚持度', result: '4/4 周 vs 1/4 周', completeness: '完整', status: 'ok', note: '缩短时长后可持续性明显优于去年同期', kw: '复盘' },
+          { dim: '台架实测闭环速度', result: '资料不足', completeness: '缺去年同期样本', status: 'warn', note: '去年同期尚未建立台架实验归档，不做强行同比', kw: '台架' }
+        ]
+      }
+    };
+
+    let globalLogs = [
+      { time: '21:05', action: '自动核对', detail: '已静默核对 6 条洞察的本地来源笔记，2 条存在原文变动' },
+      { time: '11-21 18:10', action: '依据变动', detail: '《实机台架202611.md》已更新，对应洞察标为待复核' },
+      { time: '11-20 14:32', action: '版本修订', detail: '更新「图纸字段在纸面已经核对」至 v2' },
+      { time: '11-18 16:45', action: '状态变更', detail: '将「采用 SQLite FTS5 替代全内存索引」设为稍后 (11-25)' }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeMode = 'HOME';
+    let homeTrigger = 'show-all';
+    let checkingAccess = false;
+    const feedbackDrafts = new Map();
+    let quickScope = 'ALL';         // ALL | PENDING | NEED_REVIEW | STARRED
+    let perspectiveFilter = 'ALL';  // ALL | WORK | DECISION | LIFE
+    let statusFilter = 'ALL';       // ALL | PENDING | LATER | DONE
+    let sortOldest = false;
+    let layoutMode = 'STREAM';      // STREAM | TABLE
+    let searchKeyword = '';
+    let selectedId = null;
+    let viewingRevision = null;     // null = current head, or 'v1' etc.
+    let quoteDrawerOpen = false;
+    let tableSheetOpen = false;
+    let selectedIds = new Set();
+    let reviewPeriod = 'MONTH';
+    let activePopoverKind = null;
+
+    // =========================================================================
+    // INITIALIZATION & HOST BRIDGE
+    // =========================================================================
+    let questionView;
+    let insightFlows;
+    const reviewKey = 'axis.prototype.insights.review.v1.';
+    function restoreReview(item) {
+      if (!item.diffUpdated || item.evidenceState === 'RESTRICTED') return;
+      try {
+        const saved = JSON.parse(localStorage.getItem(reviewKey + item.id));
+        if (saved && saved.evidence === item.diffUpdated) {
+          const events = saved.events || (typeof saved.date === 'string' ? [saved] : []);
+          for (const event of events.slice(item.reviewEventCount || 0)) {
+            applyReview(item,event.action,event.date);
+          }
+          item.reviewEventCount = events.length;
+        }
+      } catch { /* Storage may be disabled in a local file preview. */ }
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      insightLibraryDemo.restore(insights);
+      insights.forEach(restoreReview);
+
+      insightFlows = mountInsightFlows({
+        items: () => insights.filter(item => item.evidenceState !== 'RESTRICTED' && !checkingAccess),
+        go: switchMode, notify: showToast,
+        newQuestion: () => { switchMode('ASK'); questionView.receive({}); }
+      });
+      questionView = AxisInsightQuestions.mount(document.getElementById('view-ASK'), {
+        getItems: insightFlows.questionItems, flows: insightFlows,
+        applyUpdate: (id, action) => {
+          const item = insights.find(i => i.id === id);
+          return saveReview(item, action);
+        },
+        openFinding: id => {
+          quickScope = perspectiveFilter = statusFilter = 'ALL';
+          searchKeyword = '';
+          document.getElementById('global-search').value = '';
+          selectedId = id;
+          viewingRevision = null;
+          tableSheetOpen = layoutMode === 'TABLE';
+          switchMode('DISCOVERIES');
+          syncHostActiveItem();
+        },
+        askAssistant: window.parent === window ? null : ({question, source, item}) => {
+          const paper = item ? buildInsightPaper(item) : source ? { ...source, library: source.library || '资料', snippet: source.excerpt } : null;
+          postToHost({ type: 'hub-insights-ask-assistant', paper, draft: question });
+        }
+      });
+      setupSplitResize();
+      setupKeyboard();
+      setupGlobalClickDismiss();
+      renderAll();
+      syncHostState();
+      syncHostActiveItem();
+      postToHost({ type: 'axis-insight-questions-ready' });
+    });
+
+    window.addEventListener('storage', ev => {
+      if (!ev.key?.startsWith(reviewKey)) return;
+      const item = insights.find(i => reviewKey + i.id === ev.key);
+      if (item) { restoreReview(item); renderAll(); syncHostState(); syncHostActiveItem(); }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && insightFlows && activeMode === 'DISCOVERIES' && !document.getElementById('flow-dialog').open) {
+        runManualSourceCheck(true);
+      }
+    });
+    window.addEventListener('message', (ev) => {
+      const data = ev && ev.data;
+      if (!data || typeof data !== 'object') return;
+      const localFile = location.protocol === 'file:' && ev.origin === 'null';
+      if (data.type === 'axis-insight-reading-options' && ev.source === window.parent && window.parent !== window &&
+          (localFile || ev.origin === location.origin) && Array.isArray(data.entries)) {
+        insightFlows?.setReadings(data.entries);
+        return;
+      }
+      if (data.type === 'axis-insight-question' && questionView && window.parent !== window &&
+          ev.source === window.parent && (localFile || ev.origin === location.origin)) {
+        switchMode('ASK');
+        questionView.receive(data);
+        return;
+      }
+      if (data.type === 'hub-host-assistant-docked') {
+        document.body.classList.toggle('assistant-docked', Boolean(data.active));
+      }
+    });
+
+    function postToHost(payload) {
+      if (window.parent && window.parent !== window) {
+        const parentOrigin = location.protocol === 'file:' ? '*' : location.origin;
+        try { window.parent.postMessage(payload, parentOrigin); } catch (_) {}
+      }
+    }
+
+    function syncHostState() {
+      const needReviewCount = insights.filter(i => i.evidenceState === 'NEED_REVIEW').length;
+      postToHost({
+        type: 'hub-insights-state',
+        needReviewCount,
+        candidateCount: 0,
+        totalCount: insights.length
+      });
+    }
+
+    function buildInsightPaper(item) {
+      if (!item || checkingAccess || item.evidenceState === 'RESTRICTED') return null;
+      const evLabel = item.evidenceState === 'NEED_REVIEW'
+        ? '待复核（原笔记有改动）'
+        : item.evidenceState === 'RESTRICTED' ? '来源受限' : '出处已核对';
+      const lines = [
+        `【洞察 · ${PERSPECTIVE_META[item.perspective].label} · ${evLabel} · ${item.revision}】`,
+        `来源笔记：${item.sourceNote}（${item.sourcePath}）`,
+        item.evidenceState === 'RESTRICTED' ? '原笔记权限已撤回，当前处于受限保护状态。' : `结论：${item.body}`,
+        item.evidenceState === 'RESTRICTED' ? '' : `核心引文：${item.quote}`
+      ];
+      if (item.evidenceState !== 'RESTRICTED' && item.diffUpdated) {
+        lines.push(`变更前引文：${item.diffOriginal || item.quote}`, `变更后引文：${item.diffUpdated}`);
+      }
+      return {
+        id: 'insight-' + item.id,
+        title: item.title,
+        library: '洞察',
+        source: `${item.sourcePath} / ${item.sourceNote}`,
+        date: item.updatedAt.split(' ')[0],
+        snippet: lines.filter(Boolean).join('\n')
+      };
+    }
+
+    function syncHostActiveItem() {
+      const item = insights.find(i => i.id === selectedId);
+      postToHost({
+        type: 'hub-insights-active-item',
+        paper: buildInsightPaper(item) || { id: 'insight-unavailable', title: '来源当前不可读', library: '洞察', snippet: '' }
+      });
+    }
+
+    function askHubAssistantCurrent() {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      const paper = buildInsightPaper(item);
+      if (!paper) return;
+      const draft = item.evidenceState === 'NEED_REVIEW'
+        ? '请结合原笔记的最新变动，帮我判断这条洞察是否需要修订，并给出建议的新表述。'
+        : '';
+      if (window.parent && window.parent !== window) {
+        postToHost({ type: 'hub-insights-ask-assistant', paper, draft });
+      } else {
+        showToast('请在 Hub 主工作台中点击「问助手」联动统一助手');
+      }
+    }
+
+    function askAssistantReview() {
+      const data = PERIOD_REVIEWS[reviewPeriod];
+      const summary = data.rows.map(r => `- ${r.dim}：${r.result}（${r.completeness}）· ${r.note}`).join('\n');
+      const paper = {
+        id: 'insight-review-' + reviewPeriod,
+        title: `洞察阶段回顾 · ${data.label}`,
+        library: '洞察',
+        source: '阶段回顾',
+        date: '2026-11-23',
+        snippet: `【${data.label} 阶段回顾】\n${summary}`
+      };
+      if (window.parent && window.parent !== window) {
+        postToHost({
+          type: 'hub-insights-ask-assistant',
+          paper,
+          draft: `基于「${data.label}」的阶段回顾，帮我梳理最值得优先补全的资料和下一步行动建议。`
+        });
+      } else {
+        showToast('请在 Hub 主工作台中联动统一助手');
+      }
+    }
+
+    // =========================================================================
+    // FILTERING & RENDERING
+    // =========================================================================
+    function getFilteredInsights() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const rows = insights.filter(item => {
+        if (quickScope === 'PENDING' && item.status !== 'PENDING') return false;
+        if (quickScope === 'NEED_REVIEW' && item.evidenceState !== 'NEED_REVIEW') return false;
+        if (quickScope === 'STARRED' && !item.starred) return false;
+        if (perspectiveFilter !== 'ALL' && item.perspective !== perspectiveFilter) return false;
+        if (statusFilter !== 'ALL' && item.status !== statusFilter) return false;
+        if (kw) {
+          if (checkingAccess || item.evidenceState === 'RESTRICTED') return false;
+          const hay = `${item.title} ${item.body} ${item.quote} ${item.sourceNote} ${item.sourcePath}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+      return rows.sort((a, b) => sortOldest
+        ? a.updatedAt.localeCompare(b.updatedAt)
+        : b.updatedAt.localeCompare(a.updatedAt)
+      );
+    }
+
+    function renderAll() {
+      renderTopCounts();
+      renderModeVisibility();
+      if (activeMode === 'ASK') {
+        questionView?.refresh();
+      } else if (activeMode === 'DISCOVERIES') {
+        if (checkingAccess) return;
+        renderListAndTable();
+        renderFilterControls();
+        renderDetail();
+        renderBatchPill();
+      } else if (activeMode === 'REVIEW') {
+        insightFlows.renderReview();
+        renderReviewMode();
+      } else if (activeMode === 'TOPICS') {
+        insightFlows.renderTopics();
+      }
+    }
+
+    function renderTopCounts() {
+      document.getElementById('mode-cnt-all').textContent = insights.length;
+      document.getElementById('mode-cnt-topics').textContent = insightFlows.topicCount() || '';
+      document.getElementById('cnt-scope-ALL').textContent = insights.length;
+      document.getElementById('cnt-scope-PENDING').textContent = insights.filter(i => i.status === 'PENDING').length;
+      const reviewCnt = insights.filter(i => i.evidenceState === 'NEED_REVIEW').length;
+      document.getElementById('cnt-scope-REVIEW').textContent = reviewCnt;
+      document.getElementById('review-scope-dot').classList.toggle('hidden', reviewCnt === 0);
+      document.getElementById('cnt-scope-STARRED').textContent = insights.filter(i => i.starred).length;
+    }
+
+    function galleryHome() {
+      selectedId = null; quoteDrawerOpen = false;
+      switchMode('HOME'); document.getElementById(homeTrigger)?.focus(); syncHostActiveItem();
+    }
+    function showFindingList() {
+      if (activeMode === 'HOME') resetFilters();
+      homeTrigger = 'show-all'; selectedId = null; quoteDrawerOpen = false;
+      switchMode('DISCOVERIES'); document.getElementById('gallery-back').focus(); syncHostActiveItem();
+    }
+    function renderModeVisibility() {
+      const home = activeMode === 'HOME', discoveries = activeMode === 'DISCOVERIES';
+      const direct = discoveries && selectedId && homeTrigger !== 'show-all';
+      const count = insights.length + (extraLoadMoreData.length ? '+' : '');
+      document.getElementById('view-HOME').classList.toggle('hidden', !home);
+      document.getElementById('gallery-back').classList.toggle('hidden', home);
+      document.getElementById('gallery-name').classList.toggle('hidden',home);
+      document.getElementById('gallery-name').textContent = discoveries ? (direct ? '发现详情' : '全部发现 (' + count + ')') : 'Axis 洞察';
+      document.querySelector('.top-bar .mode-switch').classList.toggle('hidden', home || discoveries);
+      document.querySelector('.search-pill').classList.toggle('hidden', home);
+      document.getElementById('view-DISCOVERIES').classList.toggle('direct-reading',!!direct);
+      document.getElementById('show-all').textContent = '查看全部 (' + count + ')';
+      if(home) {
+        const recent = checkingAccess ? [] : insights.filter(row => row.evidenceState !== 'RESTRICTED').sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).slice(0,5);
+        document.getElementById('recent-capsules').replaceChildren(...recent.map(row=>{
+          const button = document.createElement('button');
+          button.className='btn-ghost'; button.id='recent-'+row.id; button.textContent=row.title;
+          button.onclick=()=>{homeTrigger=button.id; selectedId=row.id; viewingRevision=null; switchMode('DISCOVERIES'); document.getElementById('btn-close-sheet').focus(); syncHostActiveItem();}; return button;
+        }));
+      }
+      insightFlows.updateAction(activeMode);
+      if(home || discoveries) document.getElementById("new-question").classList.add("hidden");
+      ['ASK', 'DISCOVERIES', 'REVIEW', 'TOPICS'].forEach(m => {
+        const tab = document.getElementById('mode-' + m);
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(activeMode === m));
+        tab.classList.toggle('active', activeMode === m);
+        document.getElementById('view-' + m).classList.toggle('hidden', activeMode !== m);
+      });
+      if (activeMode !== 'DISCOVERIES') {
+        document.getElementById('batch-pill').classList.add('hidden');
+      }
+    }
+
+    function renderFilterControls() {
+      ['ALL', 'PENDING', 'NEED_REVIEW', 'STARRED'].forEach(s => {
+        document.getElementById('scope-' + s).classList.toggle('active', quickScope === s);
+      });
+      const selP = document.getElementById('sel-perspective');
+      selP.value = perspectiveFilter;
+      selP.classList.toggle('is-filtered', perspectiveFilter !== 'ALL');
+
+      const selS = document.getElementById('sel-status');
+      selS.value = statusFilter;
+      selS.classList.toggle('is-filtered', statusFilter !== 'ALL');
+
+      document.getElementById('txt-sort').textContent = sortOldest ? '最早' : '最近';
+      document.getElementById('btn-layout-STREAM').classList.toggle('active', layoutMode === 'STREAM');
+      document.getElementById('btn-layout-TABLE').classList.toggle('active', layoutMode === 'TABLE');
+
+      const listPaper = document.getElementById('list-paper');
+      const splitHandle = document.getElementById('split-handle');
+      const detailPaper = document.getElementById('detail-paper');
+      const streamList = document.getElementById('stream-list');
+      const tableView = document.getElementById('table-view');
+      const btnCloseSheet = document.getElementById('btn-close-sheet');
+
+      listPaper.classList.toggle('full-width', !selectedId);
+      splitHandle.classList.toggle('hidden', !selectedId);
+      detailPaper.classList.toggle('hidden', !selectedId);
+      streamList.classList.toggle('hidden', layoutMode === 'TABLE');
+      tableView.classList.toggle('hidden', layoutMode !== 'TABLE');
+      btnCloseSheet.classList.toggle('hidden', !selectedId);
+      document.getElementById('view-DISCOVERIES').classList.toggle('read-narrow', !!selectedId);
+    }
+
+    function renderListAndTable() {
+      const rows = getFilteredInsights();
+      const streamEl = document.getElementById('stream-list');
+      const tbodyEl = document.getElementById('table-tbody');
+
+      // Ensure selectedId points to a valid item
+      if (selectedId && homeTrigger === 'show-all' && !rows.some(r => r.id === selectedId)) {
+        selectedId = null;
+        viewingRevision = null;
+        syncHostActiveItem();
+      }
+
+      const isFiltered = quickScope !== 'ALL' || perspectiveFilter !== 'ALL' || statusFilter !== 'ALL' || searchKeyword.trim() !== '';
+      document.getElementById('txt-list-count').textContent = isFiltered
+        ? `命中 ${rows.length} / ${insights.length} 条`
+        : `共 ${insights.length} 条发现`;
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !isFiltered);
+
+      const loadMoreBtn = document.getElementById('btn-load-more');
+      if (extraLoadMoreData.length > 0) {
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = `加载更多 (${extraLoadMoreData.length})`;
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+
+      streamEl.classList.toggle('has-selection', selectedIds.size > 0);
+
+      if (rows.length === 0) {
+        if(homeTrigger === 'show-all') selectedId = null;
+        syncHostActiveItem();
+        streamEl.innerHTML = `
+          <div class="empty-state">
+            <h4>${insights.length ? '没有符合条件的发现' : '从一个问题开始'}</h4>
+            <p>${insights.length ? '可以调整筛选条件或搜索词。' : '向资料提问，核对原文后就能留下第一条发现。'}</p>
+            ${insights.length ? '<button type="button" class="btn-ghost" onclick="resetFilters()">显示全部发现</button>' : '<button type="button" class="btn-ghost" onclick="document.getElementById(\'new-question\').click()">向资料提问</button>'}
+          </div>
+        `;
+        tbodyEl.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--ink-tertiary);">没有符合条件的发现</td></tr>`;
+        return;
+      }
+
+      streamEl.innerHTML = rows.map(item => {
+        const isSel = item.id === selectedId;
+        const isChk = selectedIds.has(item.id);
+        const restricted = item.evidenceState === 'RESTRICTED';
+        const valid = restricted ? '来源不可访问' : item.evidenceState === 'NEED_REVIEW' ? '待复核' : '出处已核对';
+        const title = restricted ? '来源不可访问' : item.title;
+        const preview = restricted ? '原文与依据暂时隐藏' : item.body.replace(/^\s*\[\d+\]\s*$/gm, '').trim();
+        return `
+          <article class="insight-card ${isSel ? 'is-selected' : ''} ${isChk ? 'is-checked' : ''}" data-finding="${item.id}" onclick="selectInsight('${item.id}')">
+            <div class="card-check-wrap" onclick="event.stopPropagation()">
+              <input type="checkbox" aria-label="选择这条发现" class="hub-chk" ${isChk ? 'checked' : ''} onchange="toggleItemCheck('${item.id}', this.checked)" />
+            </div>
+            <div class="card-body"><div class="card-row-top">
+              <span class="card-source">${pageIconSvg(13)} ${escapeHtml(restricted ? '访问受限' : item.sourceNote)}</span>
+              <span>${item.starred ? '★ · ' : ''}${item.updatedAt.slice(5,10)}</span></div>
+              <h4 class="card-title"><button class="card-open" type="button">${escapeHtml(title)}</button></h4>
+              <p class="card-preview">${escapeHtml(preview)}</p>
+              <div class="card-row-bottom"><span>${STATUS_META[item.status].label} · ${valid} · ${item.revision}</span>
+              <button type="button" class="btn-icon card-more" id="more-${item.id}" aria-label="发现操作" aria-haspopup="true" aria-expanded="false" onclick="cardMenu(event,'${item.id}')">···</button></div>
+            </div>
+          </article>`;
+      }).join('');
+
+      // Table rows
+      const allVisibleChecked = rows.length > 0 && rows.every(r => selectedIds.has(r.id));
+      document.getElementById('chk-select-all').checked = allVisibleChecked;
+
+      tbodyEl.innerHTML = rows.map(item => {
+        const isSel = item.id === selectedId;
+        const isChk = selectedIds.has(item.id);
+        const pers = PERSPECTIVE_META[item.perspective];
+        const stLabel = item.status === 'PENDING' ? '待关注' : item.status === 'LATER' ? `稍后 ${item.laterDate || ''}` : '已处理';
+        const stCls = item.status === 'PENDING' ? 'badge-amber' : item.status === 'LATER' ? 'badge-blue' : 'badge-green';
+        const evBadge = item.evidenceState === 'NEED_REVIEW'
+          ? `<span class="badge badge-amber">待复核</span>`
+          : item.evidenceState === 'RESTRICTED'
+            ? `<span class="badge badge-red">来源受限</span>`
+            : `<span class="badge badge-green">出处已核对</span>`;
+        return `
+          <tr data-finding="${item.id}" class="${isSel ? 'is-selected' : ''}" onclick="openFromTable('${item.id}')">
+            <td style="text-align:center;" onclick="event.stopPropagation()">
+              <input type="checkbox" class="hub-chk" ${isChk ? 'checked' : ''} onchange="toggleItemCheck('${item.id}', this.checked)" />
+            </td>
+            <td><span class="badge ${stCls}">${stLabel}</span></td>
+            <td style="font-weight:500; color:var(--ink-primary);">
+              <button class="card-open">${escapeHtml(item.evidenceState === 'RESTRICTED' ? '来源不可访问' : item.title)}</button>
+              ${item.starred ? `<span class="star-ico" style="margin-left:5px; vertical-align:middle;"><svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>` : ''}
+            </td>
+            <td>${evBadge}</td>
+            <td><span class="pers-tag"><span class="pers-dot" style="background:${pers.color};"></span>${pers.label}</span></td>
+            <td><span class="card-source" style="max-width:155px; color:var(--ink-secondary);">${pageIconSvg(12.5)}<span>${escapeHtml(item.evidenceState === 'RESTRICTED' ? '—' : item.sourceNote)}</span></span></td>
+            <td class="mono" style="font-size:11.5px; color:var(--ink-tertiary);">${item.revision}</td>
+            <td class="mono" style="font-size:11.5px; color:var(--ink-tertiary); text-align:right;">${item.updatedAt.slice(5, 10)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDetail() {
+      const item = insights.find(i => i.id === selectedId);
+      const articleEl = document.getElementById('detail-article');
+      const draftInput = document.getElementById('ipt-feedback');
+      if (draftInput) feedbackDrafts.set(draftInput.dataset.id, draftInput.value);
+      document.getElementById('detail-paper').classList.toggle('guarded', !item || checkingAccess || item.evidenceState === 'RESTRICTED');
+      if (!item || checkingAccess || item.evidenceState === 'RESTRICTED') {
+        document.getElementById('quote-drawer').classList.add('hidden');
+        document.getElementById('quote-drawer-body').replaceChildren();
+        document.getElementById('detail-crumb-source').textContent = '';
+        document.getElementById('banner-restricted').classList.toggle('hidden', !item || checkingAccess);
+        document.getElementById('banner-readonly').classList.add('hidden');
+        if (item) {
+          articleEl.innerHTML = checkingAccess ? '<p class="access-placeholder">正在核对访问 · 正文暂时隐藏</p>' : '<p class="access-placeholder">请在原事项中核对资料范围。</p>';
+          return;
+        }
+        articleEl.innerHTML = `<div class="empty-state"><h4>选择一条发现查看详情</h4><p>每条洞察都保留原文引文与变动记录。</p></div>`;
+        return;
+      }
+
+      // Topbar crumb & actions
+      document.getElementById('detail-crumb-icon').innerHTML = pageIconSvg(14);
+      document.getElementById('detail-crumb-source').textContent = item.sourceNote;
+      document.getElementById('detail-crumb-date').textContent = item.updatedAt.slice(5, 16);
+
+      const st = STATUS_META[item.status];
+      document.getElementById('dot-detail-status').style.background = st.color;
+      document.getElementById('txt-detail-status').textContent = item.status === 'LATER' && item.laterDate
+        ? `稍后 ${item.laterDate}`
+        : st.label;
+
+      const starBtn = document.getElementById('btn-detail-star');
+      starBtn.style.color = item.starred ? '#D99018' : '';
+      starBtn.innerHTML = item.starred
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+
+      const followBtn = document.getElementById('btn-detail-follow');
+      followBtn.classList.toggle('is-active', item.followed);
+      followBtn.title = item.followed ? '正在追踪变动（点击取消）' : '开启持续追踪';
+
+      const quoteBtn = document.getElementById('btn-quote-drawer');
+      quoteBtn.classList.toggle('active', quoteDrawerOpen);
+      document.getElementById('quote-drawer-dot').classList.toggle('hidden', item.evidenceState !== 'NEED_REVIEW');
+
+      // Viewing revision check
+      const isReadOnlyHistory = Boolean(viewingRevision && viewingRevision !== item.revision);
+      const activeVer = isReadOnlyHistory
+        ? (item.versions.find(v => v.rev === viewingRevision) || item.versions[0])
+        : null;
+      const activeGeneratedAt = activeVer ? activeVer.date : (item.generatedAt || item.updatedAt);
+      const activeObservation = isReadOnlyHistory ? (activeVer?.observation || null) : (item.observation || null);
+      const activeObservedAt = activeObservation && activeObservation.observedAt ? activeObservation.observedAt : null;
+      const activeObservationChanges = formatObservationChanges(activeObservation?.changes);
+      const activeAnalysisBasis = isReadOnlyHistory ? (activeVer?.analysisBasis || '') : (item.analysisBasis || '');
+      const displayBody = activeVer ? activeVer.body : item.body;
+      const recordedLimit = !isReadOnlyHistory && AxisInsightQuestions.revisionFor(item)?.unknown;
+      const displayQuote = activeVer ? activeVer.quote : item.quote;
+      const isRestricted = item.evidenceState === 'RESTRICTED';
+
+      const readonlyBanner = document.getElementById('banner-readonly');
+      readonlyBanner.classList.toggle('hidden', !isReadOnlyHistory);
+      if (isReadOnlyHistory) {
+        document.getElementById('txt-readonly-msg').textContent = `正在查看历史版本 ${viewingRevision}（只读），补充与修订仅对当前版本 ${item.revision} 开放`;
+      }
+      document.getElementById('banner-restricted').classList.toggle('hidden', !isRestricted);
+
+      // Next revision number if upgrading
+      const pers = PERSPECTIVE_META[item.perspective];
+
+      const evidencePill = item.evidenceState === 'NEED_REVIEW'
+        ? `<span class="badge badge-amber">原笔记有变动 · 待复核</span>`
+        : isRestricted
+          ? `<span class="badge badge-red">来源权限受限</span>`
+          : `<span class="badge badge-green">出处已核对</span>`;
+
+      const reviewBlock = (!isRestricted && !isReadOnlyHistory && item.evidenceState === 'NEED_REVIEW') ? `
+        <div class="review-card">
+          <div class="review-head">
+            <div class="review-head-left">
+              <span class="review-ico">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              </span>
+              <div>
+                <div class="review-title">原笔记有改动 · 待复核</div>
+                <div class="review-sub">《${escapeHtml(item.sourceNote)}》近期已更新，请核对当前结论是否仍成立。</div>
+              </div>
+            </div>
+            <button type="button" class="link-btn" style="color:#9A5B10;" onclick="openQuoteDrawer()">对照变化原文</button>
+          </div>
+          ${item.diffOriginal && item.diffUpdated ? `
+            <div class="diff-box">
+              <div class="diff-line removed">− ${escapeHtml(item.diffOriginal)}</div>
+              <div class="diff-line added">+ ${escapeHtml(item.diffUpdated)}</div>
+            </div>
+          ` : ''}
+          <div class="review-actions">
+            <button type="button" class="btn-amber-ghost" onclick="investigateFinding(selectedId)">查查这次变化</button>
+          </div>
+        </div>
+      ` : '';
+
+      const proseHtml = isRestricted
+        ? `<div class="article-prose is-masked">原笔记权限已撤回或来源停用，正文内容已隐藏。恢复来源权限后可重新核对并显示完整结论。</div>`
+        : `<div class="article-prose">${displayBody.split('\n\n').map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>`;
+
+      const quoteBlock = isRestricted ? '' : `
+        <div class="evidence-card">
+          <div class="evidence-head">
+            <span class="evidence-head-left">
+              ${pageIconSvg(13.5)}
+              <span>原文依据 · ${escapeHtml(item.lineRange)}</span>
+            </span>
+            <button type="button" class="link-btn" onclick="openQuoteDrawer()">对照原文 ↗</button>
+          </div>
+          ${!isReadOnlyHistory && item.citations ? item.citations.map(ref => `<p>${escapeHtml(ref.title)} · ${escapeHtml(ref.id)}</p><blockquote class="evidence-quote">${escapeHtml(ref.quote)}</blockquote>`).join('') : `<blockquote class="evidence-quote">${escapeHtml(displayQuote)}</blockquote>`}
+        </div>
+      `;
+
+      const supplementsBlock = item.supplements && item.supplements.length > 0 ? `
+        <div class="supplements-list">
+          ${item.supplements.map(s => `
+            <div class="supplement-item">
+              <div>${escapeHtml(s.text)}</div>
+              <div class="supplement-meta">你的补充 · ${escapeHtml(s.time)}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const disabledFeedback = isRestricted || isReadOnlyHistory;
+      const feedbackHint = isRestricted
+        ? '来源受限时暂不可补充'
+        : isReadOnlyHistory ? `查看历史版本 ${viewingRevision} 时只读` : `记录将同步附着到当前 ${item.revision}`;
+
+      const readingUnknowns = (recordedLimit && item.body.includes(recordedLimit))
+        ? recordedLimit
+        : (item.unknowns || '这条发现未单独记录限制与未知。');
+      const cleanedBody = (recordedLimit && displayBody.includes(recordedLimit))
+        ? displayBody.replace(recordedLimit, '').trim()
+        : displayBody;
+      const cleanProseHtml = isRestricted
+        ? `<div class="article-prose is-masked">原笔记权限已撤回或来源停用，正文内容已隐藏。恢复来源权限后可重新核对并显示完整结论。</div>`
+        : `<div class="article-prose">${cleanedBody.split('\n\n').filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>`;
+      const relatedQuoteSection = isRestricted ? '' : `
+        <section class="reading-section" aria-label="相关原文" style="margin:18px 0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:12.5px;font-weight:600;color:var(--ink-secondary);">相关原文</h3>
+            ${displayQuote ? '<button type="button" class="link-btn" style="white-space:nowrap;" onclick="openQuoteDrawer()">定位引用原文 ↗</button>' : ''}
+          </div>
+          ${displayQuote
+            ? (!isReadOnlyHistory && item.citations
+                ? item.citations.map(ref => `<blockquote class="evidence-quote" style="margin:0 0 8px;">${escapeHtml(ref.quote)}<footer style="margin-top:6px;font-size:11.5px;color:var(--ink-tertiary);">《${escapeHtml(ref.title)}》</footer></blockquote>`).join('')
+                : `<blockquote class="evidence-quote" style="margin:0;">${escapeHtml(displayQuote)}<footer style="margin-top:6px;font-size:11.5px;color:var(--ink-tertiary);">《${escapeHtml(item.sourceNote || '原记录')}》</footer></blockquote>`)
+            : `<p style="margin:0;font-size:13px;color:var(--ink-tertiary);">这条发现没有保存直接引文。</p>`}
+        </section>
+      `;
+
+      articleEl.innerHTML = `
+        <div class="article-header">
+          <h1 class="article-title" style="word-break:normal;overflow-wrap:break-word;">${escapeHtml(activeVer?.title || item.title)}</h1>
+          <div class="meta-strip">
+            ${evidencePill}
+            ${item.followed ? `<span class="meta-sep">·</span><span style="color:var(--accent); font-size:11.5px;">持续追踪中</span>` : ''}
+            ${isReadOnlyHistory ? `<span class="meta-sep">·</span><span class="mono" style="font-size:11.5px;color:var(--amber);">历史版本 ${escapeHtml(viewingRevision)}</span>` : ''}
+          </div>
+        </div>
+
+        <div class="article-divider"></div>
+
+        ${reviewBlock}
+        <section class="reading-section" aria-label="结论">
+          ${cleanProseHtml}
+          ${!isReadOnlyHistory && !isRestricted && activeAnalysisBasis && !cleanedBody.includes(activeAnalysisBasis)
+            ? `<p style="margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink-secondary);"><strong style="color:var(--ink-primary);font-weight:600;">判断依据（模型分析）：</strong>${escapeHtml(activeAnalysisBasis)}</p>`
+            : ''}
+        </section>
+
+        ${!isReadOnlyHistory && !isRestricted ? `
+          <section class="reading-section" aria-label="关键未知" style="margin:16px 0;padding:12px 14px;border-radius:10px;background:var(--bg-subtle,#f7f8fa);border:0.5px solid var(--hairline,rgba(15,23,42,0.08));">
+            <h3 style="margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--ink-secondary);">关键未知</h3>
+            <p style="margin:0;font-size:13px;line-height:1.68;color:var(--ink-body);">${escapeHtml(readingUnknowns)}</p>
+          </section>
+        ` : ''}
+
+        ${relatedQuoteSection}
+
+        ${!isReadOnlyHistory && !isRestricted ? `
+          <section class="reading-section" aria-label="下一步" style="margin:18px 0 12px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-primary" style="white-space:nowrap;" onclick="askHubAssistantCurrent()">继续追问</button>
+            <button type="button" class="btn-ghost" style="white-space:nowrap;" onclick="insightFlows.trackFinding(selectedId)">留意后续变化</button>
+            <button type="button" class="btn-ghost" style="white-space:nowrap;" onclick="investigateFinding(selectedId)">继续核对</button>
+            ${item.id === insightLibraryDemo.id ? '<button class="link-btn" style="white-space:nowrap;" onclick="undoFinding(selectedId)">撤销本次记入</button>' : ''}
+          </section>
+        ` : ''}
+        ${supplementsBlock}
+
+        <details class="history-details" style="margin-top:16px;">
+          <summary class="history-summary">
+            <span class="history-summary-left">
+              <svg class="history-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span>记录详情与版本 (${escapeHtml(viewingRevision || item.revision)} · ${item.logs.length} 条记录)</span>
+            </span>
+          </summary>
+          <div class="history-content">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <button type="button" class="meta-chip" onclick="togglePerspectiveMenu(event)" title="更改发现视角">
+                <span class="pers-dot" style="background:${pers.color};"></span>
+                <span>视角：${pers.label}</span>
+              </button>
+              <button type="button" class="meta-chip mono" onclick="toggleRevisionMenu(event)" title="查看或切换版本">
+                <span>版本：${viewingRevision || item.revision}${isReadOnlyHistory ? ' (历史)' : ' (当前)'}</span>
+              </button>
+              ${item.undoable && !isReadOnlyHistory ? `<button class="link-btn" onclick="switchViewRevision('${item.versions[1].rev}')">对照上一版</button><button class="link-btn" onclick="undoFinding(selectedId)">撤销本次更新</button>` : ''}
+            </div>
+            <div class="provenance-grid">
+              <div>
+                <div class="prov-label">来源路径</div>
+                <div class="prov-val">${escapeHtml(item.sourcePath)} · ${escapeHtml(item.sourceNote)} ${item.lineRange ? '· ' + escapeHtml(item.lineRange) : ''}</div>
+              </div>
+              <div>
+                <div class="prov-label">依据校验状态</div>
+                <div class="prov-val">${item.evidenceState === 'NEED_REVIEW' ? '检测到原笔记变动，等待复核' : isRestricted ? '来源暂不可用（已安全遮蔽）' : '已自动核对 · 与原文一致'}</div>
+              </div>
+              <div>
+                <div class="prov-label">发现生成时间</div>
+                <div class="prov-val">${escapeHtml(activeGeneratedAt)}</div>
+              </div>
+              <div>
+                <div class="prov-label">本地观察时间</div>
+                <div class="prov-val">${escapeHtml(activeObservedAt || '未记录')}</div>
+              </div>
+              ${activeObservationChanges.length ? `<div>
+                <div class="prov-label">观察到的变化</div>
+                <div class="prov-val">${escapeHtml(activeObservationChanges.join('、'))}</div>
+              </div>` : ''}
+            </div>
+            <div class="timeline-list">
+              ${item.logs.map(l => `
+                <div class="timeline-row">
+                  <span style="color:var(--ink-body);">${escapeHtml(l.text)}</span>
+                  <span class="timeline-time">${escapeHtml(l.time)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </details>
+
+        <details class="history-details" ${(feedbackDrafts.get(item.id) || '').trim() ? 'open' : ''} style="margin-top:8px;">
+          <summary class="history-summary">
+            <span class="history-summary-left">
+              <svg class="history-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span>补充纠正与更多操作${(feedbackDrafts.get(item.id) || '').trim() ? ' · 有未保存草稿' : ''}</span>
+            </span>
+          </summary>
+          <div class="history-content" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="feedback-box" style="margin:0;">
+              <div class="feedback-label">
+                <label for="ipt-feedback">一句纠正</label>
+                <span class="feedback-hint">${feedbackHint}</span>
+              </div>
+              <div class="feedback-row">
+                <input id="ipt-feedback" data-id="${item.id}" value="${escapeHtml(feedbackDrafts.get(item.id) || '')}" type="text" class="text-input" ${disabledFeedback ? 'disabled' : ''}
+                       placeholder="${disabledFeedback ? '当前视图下为只读状态' : '补充最新实测进展、决定或纠正依据...'}"
+                       onkeydown="if(event.key==='Enter' && !event.isComposing && event.keyCode!==229) submitFeedback()" />
+                <button type="button" class="btn-primary" ${disabledFeedback ? 'disabled style="opacity:0.45; cursor:not-allowed;"' : ''} onclick="submitFeedback()">纠正并核对</button>
+              </div>
+            </div>
+            ${!isReadOnlyHistory && !isRestricted ? `
+              <div class="p3-writeback-box" style="margin:0;padding:10px 12px;border-radius:10px;border:0.5px solid var(--hairline-strong,rgba(15,23,42,0.14));background:#fff;font-size:12.5px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong>写回目标与确认（本地原型）</strong>
+                  <button type="button" class="btn-ghost" onclick="toggleProtoWriteback('${item.id}')">${protoWritebackOpen === item.id ? '收起确认区' : '准备写回任务 / 长期记忆'}</button>
+                </div>
+                ${protoWritebackOpen === item.id ? `
+                  <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                    <label style="display:flex;flex-direction:column;gap:4px;">写回目标
+                      <select id="proto-wb-target" class="text-input" onchange="updateProtoWritebackPreview()">
+                        <option value="dida">滴答清单 · 收件箱（新建待办并建立双向关联）</option>
+                        <option value="memory">本机共享记忆（SQLite + Markdown · 个人通用）</option>
+                      </select>
+                    </label>
+                    <label style="display:flex;flex-direction:column;gap:4px;">写回标题
+                      <input id="proto-wb-title" type="text" class="text-input" value="${escapeHtml(activeVer?.title || item.title)}" oninput="updateProtoWritebackPreview()" />
+                    </label>
+                    <div id="proto-wb-preview" style="padding:8px 10px;border-radius:8px;background:var(--bg-subtle,#f7f8fa);font-size:12px;line-height:1.5;"></div>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;">
+                      <button type="button" class="btn-ghost" onclick="cancelProtoWriteback()">取消</button>
+                      <button type="button" class="btn-primary" onclick="confirmProtoWriteback('${item.id}')">确认写回</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </details>
+      `;
+
+      renderQuoteDrawer(item);
+      if (protoWritebackOpen === item.id) updateProtoWritebackPreview();
+    }
+
+    let protoWritebackOpen = null;
+    const protoWriteReceipts = new Map();
+    function toggleProtoWriteback(id) {
+      protoWritebackOpen = protoWritebackOpen === id ? null : id;
+      renderDetail();
+    }
+    function updateProtoWritebackPreview() {
+      const box = document.getElementById('proto-wb-preview');
+      if (!box) return;
+      const target = document.getElementById('proto-wb-target')?.value === 'memory'
+        ? '本机共享记忆（SQLite + Markdown · 个人通用）'
+        : '滴答清单 · 收件箱';
+      const title = (document.getElementById('proto-wb-title')?.value || '').trim() || '（请先填写写回标题）';
+      box.textContent = `确认后将把「${title}」写入 ${target}，仅产生 1 条可回读记录；重复确认将沿用同一回执，不会重复创建；取消不会写入任何内容。`;
+    }
+    function cancelProtoWriteback() {
+      protoWritebackOpen = null;
+      renderDetail();
+      showToast('已取消写回，未写入任何记录');
+    }
+    function confirmProtoWriteback(id) {
+      const item = insights.find(i => i.id === id);
+      if (!item) return;
+      const targetKey = document.getElementById('proto-wb-target')?.value || 'dida';
+      const targetLabel = targetKey === 'memory' ? '本机共享记忆 · 个人通用' : '滴答清单 · 收件箱';
+      const title = (document.getElementById('proto-wb-title')?.value || '').trim();
+      if (!title) { showToast('请先填写写回标题'); return; }
+      const receiptKey = `${item.id}::${item.revision}::${targetKey}::${title}`;
+      const existing = protoWriteReceipts.get(receiptKey);
+      protoWritebackOpen = null;
+      if (existing) {
+        renderDetail();
+        showToast(`该内容此前已写回「${targetLabel}」（回执 ${existing}，沿用原记录未重复创建）`);
+        return;
+      }
+      const receiptId = 'wb-' + (protoWriteReceipts.size + 1);
+      protoWriteReceipts.set(receiptKey, receiptId);
+      item.logs.unshift({ time: '刚刚', text: `已确认写回至「${targetLabel}」：${title}（回执 ${receiptId}）` });
+      renderAll();
+      showToast(`已写回「${targetLabel}」并回读确认（回执 ${receiptId}）`);
+    }
+
+    function renderQuoteDrawer(item) {
+      const drawer = document.getElementById('quote-drawer');
+      drawer.classList.toggle('hidden', !quoteDrawerOpen);
+      if (!quoteDrawerOpen || !item) return;
+
+      document.getElementById('drawer-page-icon').innerHTML = pageIconSvg(14);
+      const body = document.getElementById('quote-drawer-body');
+      if (item.evidenceState === 'RESTRICTED') {
+        body.innerHTML = `
+          <div class="source-box">
+            <div class="source-box-name">${pageIconSvg(14)}<span>${escapeHtml(item.sourceNote)}</span></div>
+            <div class="source-box-path">${escapeHtml(item.sourcePath)}</div>
+          </div>
+          <div style="padding:14px; border-radius:10px; background:var(--red-soft); color:var(--red); line-height:1.6;">
+            来源权限已撤回，原文片段与历史对比暂不可查看。
+          </div>
+        `;
+        return;
+      }
+
+      if (item.citations) {
+        body.innerHTML = item.citations.map(ref => `<section class="evidence-card"><h3>${escapeHtml(ref.title)}</h3><small>${escapeHtml(ref.lib)} · ${escapeHtml(ref.id)}</small><blockquote>${escapeHtml(ref.quote)}</blockquote></section>`).join('');
+        return;
+      }
+      const diffSection = (item.diffOriginal && item.diffUpdated) ? `
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:11.5px; font-weight:600; color:var(--amber);">原文变动对比</div>
+          <div class="diff-box">
+            <div class="diff-line removed">− ${escapeHtml(item.diffOriginal)}</div>
+            <div class="diff-line added">+ ${escapeHtml(item.diffUpdated)}</div>
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="source-box">
+          <div class="source-box-name">${pageIconSvg(14)}<span>${escapeHtml(item.sourceNote)}</span></div>
+          <div class="source-box-path">${escapeHtml(item.sourcePath)} · ${escapeHtml(item.lineRange)}</div>
+        </div>
+        ${diffSection}
+        <button type="button" class="btn-ask" onclick="askFromSource()">从这份示例原文提问</button>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:11.5px; font-weight:600; color:var(--ink-secondary);">${item.diffUpdated ? '原记录上下文' : '原文上下文'}</div>
+          <div class="excerpt-lines">
+            ${(item.excerptLines || []).map(line => `
+              <div class="excerpt-line ${line.hl ? 'hl' : ''}">
+                <span class="line-no">${line.no}</span>
+                <span>${escapeHtml(line.text)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBatchPill() {
+      const pill = document.getElementById('batch-pill');
+      if (selectedIds.size === 0 || activeMode !== 'DISCOVERIES') {
+        pill.classList.add('hidden');
+        return;
+      }
+      pill.classList.remove('hidden');
+      document.getElementById('batch-count').textContent = `已选 ${selectedIds.size} 条`;
+    }
+
+    // =========================================================================
+    // MODE 2: 阶段回顾 & MODE 3: 关注主题
+    // =========================================================================
+    function renderReviewMode() {
+      ['MONTH', '30D', 'YOY'].forEach(p => {
+        document.getElementById('period-' + p).classList.toggle('active', reviewPeriod === p);
+      });
+      const data = PERIOD_REVIEWS[reviewPeriod];
+      document.getElementById('review-kpis').innerHTML = data.kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-label">${escapeHtml(k.label)}</div>
+          <div class="kpi-val">${escapeHtml(k.val)}</div>
+          <div class="kpi-sub">${escapeHtml(k.sub)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('review-tbody').innerHTML = data.rows.map(r => `
+        <tr>
+          <td style="font-weight:500; color:var(--ink-primary);">${escapeHtml(r.dim)}</td>
+          <td><span class="badge ${r.status === 'warn' ? 'badge-amber' : 'badge-neutral'}">${escapeHtml(r.result)}</span></td>
+          <td><span class="badge ${r.status === 'warn' ? 'badge-amber' : 'badge-green'}">${escapeHtml(r.completeness)}</span></td>
+          <td style="color:var(--ink-secondary);">${escapeHtml(r.note)}</td>
+          <td style="text-align:right;">
+            ${r.kw
+              ? `<button type="button" class="link-btn" onclick="jumpToKeyword('${escapeHtml(r.kw)}')">查看发现 →</button>`
+              : `<span style="font-size:11.5px; color:var(--ink-muted);">—</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INTERACTIONS & ACTIONS
+    // =========================================================================
+    function switchMode(mode) {
+      activeMode = mode;
+      closePopovers();
+      renderAll();
+    }
+
+    function setQuickScope(scope) {
+      quickScope = scope;
+      // Keep status select harmonious so filters never accidentally cancel out
+      if (scope === 'PENDING') {
+        statusFilter = 'PENDING';
+      } else if (statusFilter === 'PENDING') {
+        statusFilter = 'ALL';
+      }
+      renderAll();
+    }
+
+    function setPerspectiveFilter(val) {
+      perspectiveFilter = val;
+      renderAll();
+    }
+
+    function setStatusFilter(val) {
+      statusFilter = val;
+      if (val === 'PENDING') {
+        quickScope = 'PENDING';
+      } else if (quickScope === 'PENDING') {
+        quickScope = 'ALL';
+      }
+      renderAll();
+    }
+
+    function toggleSortOrder() {
+      sortOldest = !sortOldest;
+      renderAll();
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      if (mode === 'TABLE') tableSheetOpen = false;
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      searchKeyword = val;
+      document.getElementById('btn-search-clear').classList.toggle('hidden', !val);
+      document.getElementById('search-kbd').classList.toggle('hidden', Boolean(val));
+      if (activeMode !== 'DISCOVERIES' && val.trim()) {
+        activeMode = 'DISCOVERIES';
+      }
+      renderAll();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('global-search');
+      input.value = '';
+      handleSearch('');
+      input.focus();
+    }
+
+    function resetFilters() {
+      quickScope = 'ALL';
+      perspectiveFilter = 'ALL';
+      statusFilter = 'ALL';
+      searchKeyword = '';
+      const input = document.getElementById('global-search');
+      if (input) input.value = '';
+      document.getElementById('btn-search-clear').classList.add('hidden');
+      document.getElementById('search-kbd').classList.remove('hidden');
+      renderAll();
+    }
+
+    function jumpToKeyword(kw) {
+      activeMode = 'DISCOVERIES';
+      quickScope = 'ALL';
+      perspectiveFilter = 'ALL';
+      statusFilter = 'ALL';
+      searchKeyword = kw;
+      const input = document.getElementById('global-search');
+      input.value = kw;
+      document.getElementById('btn-search-clear').classList.remove('hidden');
+      document.getElementById('search-kbd').classList.add('hidden');
+      renderAll();
+    }
+
+    function selectInsight(id) {
+      selectedId = id;
+      document.getElementById('view-DISCOVERIES').classList.add('read-narrow');
+      viewingRevision = null;
+      closePopovers();
+      renderAll();
+      document.getElementById("btn-close-sheet").focus();
+      syncHostActiveItem();
+    }
+
+    function openFromTable(id) {
+      selectedId = id;
+      viewingRevision = null;
+      tableSheetOpen = true;
+      closePopovers();
+      renderAll();
+      document.getElementById("btn-close-sheet").focus();
+      syncHostActiveItem();
+    }
+
+    function closeTableSheet() {
+      if(homeTrigger !== 'show-all') { galleryHome(); return; }
+      const id = selectedId;
+      const prevRows = getFilteredInsights();
+      const prevIdx = prevRows.findIndex(r => r.id === id);
+      selectedId = null; tableSheetOpen = false; quoteDrawerOpen = false;
+      renderAll(); syncHostActiveItem();
+      const buttons = findingButtons();
+      const target = buttons.find(button => button.closest('[data-finding]')?.dataset.finding === id)
+        || (buttons.length ? buttons[Math.max(0, Math.min(buttons.length - 1, prevIdx >= 0 ? prevIdx : 0))] : null);
+      target?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      target?.focus({ preventScroll: true });
+    }
+    function findingButtons() {
+      return Array.from(document.querySelectorAll((layoutMode==='TABLE'?'#table-view':'#stream-list')+' .card-open'));
+    }
+
+    function navigateInsight(delta) {
+      const rows = getFilteredInsights();
+      if (!rows.length) return;
+      if (!selectedId) {
+        const buttons = findingButtons(), i = buttons.indexOf(document.activeElement);
+        buttons[Math.max(0,Math.min(buttons.length-1,i+delta))]?.focus(); return;
+      }
+      const idx = rows.findIndex(r => r.id === selectedId);
+      const nextIdx = Math.max(0, Math.min(rows.length - 1, (idx === -1 ? 0 : idx) + delta));
+      if (rows[nextIdx] && rows[nextIdx].id !== selectedId) {
+        selectInsight(rows[nextIdx].id);
+      }
+    }
+
+    function toggleStarCurrent() {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      item.starred = !item.starred;
+      item.logs.unshift({ time: '刚刚', text: item.starred ? '添加星标' : '取消星标' });
+      renderAll();
+      showToast(item.starred ? '已添加星标' : '已取消星标');
+    }
+
+    function toggleFollowCurrent() {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      item.followed = !item.followed;
+      item.logs.unshift({ time: '刚刚', text: item.followed ? '开启原笔记变动追踪' : '暂停原笔记变动追踪' });
+      renderDetail();
+      showToast(item.followed ? '已开启持续追踪' : '已取消追踪');
+    }
+
+    function toggleQuoteDrawer() {
+      quoteDrawerOpen = !quoteDrawerOpen;
+      renderDetail();
+    }
+
+    function openQuoteDrawer() {
+      quoteDrawerOpen = true;
+      renderDetail();
+    }
+
+    function askFromSource() {
+      const item = insights.find(row => row.id === selectedId);
+      if (!item || checkingAccess || item.evidenceState === 'RESTRICTED' || viewingRevision && viewingRevision !== item.revision) return;
+      quoteDrawerOpen = false;
+      switchMode('ASK');
+      questionView.receive({
+        source: { id: item.id, title: item.sourceNote, library: '洞察示例', excerpt: item.diffUpdated || item.quote },
+        question: '这份资料会改变我上次的判断吗？'
+      });
+    }
+
+    function closeQuoteDrawer() {
+      quoteDrawerOpen = false;
+      renderDetail();
+      document.getElementById('btn-quote-drawer').focus({preventScroll:true});
+    }
+
+    function investigateFinding(id, correction) {
+      const item = insights.find(row => row.id === id);
+      if (!item || checkingAccess || item.evidenceState === 'RESTRICTED' || viewingRevision && viewingRevision !== item.revision) return;
+      const supported = AxisInsightQuestions.revisionFor(item) && (!correction || AxisInsightQuestions.relates(item,correction));
+      let receipt;
+      if (supported && item.quote !== item.diffUpdated) receipt = saveReview(item,'UPGRADE');
+      else if (supported) receipt = '当前判断已与可查原文一致。';
+      else receipt = '已查过，当前示例没有能核实这项变化的出处，保留原判断。';
+      showToast(receipt);
+      return receipt;
+    }
+
+    function applyReview(item, action, date) {
+      if (!item || item.evidenceState === 'RESTRICTED') return false;
+      if (action === 'UNDO' && item.undoable && item.versions[1]) {
+        const prior = item.versions[1];
+        item.revision = 'v' + (Number(item.revision.slice(1)) + 1);
+        Object.assign(item,{title:prior.title,body:prior.body,quote:prior.quote,evidenceState:'NEED_REVIEW',undoable:false,updatedAt:date});
+        item.versions.unshift({...prior,rev:item.revision,date,note:'用户撤销自动修订，恢复原判断'});
+        item.logs.unshift({time:date,text:'撤销自动修订，恢复 ' + prior.rev + ' 的判断'});
+        return true;
+      }
+      if (action === 'MAINTAIN') {
+        if (item.evidenceState !== 'NEED_REVIEW') return false;
+        item.evidenceState = 'VERIFIED';
+        item.logs.unshift({ time: date, text: '复核原笔记改动后，决定维持原判断' });
+      } else if (action === 'UPGRADE' && item.diffUpdated && item.quote !== item.diffUpdated) {
+        const previous = item.versions.find(version => version.rev === item.revision);
+        for (const version of item.versions) version.title ??= item.title;
+        if (!previous) item.versions.unshift({ rev: item.revision, date: item.updatedAt, title: item.title, body: item.body, quote: item.quote, note: '修订前的判断' });
+        const nextRev = 'v' + (parseInt(item.revision.slice(1), 10) + 1);
+        const revision = AxisInsightQuestions.revisionFor(item);
+        item.revision = nextRev;
+        item.undoable = true;
+        item.evidenceState = 'VERIFIED';
+        item.quote = item.diffUpdated;
+        item.title = revision?.title || item.diffUpdated;
+        item.body = revision?.body || item.diffUpdated;
+        item.versions.unshift({
+          rev: nextRev, title: item.title, date,
+          note: '采纳原笔记最新改动并升级版本',
+          body: item.body,
+          quote: item.quote
+        });
+        item.logs.unshift({ time: date, text: `采纳原笔记改动，升级结论至 ${nextRev}` });
+      } else return false;
+      item.updatedAt = date;
+      return true;
+    }
+
+    function saveReview(item, action) {
+      if (!item || item.evidenceState === 'RESTRICTED') return '当前发现不可修订。';
+      restoreReview(item);
+      const now = new Date();
+      const date = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,16).replace('T',' ');
+      const changed = applyReview(item, action, date);
+      let message = changed ? (action === 'MAINTAIN' ? '已维持原判断' : '已更新同一条发现至 ' + item.revision) : '当前已是 ' + item.revision + '，本次没有新增版本';
+      if (changed) {
+        try {
+          const previous = JSON.parse(localStorage.getItem(reviewKey + item.id));
+          const events = previous?.evidence === item.diffUpdated ? previous.events || [previous] : [];
+          events.push({action,date});
+          localStorage.setItem(reviewKey + item.id, JSON.stringify({events,evidence:item.diffUpdated}));
+          item.reviewEventCount = events.length;
+        } catch { message += '（浏览器无法保存，当前页有效）'; }
+        addGlobalLog(action === 'MAINTAIN' ? '完成复核' : '采纳修订', item.title);
+      }
+      viewingRevision = null;
+      renderAll();
+      syncHostState();
+      syncHostActiveItem();
+      return action === 'UNDO' && changed ? '已撤销本次更新，原判断已恢复。' : message;
+    }
+    function undoFinding(id) {
+      const item = insights.find(row => row.id === id);
+      if (checkingAccess || item?.evidenceState === 'RESTRICTED') return;
+      if (id === insightLibraryDemo.id) {
+        insightLibraryDemo.remove(); renderAll(); syncHostState(); syncHostActiveItem();
+      } else if (item?.undoable) showToast(saveReview(item,'UNDO'));
+    }
+
+    function recheckPermissionCurrent() {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      triggerSweep(() => {
+        showToast(item.evidenceState === 'RESTRICTED' ? '演示来源仍未授权，原文继续隐藏' : '来源访问已核对');
+      });
+    }
+
+    function submitFeedback() {
+      const item = insights.find(i => i.id === selectedId);
+      const ipt = document.getElementById('ipt-feedback');
+      if (!item || !ipt || ipt.disabled) return;
+      const text = ipt.value.trim();
+      if (!text) return;
+      item.supplements.push({ text, time: '刚刚' });
+      ipt.value = '';
+      feedbackDrafts.delete(item.id);
+      const receipt = investigateFinding(item.id,text);
+      item.logs.unshift({time:'刚刚',text:'纠正后自动核对：' + receipt});
+      addGlobalLog('纠正并调查',item.title);
+      renderAll();
+    }
+
+    function switchViewRevision(rev) {
+      viewingRevision = rev;
+      closePopovers();
+      renderDetail();
+    }
+
+    function setCurrentStatus(status, laterDate) {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      item.status = status;
+      if (status === 'LATER') item.laterDate = laterDate || '11-24';
+      else delete item.laterDate;
+      const label = status === 'LATER' ? `稍后 (${item.laterDate})` : STATUS_META[status].label;
+      item.logs.unshift({ time: '刚刚', text: `处理状态更新为「${label}」` });
+      addGlobalLog('状态变更', `「${item.title}」→ ${label}`);
+      closePopovers();
+      renderAll();
+      showToast(`已标为${label}`);
+    }
+
+    function setCurrentPerspective(pers) {
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      item.perspective = pers;
+      item.logs.unshift({ time: '刚刚', text: `发现视角调整为「${PERSPECTIVE_META[pers].label}」` });
+      closePopovers();
+      renderAll();
+      showToast(`已归入「${PERSPECTIVE_META[pers].label}」`);
+    }
+
+    // Batch Selection
+    function toggleItemCheck(id, checked) {
+      if (checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      renderListAndTable();
+      renderBatchPill();
+    }
+
+    function toggleSelectAllVisible(checked) {
+      const rows = getFilteredInsights();
+      rows.forEach(r => checked ? selectedIds.add(r.id) : selectedIds.delete(r.id));
+      renderListAndTable();
+      renderBatchPill();
+    }
+
+    function clearSelection() {
+      selectedIds.clear();
+      renderListAndTable();
+      renderBatchPill();
+    }
+
+    function applyBatchAction(action) {
+      const count = selectedIds.size;
+      if (!count) return;
+      insights.forEach(item => {
+        if (!selectedIds.has(item.id)) return;
+        if (action === 'DONE') {
+          item.status = 'DONE';
+          item.logs.unshift({ time: '刚刚', text: '批量标为已处理' });
+        } else if (action === 'LATER') {
+          item.status = 'LATER';
+          item.laterDate = '11-24';
+          item.logs.unshift({ time: '刚刚', text: '批量设为稍后 (11-24)' });
+        } else if (action === 'UNFOLLOW') {
+          item.followed = false;
+          item.logs.unshift({ time: '刚刚', text: '批量取消持续追踪' });
+        }
+      });
+      const label = action === 'DONE' ? '标为已处理' : action === 'LATER' ? '设为稍后一天' : '取消追踪';
+      addGlobalLog('批量处理', `已对 ${count} 条发现执行「${label}」`);
+      selectedIds.clear();
+      renderAll();
+      showToast(`已将 ${count} 条发现${label}`);
+    }
+
+    function loadMoreInsights() {
+      if (!extraLoadMoreData.length) return;
+      insights = insights.concat(extraLoadMoreData);
+      extraLoadMoreData = [];
+      renderAll();
+      syncHostState();
+      showToast('已加载全部历史发现');
+    }
+
+    // =========================================================================
+    // POPOVERS (More Menu, Status, Perspective, Revision)
+    // =========================================================================
+    function openPopoverAt(anchorEl, kind, html) {
+      const pop = document.getElementById('active-popover');
+      if (activePopoverKind === kind && !pop.classList.contains('hidden')) {
+        closePopovers(true);
+        return;
+      }
+      closePopovers();
+      activePopoverKind = kind;
+      pop.innerHTML = html;
+      pop.classList.remove('hidden');
+
+      popoverAnchor = anchorEl;
+      anchorEl.setAttribute('aria-expanded','true');
+      positionMenu();
+      pop.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+    }
+
+    let popoverAnchor;
+    function positionMenu() {
+      if (!popoverAnchor) return;
+      const pop = document.getElementById('active-popover');
+      const a = popoverAnchor.getBoundingClientRect();
+      const clip = popoverAnchor.closest('.stream-scroll')?.getBoundingClientRect();
+      if (!popoverAnchor.isConnected || !a.width || (clip && (a.bottom <= clip.top || a.top >= clip.bottom))) return closePopovers();
+      pop.style.left = Math.max(6, Math.min(innerWidth - pop.offsetWidth - 6, a.right - pop.offsetWidth)) + 'px';
+      pop.style.top = Math.max(6, a.bottom + 6 + pop.offsetHeight > innerHeight ? a.top - pop.offsetHeight - 6 : a.bottom + 6) + 'px';
+    }
+    function closePopovers(restore = false) {
+      activePopoverKind = null;
+      const anchor = popoverAnchor;
+      popoverAnchor = null;
+      anchor?.setAttribute('aria-expanded','false');
+      document.getElementById('active-popover').classList.add('hidden');
+      if (restore) anchor?.focus({preventScroll:true});
+    }
+    function cardMenu(e,id) {
+      e.stopPropagation();
+      const row = insights.find(item => item.id === id);
+      if (!row || checkingAccess) return;
+      const canRead = row.evidenceState !== 'RESTRICTED';
+      openPopoverAt(e.currentTarget, 'card-' + id, `
+        <button class="popover-item" ${canRead ? '' : 'disabled'} onclick="closePopovers();insightFlows.trackFinding('${id}')">留意后续变化</button>
+        <button class="popover-item" ${canRead ? '' : 'disabled'} onclick="closePopovers();investigateFinding('${id}')">查查这次变化</button>
+        <button class="popover-item" onclick="selectedId='${id}';setCurrentStatus('LATER',insightFlows.tomorrow())">稍后一天</button>
+        <button class="popover-item" onclick="selectedId='${id}';setCurrentStatus('${row.status === 'DONE' ? 'PENDING' : 'DONE'}')">${row.status === 'DONE' ? '回到待关注' : '标为已处理'}</button>`);
+    }
+    function backToFindings() {
+      closeTableSheet();
+    }
+
+    function toggleMoreMenu(e) {
+      e.stopPropagation();
+      openPopoverAt(e.currentTarget, 'MORE', `
+        <button class="popover-item" onclick="switchMode('ASK')">提问</button><button class="popover-item" onclick="switchMode('TOPICS')">留意问题</button><button class="popover-item" onclick="switchMode('REVIEW')">阶段回顾</button>
+        <button class="popover-item" onclick="closePopovers(true);insightFlows.openScope()">查找范围与自动观察…</button>
+        <button class="popover-item" onclick="closePopovers(true);insightFlows.openChanges()">演示资料变化…</button>
+        <button type="button" class="popover-item" onclick="closePopovers(); openImportModal()">
+          <span class="popover-item-left">从已有分析导入</span>
+        </button>
+        <button type="button" class="popover-item" onclick="closePopovers(); runManualSourceCheck()">
+          <span class="popover-item-left">核对来源更新</span>
+        </button>
+        <div class="popover-sep"></div>
+        <button type="button" class="popover-item" onclick="closePopovers(); openHistoryModal()">
+          <span class="popover-item-left">查看全部处理记录</span>
+          <span class="popover-sub mono">${globalLogs.length}</span>
+        </button>
+      `);
+    }
+
+    function toggleStatusMenu(e) {
+      e.stopPropagation();
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      openPopoverAt(e.currentTarget, 'STATUS', `
+        <button type="button" class="popover-item ${item.status === 'PENDING' ? 'active' : ''}" onclick="setCurrentStatus('PENDING')">
+          <span class="popover-item-left"><span class="status-dot" style="background:var(--amber);"></span>待关注</span>
+        </button>
+        <button type="button" class="popover-item ${item.status === 'LATER' && item.laterDate === '11-24' ? 'active' : ''}" onclick="setCurrentStatus('LATER', '11-24')">
+          <span class="popover-item-left"><span class="status-dot" style="background:var(--accent);"></span>稍后 · 明天</span>
+          <span class="popover-sub mono">11-24</span>
+        </button>
+        <button type="button" class="popover-item ${item.status === 'LATER' && item.laterDate === '11-30' ? 'active' : ''}" onclick="setCurrentStatus('LATER', '11-30')">
+          <span class="popover-item-left"><span class="status-dot" style="background:var(--accent);"></span>稍后 · 下周一</span>
+          <span class="popover-sub mono">11-30</span>
+        </button>
+        <div class="popover-sep"></div>
+        <button type="button" class="popover-item ${item.status === 'DONE' ? 'active' : ''}" onclick="setCurrentStatus('DONE')">
+          <span class="popover-item-left"><span class="status-dot" style="background:var(--green);"></span>已处理</span>
+        </button>
+      `);
+    }
+
+    function togglePerspectiveMenu(e) {
+      e.stopPropagation();
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      openPopoverAt(e.currentTarget, 'PERSPECTIVE', Object.entries(PERSPECTIVE_META).map(([key, meta]) => `
+        <button type="button" class="popover-item ${item.perspective === key ? 'active' : ''}" onclick="setCurrentPerspective('${key}')">
+          <span class="popover-item-left"><span class="pers-dot" style="background:${meta.color};"></span>${meta.label}</span>
+        </button>
+      `).join(''));
+    }
+
+    function toggleRevisionMenu(e) {
+      e.stopPropagation();
+      const item = insights.find(i => i.id === selectedId);
+      if (!item) return;
+      openPopoverAt(e.currentTarget, 'REVISION', item.versions.map((v, idx) => {
+        const isCurrent = idx === 0;
+        const isViewing = isCurrent ? (!viewingRevision || viewingRevision === v.rev) : viewingRevision === v.rev;
+        return `
+          <button type="button" class="popover-item ${isViewing ? 'active' : ''}" onclick="switchViewRevision(${isCurrent ? 'null' : `'${v.rev}'`})">
+            <span class="popover-item-left"><span class="mono">${v.rev}</span><span>${isCurrent ? '当前版本' : '历史只读'}</span></span>
+            <span class="popover-sub mono">${v.date.slice(5, 10)}</span>
+          </button>
+        `;
+      }).join(''));
+    }
+
+    function setupGlobalClickDismiss() {
+      document.addEventListener('scroll', positionMenu, true);
+      window.addEventListener('resize', positionMenu);
+      document.addEventListener('focusin', e => {
+        if (popoverAnchor && !document.getElementById('active-popover').contains(e.target) && e.target !== popoverAnchor) closePopovers();
+      });
+      document.addEventListener('click', (e) => {
+        const pop = document.getElementById('active-popover');
+        if (!pop.classList.contains('hidden') && !pop.contains(e.target)) {
+          closePopovers();
+        }
+      });
+    }
+
+    // =========================================================================
+    // MODALS & BACKGROUND SOURCE CHECK
+    // =========================================================================
+    function triggerSweep(onDone) {
+      const bar = document.getElementById('sweep-bar');
+      bar.classList.remove('hidden');
+      setTimeout(() => {
+        bar.classList.add('hidden');
+        if (onDone) onDone();
+      }, 680);
+    }
+
+    function runManualSourceCheck(silent = false) {
+      if (checkingAccess) return;
+      if (activeMode !== 'DISCOVERIES') switchMode('DISCOVERIES');
+      checkingAccess = true;
+      closePopovers();
+      const cards = [...document.querySelectorAll('.insight-card')];
+      const sizes = cards.map(card => {
+        const bounds = card.getBoundingClientRect();
+        const menu = card.querySelector('.card-more').getBoundingClientRect();
+        return { height:bounds.height, left:menu.left - bounds.left, top:menu.top - bounds.top };
+      });
+      cards.forEach((card,i) => {
+        const size = sizes[i];
+        card.style.height = size.height + 'px';
+        card.inert = true;
+        card.innerHTML = '<div class="skeleton"></div><span class="access-placeholder">正在核对访问 · 正文暂时隐藏</span>';
+        const marker = document.createElement('button');
+        marker.disabled = true;
+        marker.className = 'btn-icon card-more';
+        marker.textContent = '···';
+        Object.assign(marker.style, {position:'absolute', left:(size.left - card.clientLeft) + 'px', top:(size.top - card.clientTop) + 'px'});
+        card.append(marker);
+      });
+      document.getElementById('table-tbody').innerHTML = '<tr><td colspan="8">正在核对访问</td></tr>';
+      document.getElementById('view-DISCOVERIES').inert = true;
+      syncHostActiveItem();
+      renderDetail();
+      triggerSweep(() => {
+        checkingAccess = false;
+        document.getElementById('view-DISCOVERIES').inert = false;
+        // A user may have moved to a different tab while the access check ran.
+        if (activeMode !== 'DISCOVERIES') {
+          renderListAndTable();
+          renderDetail();
+        }
+        renderAll();
+        syncHostActiveItem();
+        if (silent) return;
+        const reviewCnt = insights.filter(i => i.evidenceState === 'NEED_REVIEW').length;
+        addGlobalLog('核对来源', `已核对 ${insights.length} 条洞察的原笔记，${reviewCnt} 条待复核`);
+        showToast(reviewCnt > 0 ? `核对完成：${reviewCnt} 条原笔记有改动待复核` : '核对完成：全部洞察依据均为最新');
+      });
+    }
+
+    function openImportModal() {
+      const box = document.getElementById('import-list');
+      box.innerHTML = IMPORTABLE_ANALYSES.map(a => `
+        <div class="candidate-card" style="padding:11px 12px;">
+          <div class="candidate-card-top">
+            <span class="pers-tag" style="font-size:11px;">
+              <span class="pers-dot" style="background:${PERSPECTIVE_META[a.perspective].color};"></span>
+              ${PERSPECTIVE_META[a.perspective].label}
+            </span>
+            <span style="font-size:11px; color:var(--ink-tertiary);">${escapeHtml(a.sourcePath)}</span>
+          </div>
+          <div class="candidate-title">${escapeHtml(a.title)}</div>
+          <div class="candidate-meta">${pageIconSvg(12.5)}<span>${escapeHtml(a.sourceNote)}</span></div>
+          <div class="candidate-actions">
+            ${a.imported
+              ? `<span class="badge badge-green">已导入</span>`
+              : `<button type="button" class="btn-mini primary" onclick="importAnalysis('${a.id}')">导入为洞察</button>`}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('modal-import').classList.remove('hidden');
+    }
+
+    function importAnalysis(id) {
+      const a = IMPORTABLE_ANALYSES.find(x => x.id === id);
+      if (!a || a.imported) return;
+      a.imported = true;
+      const newId = 'INS-IMP-' + Date.now();
+      const nowStr = '2026-11-23 21:08';
+      insights.unshift({
+        id: newId,
+        title: a.title,
+        status: 'PENDING',
+        evidenceState: 'VERIFIED',
+        perspective: a.perspective,
+        starred: false,
+        followed: false,
+        revision: 'v1',
+        updatedAt: nowStr,
+        sourceNote: a.sourceNote,
+        sourcePath: a.sourcePath,
+        lineRange: '第 15–18 行',
+        body: a.body,
+        quote: a.quote,
+        excerptLines: [{ no: 16, text: a.quote, hl: true }],
+        versions: [{ rev: 'v1', date: nowStr, note: '从已有分析导入', body: a.body, quote: a.quote }],
+        supplements: [],
+        logs: [{ time: '刚刚', text: '从已有分析导入留存' }]
+      });
+      selectedId = newId;
+      activeMode = 'DISCOVERIES';
+      addGlobalLog('导入成果', `导入「${a.title}」`);
+      closeModals();
+      renderAll();
+      syncHostState();
+      syncHostActiveItem();
+      showToast('已导入至全部发现');
+    }
+
+    function setReviewPeriod(p) {
+      reviewPeriod = p;
+      renderReviewMode();
+    }
+
+    function openHistoryModal() {
+      const body = document.getElementById('global-history-body');
+      body.innerHTML = globalLogs.length === 0
+        ? `<div class="empty-state" style="padding:24px;"><p>暂无处理记录</p></div>`
+        : `<div class="timeline-list">${globalLogs.map(l => `
+            <div class="timeline-row">
+              <span><strong style="font-weight:600; color:var(--ink-primary); margin-right:6px;">${escapeHtml(l.action)}</strong>${escapeHtml(l.detail)}</span>
+              <span class="timeline-time">${escapeHtml(l.time)}</span>
+            </div>
+          `).join('')}</div>`;
+      document.getElementById('modal-history').classList.remove('hidden');
+    }
+
+    function clearGlobalLogs() {
+      globalLogs = [];
+      openHistoryModal();
+      showToast('已清空处理记录');
+    }
+
+    function closeModals() {
+      ['modal-import', 'modal-history'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function addGlobalLog(action, detail) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      globalLogs.unshift({ time: `${hh}:${mm}`, action, detail });
+    }
+
+    // =========================================================================
+    // SPLIT RESIZE & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function setupSplitResize() {
+      const handle = document.getElementById('split-handle');
+      const paper = document.getElementById('list-paper');
+      let dragging = false;
+      function setWidth(width) {
+        const nextW = Math.max(260, Math.min(500, width));
+        paper.style.width = nextW + 'px';
+        handle.setAttribute('aria-valuenow', String(Math.round(nextW)));
+      }
+      handle.addEventListener('keydown', e => {
+        const width = paper.getBoundingClientRect().width;
+        const next = {ArrowLeft:width - 16,ArrowRight:width + 16,Home:260,End:500,Enter:344}[e.key];
+        if (next !== undefined) { e.preventDefault(); setWidth(next); }
+      });
+
+      handle.addEventListener('mousedown', () => {
+        if (layoutMode === 'TABLE') return;
+        dragging = true;
+        handle.classList.add('dragging');
+        paper.classList.add('is-resizing');
+        document.body.style.cursor = 'col-resize';
+        document.body.style.userSelect = 'none';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const rect = paper.getBoundingClientRect();
+        setWidth(e.clientX - rect.left);
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        handle.classList.remove('dragging');
+        paper.classList.remove('is-resizing');
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+      });
+    }
+
+    function setupKeyboard() {
+      document.addEventListener('keydown', (e) => {
+        // Forward Hub global shortcuts to the parent shell.
+        if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
+          const k = e.key.toLowerCase();
+          if (k === 'k' || k === 'p' || k === '\\' || k === 'j' || (e.key >= '1' && e.key <= '8')) {
+            if (window.parent && window.parent !== window) {
+              e.preventDefault();
+              postToHost({ type: 'hub-shortcut', key: e.key });
+              return;
+            }
+          }
+        }
+
+        const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+        if (document.getElementById('flow-dialog').open) return;
+        if (e.key === 'Escape' || (e.altKey && e.key==='ArrowLeft')) {
+          e.preventDefault();
+          if (popoverAnchor) { closePopovers(true); return; }
+          if (document.querySelector('.modal-backdrop:not(.hidden)')) { closeModals(); return; }
+          if (document.activeElement.id === 'global-search') { searchKeyword ? clearSearch() : document.activeElement.blur(); return; }
+          if (quoteDrawerOpen) closeQuoteDrawer();
+          else if (activeMode === 'DISCOVERIES' && selectedId) closeTableSheet();
+          else if (matchMedia('(max-width:740px)').matches && document.querySelector('.read-narrow')) backToFindings();
+          else if (selectedIds.size > 0) clearSelection();
+          else if(activeMode !== "HOME") galleryHome();
+          return;
+        }
+        if (inInput || popoverAnchor || e.altKey || e.ctrlKey || e.metaKey) return;
+        const group = e.target.closest('[role=tablist]');
+        if (group && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+          const buttons = [...group.querySelectorAll('button')];
+          const next = buttons[(buttons.indexOf(e.target) + buttons.length + (e.key === 'ArrowRight' ? 1 : -1)) % buttons.length];
+          e.preventDefault(); next.focus(); next.click(); return;
+        }
+
+        if (e.key === '/') {
+          e.preventDefault();
+          document.getElementById('global-search').focus();
+        } else if (activeMode === 'DISCOVERIES' && (e.key === 'j' || e.key === 'J' || e.key === 'ArrowDown')) {
+          e.preventDefault();
+          navigateInsight(1);
+        } else if (activeMode === 'DISCOVERIES' && (e.key === 'k' || e.key === 'K' || e.key === 'ArrowUp')) {
+          e.preventDefault();
+          navigateInsight(-1);
+        }
+      });
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const OBSERVATION_SOURCE_NAMES = { note: '笔记', task: '任务', reading: '阅读收藏' };
+    const OBSERVATION_KIND_NAMES = { added: '新增', changed: '变更', missing: '缺失' };
+    function formatObservationChanges(changes) {
+      if (!Array.isArray(changes) || !changes.length) return [];
+      const counts = new Map();
+      for (const change of changes) {
+        if (!change || typeof change.kind !== 'string' || typeof change.sourceKind !== 'string') continue;
+        const key = `${change.sourceKind}:${change.kind}`;
+        const existing = counts.get(key);
+        if (existing) existing.count += 1;
+        else counts.set(key, { sourceKind: change.sourceKind, kind: change.kind, count: 1 });
+      }
+      return [...counts.values()].map(entry => `${OBSERVATION_SOURCE_NAMES[entry.sourceKind] || '来源'}${OBSERVATION_KIND_NAMES[entry.kind] || '变化'}（${entry.count} 项）`);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, undo) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.textContent = msg;
+      if (undo) {
+        const button = document.createElement('button');
+        button.className = 'link-btn'; button.textContent = '撤销';
+        button.onclick = () => { undo(); el.remove(); };
+        el.append(' ',button);
+        el.style.pointerEvents = 'auto';
+      }
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-4px)';
+        setTimeout(() => el.remove(), 220);
+      }, undo ? 8000 : 2400);
+    }
+  </script>
+</body>
+</html>

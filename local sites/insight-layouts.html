@@ -1,0 +1,5105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis 洞察首页 · 三版版式对比</title>
+  <style>
+    :root {
+      /* Light paper & neutral ink tokens (aligned with insight-home & reference screenshots) */
+      --bg-paper: #FFFFFF;
+      --bg-well: #F7F8FA;
+      --bg-soft: rgba(15, 23, 42, 0.042);
+      --bg-hover: rgba(15, 23, 42, 0.068);
+
+      --ink-primary: #18181B;
+      --ink-body: #27272A;
+      --ink-secondary: #52525B;
+      --ink-tertiary: #71717A;
+
+      /* Adaptive stage tokens for T3 inline transparent outer background (dark & light safe) */
+      --stage-ink: var(--foreground, #18181B);
+      --stage-muted: var(--muted-foreground, #71717A);
+      --stage-surface: var(--card, rgba(255, 255, 255, 0.92));
+      --stage-border: var(--border, rgba(15, 23, 42, 0.10));
+
+      /* Brand & semantic accents */
+      --accent: #0A66D6;
+      --accent-hover: #0854B3;
+      --accent-soft: #F2F7FF;
+      --accent-border: rgba(10, 102, 214, 0.24);
+
+      --tab-green: #2FA364;
+      --green: #156E44;
+      --green-soft: #F1FAF5;
+      --green-border: rgba(21, 110, 68, 0.24);
+
+      --amber: #9A5506;
+      --amber-soft: #FEF8EE;
+      --amber-border: rgba(180, 108, 12, 0.26);
+
+      --coral: #D96B5E;
+
+      /* Category pastel theme palette (inspired by the two reference screenshots) */
+      --cat-review-ink: #D86B35;
+      --cat-review-tint: rgba(247, 157, 101, 0.20);
+      --cat-review-soft: #FFF4EC;
+      --cat-review-border: rgba(216, 107, 53, 0.20);
+
+      --cat-decision-ink: #2769CF;
+      --cat-decision-tint: rgba(96, 165, 250, 0.19);
+      --cat-decision-soft: #EFF6FF;
+      --cat-decision-border: rgba(39, 105, 207, 0.20);
+
+      --cat-awareness-ink: #2B9B5E;
+      --cat-awareness-tint: rgba(82, 204, 134, 0.20);
+      --cat-awareness-soft: #EDFBF3;
+      --cat-awareness-border: rgba(43, 155, 94, 0.22);
+
+      --cat-inspiration-ink: #7250C7;
+      --cat-inspiration-tint: rgba(156, 123, 245, 0.18);
+      --cat-inspiration-soft: #F5F1FF;
+      --cat-inspiration-border: rgba(114, 80, 199, 0.20);
+
+      --hairline: rgba(15, 23, 42, 0.085);
+      --hairline-strong: rgba(15, 23, 42, 0.145);
+
+      --shadow-paper: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 24px -14px rgba(15, 23, 42, 0.09);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px -12px rgba(15, 23, 42, 0.10);
+      --shadow-card-hover: 0 4px 12px -4px rgba(15, 23, 42, 0.09), 0 12px 24px -14px rgba(15, 23, 42, 0.16);
+      --shadow-capsule: 0 1px 2px rgba(15, 23, 42, 0.05), 0 7px 16px -7px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-capsule-hover: 0 3px 8px rgba(15, 23, 42, 0.07), 0 11px 22px -9px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      --shadow-sheet: 0 12px 30px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(10, 102, 214, 0.20);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+      --radius-xl: 18px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    button, input, textarea, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       STAGE: Transparent Outer, Natural Height, Responsive Fluid Column
+       ========================================================================= */
+    .stage {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: transparent;
+    }
+
+    .paper {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-paper);
+    }
+
+    /* =========================================================================
+       TOP LAYOUT SWITCHER BAR (A / B / C Prototype Switcher — NOT Perspectives)
+       ========================================================================= */
+    .switcher-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 6px 10px;
+      border-radius: 13px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-paper);
+    }
+
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .switcher-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.01em;
+      padding: 0 2px;
+      white-space: nowrap;
+    }
+
+    .layout-pills {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 2.5px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+    }
+
+    .layout-pill {
+      min-height: 27px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+    }
+
+    .layout-name-short {
+      display: none;
+    }
+
+    .layout-pill:hover {
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .layout-pill.is-active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-weight: 620;
+      border-color: var(--hairline-strong);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .layout-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .layout-pill.is-active .layout-code {
+      background: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .switcher-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .demo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--tab-green);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       BUTTONS & BADGES
+       ========================================================================= */
+    .btn {
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-well);
+      border-color: rgba(15, 23, 42, 0.24);
+      color: var(--ink-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2D2D33;
+      border-color: #2D2D33;
+      color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #E4EFFF;
+      border-color: rgba(10, 102, 214, 0.36);
+      color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-soft);
+      color: var(--ink-primary);
+    }
+
+    .btn-sm {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-neutral {
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.055);
+    }
+
+    /* =========================================================================
+       PRODUCT CANVAS: UNIFIED TOP COMPOSER + MIDDLE FLOATING FINDING CAPSULES
+       ========================================================================= */
+    .home-surface {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-paper);
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .home-surface.is-layout-b {
+      background: #FCFCFD;
+      gap: 16px;
+    }
+
+    .home-surface.is-layout-c {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+      gap: 18px;
+    }
+
+    /* 1. Top Unified Axis Composer */
+    .composer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .composer-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .ask-card {
+      padding: 10px 10px 10px 15px;
+      border-radius: 15px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .ask-card:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 2px 12px -4px rgba(10, 102, 214, 0.16), 0 0 0 3px rgba(10, 102, 214, 0.08);
+    }
+
+    .ask-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .ask-textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 26px;
+      max-height: 120px;
+      border: none;
+      background: transparent;
+      font-size: 14.5px;
+      line-height: 1.55;
+      padding: 4px 0;
+      color: var(--ink-primary);
+      resize: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .ask-textarea:focus,
+    .ask-textarea:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .ask-textarea::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    /* Resume banner when user has an ongoing thread */
+    .resume-strip {
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #094A9B;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .resume-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .resume-strip-preview {
+      color: var(--ink-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 2. Middle Primary Zone — Concrete Discovered Findings */
+    .findings-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 0 6px;
+    }
+
+    .zone-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .zone-kicker-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .capsule-cloud {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .finding-capsule {
+      min-height: 36px;
+      padding: 6px 14px 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.095);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-capsule);
+      transition: transform 130ms ease, box-shadow 140ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .finding-capsule:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 23, 42, 0.22);
+      box-shadow: var(--shadow-capsule-hover);
+      background: #FFFFFF;
+    }
+
+    .finding-capsule:active {
+      transform: translateY(0);
+    }
+
+    .capsule-pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .pip-amber { background: #E0822D; }
+    .pip-green { background: #2E9E5B; }
+    .pip-blue { background: #2769CF; }
+    .pip-violet { background: #7250C7; }
+    .pip-coral { background: #D96B5E; }
+
+    .capsule-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      padding-left: 2px;
+    }
+
+    /* Section separator before AI Perspectives */
+    .section-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 0;
+      border: 0;
+    }
+
+    /* 3. Bottom AI 洞察视角 Common Heading (Quiet prompt examples) */
+    .perspectives-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .persp-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .persp-heading {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: 0;
+    }
+
+    .persp-subnote {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    /* =========================================================================
+       LAYOUT A: 轻示例问法 (Compact Tabs + Quiet Example Rows)
+       ========================================================================= */
+    .a-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding: 0;
+    }
+
+    .a-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      cursor: pointer;
+      transition: color 130ms ease, background-color 130ms ease;
+    }
+
+    .a-tab:hover {
+      color: var(--ink-primary);
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .a-tab.is-active {
+      color: var(--ink-primary);
+      background: rgba(15, 23, 42, 0.075);
+      font-weight: 600;
+    }
+
+    .a-tab.is-active::after {
+      display: none;
+    }
+
+    .a-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .a-card {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.075);
+      background-color: #FAFAFB;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 140ms ease, border-color 150ms ease;
+      overflow: hidden;
+    }
+
+    .a-card.cat-review,
+    .a-card.cat-decision,
+    .a-card.cat-awareness,
+    .a-card.cat-inspiration {
+      background-image: none;
+    }
+
+    .a-card:hover {
+      background-color: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+
+    .a-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 10px 0 12px;
+    }
+
+    .a-card-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0.78;
+    }
+
+    .cat-review .a-card-icon, .tone-review { color: var(--cat-review-ink); }
+    .cat-decision .a-card-icon, .tone-decision { color: var(--cat-decision-ink); }
+    .cat-awareness .a-card-icon, .tone-awareness { color: var(--cat-awareness-ink); }
+    .cat-inspiration .a-card-icon, .tone-inspiration { color: var(--cat-inspiration-ink); }
+
+    .a-card-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .a-more-btn {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-tertiary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .a-more-btn:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink-primary);
+    }
+
+    .a-card-main {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 6px 12px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .a-card-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .a-card-peek { position: relative; }
+
+    .a-card-title {
+      font-size: 15.5px;
+      font-weight: 660;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .a-card-desc {
+      font-size: 12.5px;
+      line-height: 1.56;
+      color: var(--ink-tertiary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .a-card-peek {
+      padding: 8px 14px 12px;
+      border-top: 1px dashed var(--hairline);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .a-card-peek-docs {
+      color: var(--ink-tertiary);
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       LAYOUT B: 分组阅读目录 (Editorial Grouped Index & Reading Directory)
+       ========================================================================= */
+    .b-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+    }
+
+    .b-filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .b-pill {
+      min-height: 27px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 120ms ease;
+    }
+
+    .b-pill:hover {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-primary);
+    }
+
+    .b-pill.is-active {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-weight: 620;
+      border-color: var(--hairline-strong);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .b-pill-count {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .b-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .b-chapter {
+      border-radius: 13px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      overflow: hidden;
+    }
+
+    .b-chapter-head {
+      width: 100%;
+      border: none;
+      background: var(--bg-well);
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background-color 120ms ease;
+    }
+
+    .b-chapter-head:hover {
+      background: #F1F3F6;
+    }
+
+    .b-chapter.is-collapsed .b-chapter-head {
+      border-bottom: none;
+    }
+
+    .b-chapter-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .b-chapter-bar {
+      width: 3.5px;
+      height: 16px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .bar-review { background: var(--cat-review-ink); }
+    .bar-decision { background: var(--cat-decision-ink); }
+    .bar-awareness { background: var(--cat-awareness-ink); }
+    .bar-inspiration { background: var(--cat-inspiration-ink); }
+
+    .b-chapter-name {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+
+    .b-chapter-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+    }
+
+    .b-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .b-row {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      background: transparent;
+      padding: 12px 15px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 176px minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 8px 14px;
+      text-align: left;
+      transition: background-color 120ms ease;
+    }
+
+    .b-row:last-child {
+      border-bottom: none;
+    }
+
+    .b-row:hover {
+      background: #F8FAFC;
+    }
+
+    .b-row-title-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .b-row-icon {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .b-row-title {
+      font-size: 14px;
+      font-weight: 620;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .b-row:hover .b-row-title {
+      color: var(--accent);
+    }
+
+    .b-row-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      min-width: 0;
+    }
+
+    .b-row-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+    }
+
+    .b-row-go {
+      color: var(--accent);
+      font-weight: 550;
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       LAYOUT C: 逐页推荐探索 + 直达总览 (Spotlight Paged Deck + Overview Mode)
+       ========================================================================= */
+    .c-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-cat-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .c-cat-pill {
+      min-height: 29px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .c-cat-pill:hover {
+      border-color: var(--hairline-strong);
+      color: var(--ink-primary);
+    }
+
+    .c-cat-pill.is-active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .c-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .c-spotlight {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 23, 42, 0.085);
+      background-color: #FFFFFF;
+      padding: 20px 22px 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 14px 32px -18px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .c-spotlight.cat-review {
+      background-image: radial-gradient(circle at 8% 12%, rgba(247, 157, 101, 0.24) 0%, rgba(255, 245, 238, 0.45) 42%, rgba(255, 255, 255, 0) 76%);
+      border-color: var(--cat-review-border);
+    }
+    .c-spotlight.cat-decision {
+      background-image: radial-gradient(circle at 8% 12%, rgba(96, 165, 250, 0.22) 0%, rgba(239, 246, 255, 0.45) 42%, rgba(255, 255, 255, 0) 76%);
+      border-color: var(--cat-decision-border);
+    }
+    .c-spotlight.cat-awareness {
+      background-image: radial-gradient(circle at 8% 12%, rgba(82, 204, 134, 0.23) 0%, rgba(237, 251, 243, 0.48) 42%, rgba(255, 255, 255, 0) 76%);
+      border-color: var(--cat-awareness-border);
+    }
+    .c-spotlight.cat-inspiration {
+      background-image: radial-gradient(circle at 8% 12%, rgba(156, 123, 245, 0.22) 0%, rgba(245, 241, 255, 0.46) 42%, rgba(255, 255, 255, 0) 76%);
+      border-color: var(--cat-inspiration-border);
+    }
+
+    .c-spot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-spot-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .c-cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--hairline);
+    }
+
+    .c-page-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .c-spot-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .c-spot-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .c-spot-copy {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c-spot-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 680;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .c-spot-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.64;
+      color: var(--ink-body);
+    }
+
+    .c-spot-docs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .c-doc-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+    }
+
+    .c-spot-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.065);
+    }
+
+    .c-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-rail {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .c-rail-item {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 120ms ease;
+    }
+
+    .c-rail-item:hover {
+      border-color: var(--hairline-strong);
+      color: var(--ink-primary);
+      background: var(--bg-well);
+    }
+
+    .c-rail-item.is-current {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .c-rail-idx {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+
+    /* Layout C: Direct Overview Sheet */
+    .c-overview {
+      border-radius: 15px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .c-overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .c-overview-title {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+
+    .c-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .c-ov-group {
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-well);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c-ov-group-title {
+      font-size: 12px;
+      font-weight: 650;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-ov-item {
+      border-radius: 9px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .c-ov-main {
+      min-width: 0;
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .c-ov-name {
+      font-size: 13px;
+      font-weight: 620;
+      color: var(--ink-primary);
+    }
+
+    .c-ov-main:hover .c-ov-name {
+      color: var(--accent);
+    }
+
+    .c-ov-desc {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      line-height: 1.42;
+    }
+
+    /* =========================================================================
+       DELEGATION BAR, SAMPLE CORPUS DRAWER & INLINE SOURCE SHEET
+       ========================================================================= */
+    .delegation-bar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delegation-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .delegation-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-body);
+    }
+
+    .scope-drawer {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scope-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scope-title {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+
+    .scope-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scope-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scope-doc-open {
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .scope-doc-open:hover .scope-doc-name {
+      color: var(--accent);
+    }
+
+    .scope-doc-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .scope-doc-meta {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .scope-rev-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .rev-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .rev-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .rev-pill.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Inline On-Demand Source Sheet */
+    .source-sheet {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+    }
+
+    .source-sheet-head {
+      padding: 10px 15px;
+      background: #F8FAFF;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-sheet-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .source-sheet-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-sheet-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .source-text {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink-body);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .source-mark {
+      background: rgba(10, 102, 214, 0.14);
+      color: var(--ink-primary);
+      padding: 1px 3px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       THREAD VIEW: UNIFIED CONTINUOUS AXIS CONVERSATION
+       ========================================================================= */
+    .thread-shell {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .thread-bar {
+      padding: 11px 16px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .thread-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-stream {
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-user {
+      align-items: flex-end;
+    }
+
+    .msg-user-bubble {
+      max-width: 86%;
+      padding: 9px 14px;
+      border-radius: 14px 14px 4px 14px;
+      background: #F3F4F6;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      color: var(--ink-primary);
+      font-size: 14px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-assistant {
+      align-items: stretch;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.055);
+    }
+
+    .msg-assistant:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .msg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .msg-speaker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ink-primary);
+    }
+
+    .msg-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .msg-prose p {
+      margin: 0;
+    }
+
+    .msg-prose strong {
+      color: var(--ink-primary);
+      font-weight: 620;
+    }
+
+    .msg-bullets {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .msg-bullets li {
+      color: var(--ink-body);
+    }
+
+    /* Visual Blocks inside Assistant Messages */
+    .draft-box {
+      margin-top: 4px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #FAFBFD;
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .draft-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .draft-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .draft-content {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      line-height: 1.66;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .draft-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .compare-box {
+      margin-top: 4px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-paper);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.56;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      overflow-wrap: anywhere;
+    }
+
+    .compare-table tr:last-child td,
+    .compare-table tr:last-child th {
+      border-bottom: none;
+    }
+
+    .compare-table thead th {
+      background: var(--bg-well);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .compare-table tbody th {
+      width: 96px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: #FCFDFE;
+    }
+
+    .compare-col-rec {
+      background: #F6FBF8;
+    }
+
+    .split-box {
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .split-col {
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .split-col.is-actionable {
+      background: #F4FBF7;
+      border-color: var(--green-border);
+    }
+
+    .split-col-title {
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+
+    .split-col ul {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .pattern-box {
+      margin-top: 4px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .session-cell {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .session-cell.is-ontime { border-color: rgba(21, 110, 68, 0.24); }
+    .session-cell.is-delayed { border-color: rgba(180, 108, 12, 0.28); }
+
+    .session-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .session-tag-ok { font-size: 11px; font-weight: 600; color: var(--green); }
+    .session-tag-late { font-size: 11px; font-weight: 600; color: var(--amber); }
+    .session-desc { color: var(--ink-secondary); line-height: 1.48; }
+    .session-note {
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 6px;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+    .pattern-foot { font-size: 12px; color: var(--ink-secondary); line-height: 1.55; }
+
+    .checklist-box {
+      margin-top: 4px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.is-done {
+      color: var(--ink-tertiary);
+      text-decoration: line-through;
+    }
+
+    .callout-box {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .callout-box.is-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #135A37;
+    }
+
+    .cite-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .cite-chip {
+      min-height: 27px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .cite-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cite-chip-sub {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .composer-dock {
+      padding: 12px 16px 14px;
+      background: #FAFBFD;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .reply-ideas > summary {
+      cursor: pointer;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      padding: 4px 2px;
+    }
+
+    .suggest-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .suggest-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+
+    .suggest-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .thread-input-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 7px 8px 7px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      transition: border-color 130ms ease, box-shadow 130ms ease;
+    }
+
+    .thread-input-wrap:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px rgba(10, 102, 214, 0.08);
+    }
+
+    /* =========================================================================
+       RESPONSIVE: TABLET & MOBILE (~360px - 640px)
+       ========================================================================= */
+    @media (max-width: 680px) {
+      .a-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .b-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .b-row-desc {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .c-overview-grid,
+      .scope-grid,
+      .split-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pattern-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stage {
+        gap: 11px;
+        padding: 2px 0 14px;
+      }
+
+      .switcher-shell {
+        padding: 8px 9px;
+        gap: 8px;
+      }
+
+      .layout-pills {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .layout-pill {
+        justify-content: center;
+        padding: 5px 5px;
+        font-size: 11.5px;
+        gap: 4px;
+      }
+
+      .layout-name-full {
+        display: none;
+      }
+
+      .layout-name-short {
+        display: inline;
+      }
+
+      .home-surface {
+        padding: 14px 13px 16px;
+        gap: 15px;
+      }
+
+      .ask-card {
+        padding: 9px 10px;
+      }
+
+      .ask-form,
+      .thread-input-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ask-form .btn,
+      .thread-input-wrap .btn {
+        width: 100%;
+      }
+
+      .a-tabs {
+        justify-content: flex-start;
+        gap: 4px 14px;
+      }
+
+      .a-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+      }
+
+      .c-spotlight {
+        padding: 15px 14px 14px;
+      }
+
+      .c-spot-body {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .c-spot-title {
+        font-size: 18px;
+      }
+
+      .c-spot-foot {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .c-spot-foot > .btn {
+        width: 100%;
+      }
+
+      .c-pager {
+        justify-content: space-between;
+      }
+
+      .chat-stream {
+        padding: 14px 13px 12px;
+        gap: 15px;
+      }
+
+      .msg-user-bubble {
+        max-width: 94%;
+      }
+
+      .pattern-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .compare-table thead { display: none; }
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table th,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+      .compare-table tbody th {
+        width: 100%;
+        background: var(--bg-well);
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .compare-table td {
+        padding: 7px 10px;
+      }
+      .compare-table td::before {
+        content: attr(data-col) "：";
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+    }
+  .finding-panes{display:flex;gap:24px}.finding-panes>*{flex:1;min-width:0}.zone-kicker>[data-action="all-findings"]{margin-left:auto}@media(max-width:740px){.finding-panes:has(article)>section{display:none}}@media(prefers-color-scheme:dark){
+    :root{color-scheme:dark;--bg-paper:#25282c;--bg-well:#1d2024;--bg-soft:#ffffff10;--bg-hover:#ffffff1a;--ink-primary:#f2f3f5;--ink-body:#e2e4e9;--ink-secondary:#c1c5cd;--ink-tertiary:#a8afb9;--stage-ink:var(--ink-primary);--stage-muted:var(--ink-secondary);--stage-surface:var(--bg-paper);--stage-border:#ffffff30;--accent:#85baff;--accent-soft:#203248}
+    .home-surface,.finding-capsule,.finding-panes .btn,.zone-kicker .btn{background:var(--bg-paper);color:var(--ink-primary)}
+  }</style>
+</head>
+<body>
+  <div id="app" class="stage"></div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         THREE PRODUCT LAYOUT DEFINITIONS (Strictly UI Layout Variants, #a/#b/#c)
+         ======================================================================= */
+      const LAYOUTS = [
+        {
+          id: 'a',
+          code: 'A',
+          name: '分类卡片图鉴',
+          shortName: '卡片图鉴'
+        },
+        {
+          id: 'b',
+          code: 'B',
+          name: '分组阅读目录',
+          shortName: '阅读目录'
+        },
+        {
+          id: 'c',
+          code: 'C',
+          name: '逐页推荐探索',
+          shortName: '逐页探索'
+        }
+      ];
+
+      /* =======================================================================
+         CATEGORIES FOR "AI 洞察视角"
+         ======================================================================= */
+      const CATEGORIES = [
+        { key: 'featured', label: '精选' },
+        { key: 'review', label: '回顾' },
+        { key: 'decision', label: '决策' },
+        { key: 'awareness', label: '觉察' },
+        { key: 'inspiration', label: '灵感' }
+      ];
+
+      /* =======================================================================
+         MINIMAL LINE-ART SVG ICONS (Offline Inline, Inspired by Reference Shots)
+         ======================================================================= */
+      const ICONS = {
+        rings: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="12" r="5"/><circle cx="14.5" cy="12" r="5"/></svg>',
+        layers: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5L4.5 9l7.5 4.5L19.5 9 12 4.5Z"/><path d="M4.5 14l7.5 4.5 7.5-4.5"/></svg>',
+        pinwheel: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c0-4 2.8-6.5 5-5s.6 5-5 5Zm0 0c4 0 6.5 2.8 5 5s-5 .6-5-5Zm0 0c0 4-2.8 6.5-5 5s-.6-5 5-5Zm0 0c-4 0-6.5-2.8-5-5s5-.6 5 5Z"/></svg>',
+        plusBox: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5h5v5h5v5h-5v5h-5v-5h-5v-5h5v-5Z"/></svg>',
+        clover: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.4"/><circle cx="15" cy="9" r="3.4"/><circle cx="9" cy="15" r="3.4"/><circle cx="15" cy="15" r="3.4"/></svg>',
+        knot: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.5" ry="3.8" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="7.5" ry="3.8" transform="rotate(-45 12 12)"/></svg>',
+        scale: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 8h12M6 8l-2.5 5.5h5L6 8Zm12 0-2.5 5.5h5L18 8Z"/></svg>',
+        checklist: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10M4.5 7l1.3 1.3L7.5 6.3M4.5 12l1.3 1.3L7.5 11.3M4.5 17l1.3 1.3L7.5 16.3"/></svg>',
+        compass: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M15.2 8.8l-1.8 4.6-4.6 1.8 1.8-4.6 4.6-1.8Z"/></svg>',
+        spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2 2-6.5Z"/></svg>',
+        dots: '<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.2" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.8" cy="8" r="1.2"/></svg>',
+        arrowLeft: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.8 3.6L5.4 8l4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        arrowRight: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.2 3.6L10.6 8l-4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        grid: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/></svg>',
+        chevronDown: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        chevronRight: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      };
+
+      /* =======================================================================
+         14 GROUNDED "AI 洞察视角" (Each = 1 Name + 1 Natural Sentence + Real Docs)
+         ======================================================================= */
+      const AI_PERSPECTIVES = [
+        // --- 回顾 (review) ---
+        {
+          id: 'default-insight',
+          category: 'review',
+          featured: true,
+          icon: 'layers',
+          name: '最近有什么变化',
+          desc: '翻翻最近的记录，看看原先的安排有没有要调整的地方。',
+          prompt: '最近有哪些变化会影响我这周的安排？',
+          docIds: ['lib-notice', 'lib-todo', 'craft-schedule', 'craft-notice-draft']
+        },
+        {
+          id: 'weekly-review',
+          category: 'review',
+          featured: true,
+          icon: 'pinwheel',
+          name: '回看这几次',
+          desc: '把几次相似的经历放在一起，看看哪次顺利，哪次卡住了。',
+          prompt: '回看这六次手工课，准时和晚开场的那几次有什么不同？',
+          docIds: ['craft-reviews']
+        },
+        {
+          id: 'past-lessons',
+          category: 'review',
+          featured: false,
+          icon: 'rings',
+          name: '上次的经验',
+          desc: '找找上次留下的提醒，这回也许正好用得上。',
+          prompt: '上次在同一个活动室办课，有什么经验用得上这次的报名通知？',
+          docIds: ['craft-reviews', 'craft-notice-draft']
+        },
+        {
+          id: 'resource-audit',
+          category: 'review',
+          featured: false,
+          icon: 'plusBox',
+          name: '资源盘点',
+          desc: '看看手边已经有什么，还有什么要借、要补或等回音。',
+          prompt: '这周手工课的场地和材料准备得怎么样了？',
+          docIds: ['craft-supplies', 'craft-schedule', 'craft-notice-draft']
+        },
+
+        // --- 决策 (decision) ---
+        {
+          id: 'sat-vs-sun',
+          category: 'decision',
+          featured: true,
+          icon: 'scale',
+          name: '比较两个选择',
+          desc: '并排看两个选择各自的好处，以及还缺哪条消息才能定。',
+          prompt: '手工课排周六还是周日？把这两天放在一起比较一下。',
+          docIds: ['craft-schedule', 'craft-reviews']
+        },
+        {
+          id: 'library-options',
+          category: 'decision',
+          featured: false,
+          icon: 'compass',
+          name: '还有别的办法吗',
+          desc: '原来的计划走不通时，找找还有哪些路可以走。',
+          prompt: '原计划周六去东馆还书，照现在的记录还有哪些办法？',
+          docIds: ['lib-notice', 'lib-todo', 'lib-renew']
+        },
+        {
+          id: 'preclass-checklist',
+          category: 'decision',
+          featured: true,
+          icon: 'checklist',
+          name: '动手前的清单',
+          desc: '把散落在几处的准备工作收在一起，做完一件就勾掉一件。',
+          prompt: '这周手工课开始前，还有哪些事要准备？给我一张清单。',
+          docIds: ['craft-schedule', 'craft-notice-draft', 'craft-reviews', 'craft-supplies']
+        },
+
+        // --- 觉察 (awareness) ---
+        {
+          id: 'blind-spots',
+          category: 'awareness',
+          featured: true,
+          icon: 'layers',
+          name: '盲区探索',
+          desc: '把计划和手头的记录对一对，找出容易忽略的细节。',
+          prompt: '这周还书和办课的安排里，有什么细节是我可能漏看的？',
+          docIds: ['craft-notice-draft', 'craft-supplies', 'lib-notice', 'lib-todo']
+        },
+        {
+          id: 'controllable',
+          category: 'awareness',
+          featured: false,
+          icon: 'clover',
+          name: '可控之事',
+          desc: '哪些事现在就能动手，哪些还得等别人回话？',
+          prompt: '这周手工课和还书的事，哪些我现在能办，哪些还得等？',
+          docIds: ['craft-schedule', 'craft-notice-draft', 'craft-supplies', 'lib-notice']
+        },
+        {
+          id: 'habit-inertia',
+          category: 'awareness',
+          featured: false,
+          icon: 'knot',
+          name: '习惯与惯性',
+          desc: '从以往的记录里，看看哪些做法重复出现，当时结果怎样。',
+          prompt: '回头看手工课的记录，有哪些事情大家习惯照旧做？',
+          docIds: ['craft-reviews', 'craft-notice-draft']
+        },
+        {
+          id: 'signal-noise',
+          category: 'awareness',
+          featured: false,
+          icon: 'rings',
+          name: '哪些记录用得上',
+          desc: '有的记录已经过时，有的只记了一半。看看这次能参考哪些。',
+          prompt: '判断这周的安排，哪些记录用得上，哪些可以先搁在一边？',
+          docIds: ['lib-old-note', 'craft-reviews', 'lib-notice']
+        },
+
+        // --- 灵感 (inspiration) ---
+        {
+          id: 'draft-rewrite',
+          category: 'inspiration',
+          featured: true,
+          icon: 'spark',
+          name: '换个说法',
+          desc: '想到读这段话的人，把想说的事换成一句更清楚的话。',
+          prompt: '帮我把手工课报名通知写成一句发给家长的话，说清楚从哪里进。',
+          docIds: ['craft-notice-draft', 'craft-reviews', 'craft-schedule']
+        },
+        {
+          id: 'smooth-opening',
+          category: 'inspiration',
+          featured: false,
+          icon: 'pinwheel',
+          name: '借个好做法',
+          desc: '挑一次特别顺利的经历，想想下次可以借用哪一步。',
+          prompt: '第 5 次手工课临时换人也准点开场，这周能借用什么做法？',
+          docIds: ['craft-reviews', 'craft-supplies']
+        },
+        {
+          id: 'weekend-flow',
+          category: 'inspiration',
+          featured: false,
+          icon: 'compass',
+          name: '一起安排',
+          desc: '把两件事放进同一张日程，看看怎么排更合适。',
+          prompt: '把还书和手工课放在一起看，周六、周日怎么安排合适？',
+          docIds: ['lib-notice', 'lib-todo', 'craft-schedule']
+        }
+      ];
+
+      /* =======================================================================
+         OFFLINE TRACEABLE SAMPLE CORPUS (Exact 8 Docs from insight-home.html)
+         ======================================================================= */
+      const SOURCES = {
+        'lib-notice': {
+          id: 'lib-notice',
+          channel: 'Craft · 社区信息库',
+          title: '《周末开放调整》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 3 日公告',
+              date: '12 月 3 日',
+              updatedAt: '2026-12-03 09:10',
+              status: '馆方公告',
+              passages: {
+                closed: '12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。',
+                west: '请计划周六到东馆借还图书的读者提前改期，或前往西馆服务台办理。'
+              },
+              body:
+                '【小桥社区图书馆开放通知】\n' +
+                '发布日期：2026-12-03 09:10\n\n' +
+                '因东馆配电室年度检修，12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。\n\n' +
+                '请计划周六到东馆借还图书的读者提前改期，或前往西馆服务台办理。'
+            },
+            v2: {
+              label: '12 月 4 日补充公告',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 08:30',
+              status: '补充公告',
+              passages: {
+                sunday: '东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。',
+                box: '自助还书箱于 12 月 5 日仍暂停使用，12 月 6 日早 9 点起恢复。'
+              },
+              body:
+                '【小桥社区图书馆开放通知 · 修订版】\n' +
+                '更新日期：2026-12-04 08:30\n\n' +
+                '因东馆配电室年度检修，东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。\n\n' +
+                '自助还书箱于 12 月 5 日仍暂停使用，12 月 6 日早 9 点起恢复。'
+            }
+          }
+        },
+        'lib-todo': {
+          id: 'lib-todo',
+          channel: '滴答清单 · 个人待办',
+          title: '《周六还书计划》',
+          defaultRev: 'active',
+          revisions: {
+            active: {
+              label: '原定待办',
+              date: '12 月 1 日',
+              updatedAt: '2026-12-01 20:15',
+              status: '进行中',
+              passages: {
+                plan: '12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。'
+              },
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）上午\n' +
+                '当前状态：进行中\n\n' +
+                '备注：12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。顺便带借书证。'
+            },
+            cancelled: {
+              label: '续借后取消',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 10:06',
+              status: '已取消',
+              passages: {
+                cancelled: '已改线上续借，取消 12 月 5 日东馆还书行程。'
+              },
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）\n' +
+                '当前状态：已取消（2026-12-04 10:06）\n\n' +
+                '备注：已改线上续借，取消 12 月 5 日东馆还书行程。'
+            }
+          }
+        },
+        'lib-renew': {
+          id: 'lib-renew',
+          channel: 'Obsidian · 日常记录',
+          title: '《12 月借阅处理记录》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 4 日记录',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 10:05',
+              status: '借阅记录',
+              passages: {
+                renewed: '《设计心理学》《系统之美》已在线上完成续借至 12 月 19 日，周六不用去东馆了。'
+              },
+              body:
+                '# 12 月借阅处理记录\n' +
+                '记录时间：2026-12-04 10:05\n\n' +
+                '- 《设计心理学》《系统之美》已在线上完成续借至 12 月 19 日，周六不用去东馆了。\n' +
+                '- 下下周末顺路再去归还。'
+            }
+          }
+        },
+        'lib-old-note': {
+          id: 'lib-old-note',
+          channel: 'Obsidian · 随记',
+          title: '《去年借书游记》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '去年 11 月记录',
+              date: '2025 年 11 月',
+              updatedAt: '2025-11-18 16:40',
+              status: '旧游记',
+              passages: {
+                westOld: '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。'
+              },
+              body:
+                '# 去年借书游记\n' +
+                '日期：2025-11-18\n\n' +
+                '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。'
+            }
+          }
+        },
+        'craft-schedule': {
+          id: 'craft-schedule',
+          channel: 'Craft & 滴答 · 活动筹备',
+          title: '《本周手工课排期与物料》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 2 日排期',
+              date: '12 月 2 日',
+              updatedAt: '2026-12-02 16:10',
+              status: '筹备中',
+              passages: {
+                schedule: '周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。',
+                families: '预计人数：目前已报名 12 组家庭。'
+              },
+              body:
+                '# 本周手工课排期备忘\n' +
+                '更新时间：2026-12-02 16:10\n\n' +
+                '- 场地：周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。\n' +
+                '- 预计人数：目前已报名 12 组家庭。\n' +
+                '- 备注：若周六场地获批且彩纸提前签收，再看要不要提前一天。'
+            },
+            v2: {
+              label: '12 月 4 日更新',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 11:20',
+              status: '场地与物流已更新',
+              passages: {
+                schedule: '物业刚回信确认周六（12/5）14:00–16:00 二楼活动室也可使用；彩纸已于今早 10:40 在门卫室签收。',
+                sundayKeep: '周日（12/6）的原预约仍保留，可最晚在周五下午前取消其中一天。',
+                families: '预计人数：目前已报名 12 组家庭。'
+              },
+              body:
+                '# 本周手工课排期备忘\n' +
+                '更新时间：2026-12-04 11:20\n\n' +
+                '- 场地与物料：物业刚回信确认周六（12/5）14:00–16:00 二楼活动室也可使用；彩纸已于今早 10:40 在门卫室签收。\n' +
+                '- 周日（12/6）的原预约仍保留，可最晚在周五下午前取消其中一天。\n' +
+                '- 预计人数：目前已报名 12 组家庭。'
+            }
+          }
+        },
+        'craft-reviews': {
+          id: 'craft-reviews',
+          channel: 'Obsidian · 活动复盘',
+          title: '《手工课复盘合集（6 次完整记录）》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '11 月 28 日整理',
+              date: '11 月 28 日',
+              updatedAt: '2026-11-28 21:10',
+              status: '活动复盘',
+              passages: {
+                door: '第 3 次复盘（二楼活动室）：有三位家长按旧习惯走到了旧楼；当时记下的改法是，报名通知里加上「从东门进，上二楼」。',
+                materials: '第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。第 5 次临时换了两位义工，因材料包提前摆好仍按点开始。',
+                reschedule: '第 4 次复盘（临时改周六）：那次把周日的课提前到周六，因提前两天才发通知，14 组家庭里有 4 组临时来不了；当时记着「以后要改周六，最好周四晚前敲定」。',
+                incomplete: '完整记录次数：6 次（另有 2 次只记了签到人数，没记开场经过，未纳入比较）'
+              },
+              body:
+                '# 社区手工课复盘摘要（2026-09 至 2026-11）\n' +
+                '完整记录次数：6 次（另有 2 次只记了签到人数，没记开场经过，未纳入比较）\n\n' +
+                '- 开场情况：第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。第 5 次临时换了两位义工，因材料包提前摆好仍按点开始。\n' +
+                '- 第 3 次复盘（二楼活动室）：有三位家长按旧习惯走到了旧楼；当时记下的改法是，报名通知里加上「从东门进，上二楼」。\n' +
+                '- 第 4 次复盘（临时改周六）：那次把周日的课提前到周六，因提前两天才发通知，14 组家庭里有 4 组临时来不了；当时记着「以后要改周六，最好周四晚前敲定」。'
+            }
+          }
+        },
+        'craft-notice-draft': {
+          id: 'craft-notice-draft',
+          channel: 'Craft · 活动草稿',
+          title: '《本周手工课报名通知（草稿）》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 3 日草稿',
+              date: '12 月 3 日',
+              updatedAt: '2026-12-03 14:20',
+              status: '草稿',
+              passages: {
+                location: '地点：社区中心二楼活动室。剪刀由现场统一准备，家长带孩子按时签到即可。',
+                time: '时间：暂定 12 月 6 日（周日）14:00–16:00'
+              },
+              body:
+                '# 本周社区手工课报名通知（草稿）\n' +
+                '编辑时间：2026-12-03 14:20\n\n' +
+                '时间：暂定 12 月 6 日（周日）14:00–16:00\n' +
+                '地点：社区中心二楼活动室。剪刀由现场统一准备，家长带孩子按时签到即可。\n\n' +
+                '（待确认时间后发到家长群）'
+            }
+          }
+        },
+        'craft-supplies': {
+          id: 'craft-supplies',
+          channel: 'Obsidian · 活动备品',
+          title: '《手工课备品清单》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '11 月 29 日盘点',
+              date: '11 月 29 日',
+              updatedAt: '2026-11-29 19:05',
+              status: '备品记录',
+              passages: {
+                scissors: '儿童安全剪刀：完好 9 把，另有 3 把在第 6 次课后卡顿待换。',
+                glue: '固体胶：18 支，充足。',
+                paper: '彩色卡纸：余量较少，已网购新一批，预计 12 月 4 日送达。'
+              },
+              body:
+                '# 手工课备品清单\n' +
+                '盘点时间：2026-11-29 19:05\n\n' +
+                '- 儿童安全剪刀：完好 9 把，另有 3 把在第 6 次课后卡顿待换。\n' +
+                '- 固体胶：18 支，充足。\n' +
+                '- 彩色卡纸：余量较少，已网购新一批，预计 12 月 4 日送达。'
+            }
+          }
+        }
+      };
+
+      /* =======================================================================
+         MIDDLE FLOATING CAPSULES: CONCRETE DISCOVERED FINDINGS (Reactive!)
+         ======================================================================= */
+      function getFindingCapsules(corpusRevs, userNotes) {
+        const libNoticeRev = corpusRevs['lib-notice'] || 'v1';
+        const libTodoRev = corpusRevs['lib-todo'] || 'active';
+        const craftSchedRev = corpusRevs['craft-schedule'] || 'v1';
+
+        let libCapsule = '周六东馆闭馆';
+        let libSub = '撞上到期还书';
+        let libPip = 'pip-amber';
+        if (libTodoRev === 'cancelled') {
+          libCapsule = '两本书已续借到 12/19';
+          libSub = '周六不用跑东馆';
+          libPip = 'pip-green';
+        } else if (libNoticeRev === 'v2') {
+          libCapsule = '东馆周日临时加开';
+          libSub = '免 2 天逾期费';
+          libPip = 'pip-blue';
+        }
+
+        const doorCapsule = userNotes.noticeAddedDoor ? '通知已补东门入口' : '手工课的东门入口';
+        const doorSub = userNotes.noticeAddedDoor ? '草稿已更新' : '草稿漏了指引';
+
+        const schedCapsule = craftSchedRev === 'v2' ? '周六场地和彩纸都齐了' : '周六的场地还没定';
+        const schedSub = craftSchedRev === 'v2' ? '留意家长时间' : '先按周日更稳';
+
+        const totalScissors = 9 + (userNotes.extraScissors || 0);
+        const scissorsCapsule = userNotes.bringOwnScissors
+          ? '剪刀改请家长自带'
+          : totalScissors >= 12
+            ? '12 组家庭剪刀已够用'
+            : '儿童剪刀还差 ' + (12 - totalScissors) + ' 把';
+        const scissorsSub = userNotes.bringOwnScissors
+          ? '记得改草稿'
+          : totalScissors >= 12
+            ? '现有 ' + totalScissors + ' 把'
+            : '12 组 / 完好 ' + totalScissors + ' 把';
+
+        return [
+          {
+            id: 'lib',
+            label: libCapsule,
+            sub: libSub,
+            pip: libPip,
+            prompt: '查一下「' + libCapsule + '」和小桥图书馆还书的具体情况',
+            forced: 'lib-overview'
+          },
+          {
+            id: 'craft-door',
+            label: doorCapsule,
+            sub: doorSub,
+            pip: userNotes.noticeAddedDoor ? 'pip-green' : 'pip-coral',
+            prompt: '看看「' + doorCapsule + '」是怎么回事，通知草稿还要补什么？',
+            forced: 'past-lessons'
+          },
+          {
+            id: 'craft-tradeoff',
+            label: schedCapsule,
+            sub: schedSub,
+            pip: 'pip-blue',
+            prompt: '比较一下手工课周六和周日的安排',
+            forced: 'sat-vs-sun'
+          },
+          {
+            id: 'craft-pattern',
+            label: '三堂课晚了开场',
+            sub: '都是签到时才分材料',
+            pip: 'pip-violet',
+            prompt: '查一下 6 次手工课复盘晚开场的规律',
+            forced: 'weekly-review'
+          },
+          {
+            id: 'craft-scissors',
+            label: scissorsCapsule,
+            sub: scissorsSub,
+            pip: totalScissors >= 12 || userNotes.bringOwnScissors ? 'pip-green' : 'pip-amber',
+            prompt: '查一下这周手工课的儿童剪刀和备品够不够',
+            forced: 'craft-scissors'
+          }
+        ];
+      }
+
+      /* =======================================================================
+         STATE & DEEP LINKING (#a / #b / #c)
+         ======================================================================= */
+      const STORAGE_KEY = 'axis-insight-layouts.compare-demo.v1';
+
+      function parseHashLayout() {
+        const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+        if (raw === 'a' || raw === 'b' || raw === 'c') return raw;
+        return null;
+      }
+
+      function createInitialState() {
+        return {
+          layout: parseHashLayout() || 'a', // 'a' | 'b' | 'c'
+          view: 'home', // 'home' | 'thread'
+          // Layout A state
+          catA: 'featured',
+          peekIdA: null,
+          // Layout B state
+          catB: 'all', // 'all' | 'featured' | 'review' | 'decision' | 'awareness' | 'inspiration'
+          collapsedB: {},
+          // Layout C state
+          catC: 'featured',
+          pageC: 0,
+          overviewC: false,
+          // Shared Axis Assistant & Corpus state
+          draftHome: '',
+          lensQuestion: null,
+          draftThread: '',
+          showScope: false,
+          openSource: null, // { docId, rev, passageId }
+          corpusRevs: {
+            'lib-notice': 'v1',
+            'lib-todo': 'active',
+            'craft-schedule': 'v1'
+          },
+          userNotes: {
+            extraScissors: 0,
+            bringOwnScissors: false,
+            noticeAddedDoor: false
+          },
+          delegations: [], // Empty by default — zero default watch/subscription
+          messages: [], // Single continuous Axis conversation across all entry points
+          lastTopic: null,
+          lastFormat: 'prose',
+          checkedItems: {}
+        };
+      }
+
+      function loadState() {
+        const fresh = createInitialState();
+        const hashLayout = parseHashLayout();
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fresh;
+          const saved = JSON.parse(raw);
+          if (saved && Array.isArray(saved.messages)) {
+            const merged = Object.assign(fresh, saved, {
+              openSource: null,
+              corpusRevs: Object.assign({}, fresh.corpusRevs, saved.corpusRevs || {}),
+              userNotes: Object.assign({}, fresh.userNotes, saved.userNotes || {}),
+              collapsedB: Object.assign({}, saved.collapsedB || {})
+            });
+            if (hashLayout) merged.layout = hashLayout;
+            return merged;
+          }
+        } catch (_) {}
+        return fresh;
+      }
+
+      function saveState() {
+        try {
+          const payload = JSON.stringify(state);
+          sessionStorage.setItem(STORAGE_KEY, payload);
+          localStorage.setItem(STORAGE_KEY, payload);
+        } catch (_) {}
+      }
+
+      function clearSavedState() {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      let state = loadState();
+      let msgSeq = [...state.messages, ...state.delegations].reduce(function (latest, item) {
+        return Math.max(latest, Number(String(item.id).split('-').pop()) || 0);
+      }, 0);
+      let lastSourceTrigger = null;
+
+      /* =======================================================================
+         UTILITIES
+         ======================================================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBold(text) {
+        return esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+
+      function nowLabel() { return '刚刚'; }
+
+      function announce(msg) {
+        const el = document.getElementById('sr-live');
+        if (el) el.textContent = msg;
+      }
+
+      function nextId(prefix) {
+        msgSeq += 1;
+        return prefix + '-' + msgSeq;
+      }
+
+      function getDocRev(docId) {
+        const doc = SOURCES[docId];
+        if (!doc) return 'v1';
+        return state.corpusRevs[docId] || doc.defaultRev || Object.keys(doc.revisions)[0];
+      }
+
+      function getPassageText(docId, rev, passageId) {
+        const doc = SOURCES[docId];
+        if (!doc) return '';
+        const r = doc.revisions[rev] || Object.values(doc.revisions)[0];
+        if (!r || !r.passages) return '';
+        if (passageId && r.passages[passageId]) return r.passages[passageId];
+        const firstKey = Object.keys(r.passages)[0];
+        return firstKey ? r.passages[firstKey] : '';
+      }
+
+      function cite(docId, passageId, subLabel, explicitRev) {
+        const rev = explicitRev || getDocRev(docId);
+        return { docId: docId, rev: rev, passageId: passageId || '', subLabel: subLabel || '' };
+      }
+
+      function getCategoryMeta(catKey) {
+        return CATEGORIES.find(function (c) { return c.key === catKey; }) || CATEGORIES[0];
+      }
+
+      function getLayoutMeta(id) {
+        return LAYOUTS.find(function (l) { return l.id === id; }) || LAYOUTS[0];
+      }
+
+      function filterPerspectivesByCat(catKey) {
+        if (catKey === 'all') return AI_PERSPECTIVES;
+        if (catKey === 'featured') return AI_PERSPECTIVES.filter(function (p) { return p.featured; });
+        return AI_PERSPECTIVES.filter(function (p) { return p.category === catKey; });
+      }
+
+      /* =======================================================================
+         EXPLICIT DELEGATION & STATEMENT GUARDS (Zero Default Subscriptions)
+         ======================================================================= */
+      function isQuestionOrHypothetical(text) {
+        return /[?？]|吗|么|呢|是不是|是否|有没有|能否|能不能|可不可以|要不要|行不行|行吗|会不会|可否|怎么|怎样|什么|哪天|为何|为什么|如果我想|假如|假设|要是我想|如果我让你|如果让你|比如我让你/.test(text);
+      }
+
+      function isExplicitDelegation(text) {
+        const request = text.replace(/[。！!\s]+$/u, '');
+        if (/[?？「」“”]|(?:吗|呢|行不行|会怎样)$|不用|不必|别再|不要|不需要|不是让|会怎么样/u.test(request)) return false;
+        const directRequest = /^(?:(?:请你?|麻烦你?)(?:帮我|替我|给我)?|帮我|替我|给我)(?:留意|盯着|看着点|盯一下|跟进|关注|提醒|通知)|^(?:留意一下|盯一下|关注一下|提醒我|通知我)/u;
+        if (directRequest.test(request)) return !/(?:意味着|是指|是什么意思|会不会自动)/u.test(request);
+
+        const notifyAtEnd = /(?:再|就|请|记得)?(?:提醒我|通知我|告诉我|叫我)(?:一下|一声)?(?:吧|就好|就行)?$/u;
+        if (!notifyAtEnd.test(request) || /我说|我想|我让你|我要求|之前|上次|说过|你说|打比方|举例|假设|觉得|值得/u.test(request)) return false;
+        const condition = request.replace(notifyAtEnd, '').replace(/[，,\s]+$/u, '');
+        return /^(?:等|一旦|以后|下次|到时)/u.test(condition) ||
+          /(?:有(?:了)?(?:新)?(?:消息|变化|进展|回音)|获批|批了|签收|到货|加开)(?:时|了|后)?$/u.test(condition);
+      }
+
+      function cancelDelegation(text) {
+        if (isQuestionOrHypothetical(text) || /如果|要是|万一|打比方|「|“/u.test(text)) return null;
+        const command = text.trim().replace(/[。！!\s]+$/u, '');
+        const cancelVerb = /^(?:请你?|麻烦你?)?(?:帮我)?(?:取消|停止|撤销)/u;
+        const stopWatch = /^(?:以后|以后就|先)?(?:不用|别|不再|不要|不必)(?:再)?(?:帮我)?(?:留意|盯着|关注|提醒|通知)/u;
+        const latest = /^(?:刚才|刚刚|最近|上一个|上一条|最后一项)(?:的|那条|那一条)?$/u;
+        if (!(/(?:委托|提醒|通知我|留意|盯着|关注)/u.test(command) || latest.test(command.replace(cancelVerb, ''))) ||
+            !(cancelVerb.test(command) || stopWatch.test(command))) return null;
+
+        const requests = state.delegations;
+        if (!requests.length) return '这里还没有记下提醒。';
+        const scope = command.replace(cancelVerb, '').replace(stopWatch, '')
+          .replace(/(?:再)?帮我|我|这项|那项|这条|那条|关于|(?:的)?(?:委托|提醒|通知|留意|盯着|关注)|的$/gu, '').trim();
+        if (/^(?:全部|所有|一切)(?:的)?$/u.test(scope)) {
+          state.delegations = [];
+          return '已取消这里的全部提醒。';
+        }
+
+        let matches;
+        if (latest.test(scope)) {
+          matches = requests.slice(-1);
+        } else if (scope) {
+          const topicGroups = [/场地|活动室/u, /彩纸|卡纸/u, /图书馆|[东西]馆|还书/u, /剪刀/u];
+          const namedTopics = topicGroups.filter(function (group) { return group.test(scope); });
+          matches = requests.filter(function (item) {
+            const wording = item.raw || item.label;
+            return wording.includes(scope) || (namedTopics.length > 0 && namedTopics.every(function (group) { return group.test(wording); }));
+          });
+        } else {
+          matches = [];
+        }
+        if (matches.length === 1) {
+          state.delegations = requests.filter(function (item) { return item.id !== matches[0].id; });
+          return '已取消「' + matches[0].label + '」。';
+        }
+        if (!scope && stopWatch.test(command)) return '好，这次就聊到这里。';
+        return matches.length > 1 || !scope ? '你想取消哪一条提醒？' : '这里没有找到对应的提醒。';
+      }
+
+      function isExplicitFactUpdate(text) {
+        return !isQuestionOrHypothetical(text) && !/如果|假如|假设|要是|万一|可能|听说|还没|没有|未|并非|不是|不确定|不打算|不想/.test(text);
+      }
+
+      /* =======================================================================
+         GROUNDED AXIS CONVERSATION ENGINE (All 14 Perspectives + Free Chat)
+         ======================================================================= */
+      function buildDoorExperienceReply() {
+        state.lastTopic = 'craft-door';
+        state.lastFormat = 'prose';
+        return {
+          provenance: '对照了《本周手工课报名通知（草稿）》与《手工课复盘合集》第 3 次记录',
+          paragraphs: [
+            state.userNotes.noticeAddedDoor
+              ? '第 3 次手工课有三位家长按老习惯走到了旧楼。你刚才补充说草稿已经加上东门提示了，那就照这个版本发。'
+              : '这周的报名通知草稿可以补一句「**从东门进，上二楼**」。第 3 次在同一个活动室办课时，有三位家长按旧习惯走到了旧楼；这周草稿里目前也只写了「二楼活动室」。'
+          ],
+          citations: [
+            cite('craft-notice-draft', 'location', '12 月 3 日草稿'),
+            cite('craft-reviews', 'door', '第 3 次复盘')
+          ],
+          suggestions: [
+            '帮我写一句可复制的家长通知',
+            '比较一下周六和周日',
+            '查一下 6 次复盘的规律',
+            '看看第 3 次复盘原文'
+          ]
+        };
+      }
+
+      function buildParentNoticeDraftReply(opts) {
+        opts = opts || {};
+        state.lastTopic = 'craft-door';
+        state.lastFormat = 'draft';
+        const schedRev = getDocRev('craft-schedule');
+        const useSaturday = !!opts.saturday;
+        const shortMode = !!opts.short;
+        const includeScissors = !!opts.includeScissors;
+        const scissorsText = state.userNotes.bringOwnScissors || opts.requestBringOwn
+          ? '请自带一把儿童安全剪刀'
+          : '剪刀由现场准备';
+        const timeStr = useSaturday ? '12 月 5 日（周六）14:00–16:00' : '12 月 6 日（周日）14:00–16:00';
+        const lead = '各位家长好，本周手工课' + (useSaturday && schedRev === 'v1' ? '暂拟在' : '安排在');
+        const draftText = shortMode
+          ? '来上手工课的家长请从社区中心东门进，上二楼活动室签到' + (includeScissors ? '，' + scissorsText : '') + '。'
+          : lead + timeStr + '，请从社区中心东门进，上二楼活动室签到。' + scissorsText + '。';
+        const cits = [
+          cite('craft-notice-draft', 'location', '12 月 3 日草稿'),
+          cite('craft-reviews', 'door', '第 3 次复盘')
+        ];
+        if (!shortMode) cits.push(cite('craft-schedule', 'schedule', '场地与时间'));
+
+        return {
+          provenance: '基于《本周手工课报名通知（草稿）》与《手工课复盘合集》第 3 次记录拟稿',
+          paragraphs: ['已按当前资料和入口提醒整理成可直接复制发群的一版：'],
+          block: {
+            type: 'draft',
+            label: '给家长的通知',
+            text: draftText,
+            note: !shortMode && useSaturday && schedRev === 'v1' ? '周六场地还在等回复，确定后再发。' : ''
+          },
+          citations: cits,
+          suggestions: [
+            '比较一下周六和周日',
+            shortMode ? '加上剪刀提醒再写一版' : '改成更短的一句话',
+            '查一下剪刀够不够',
+            '看看第 3 次复盘原文'
+          ]
+        };
+      }
+
+      function buildSatSunComparisonReply(opts) {
+        opts = opts || {};
+        state.lastTopic = 'craft-tradeoff';
+        state.lastFormat = 'comparison';
+        const effectiveRev = opts.previewRev || getDocRev('craft-schedule');
+        const isV2 = effectiveRev === 'v2';
+
+        const rows = [
+          {
+            dim: '二楼活动室',
+            sat: isV2 ? '物业已回信确认可用（12/5 14:00–16:00）' : '申请仍在等回复，尚未确认',
+            sun: '已确认预约（12/6 14:00–16:00）'
+          },
+          {
+            dim: '彩纸物料',
+            sat: isV2 ? '12 月 4 日 10:40 已在门卫室签收' : '物流预计周五（12/4）送达，未签收',
+            sun: isV2 ? '已签收，准备时间更充裕' : '预计周五送达，周日开课前有缓冲'
+          },
+          {
+            dim: '家长通知窗口',
+            sat: '改到周六只剩 1–2 天，临时通知窗口偏紧',
+            sun: '与草稿暂定一致，不用催家长临时改时间'
+          },
+          {
+            dim: '往期复盘参考',
+            sat: '第 4 次提前两天改周六，14 组家庭里有 4 组没来成',
+            sun: '第 4 次复盘记着：以后要改周六，最好周四晚前敲定'
+          }
+        ];
+
+        const intro = opts.hypothetical
+          ? '假设周六场地获批、彩纸也签收了（对应 12 月 4 日更新里的情况），硬件条件就都齐了，差别主要落在**通知窗口和家长出勤**上：'
+          : isV2
+            ? '按 12 月 4 日更新后的排期记录对照：**周六的场地和彩纸都已经落实**，现在主要权衡的是临时改期会不会影响家长到场：'
+            : '结合手头的排期记录和第 4 次复盘，把 **周六（12/5）** 和 **周日（12/6）** 放在一起看，目前先按周日定下来更稳：';
+
+        const conclusion = isV2
+          ? '周日预约目前还保留着（最晚周五下午前取消其中一天即可）。如果更想少打乱 12 组家庭的安排，留在周日更稳；如果确定想提前到周六，建议先在群里确认一下大家的出勤。'
+          : '现在周六有两个前置条件还没落定，加上时间窗口偏紧，暂时没必要催家长改期。等场地确认、彩纸签收，再看是否还来得及通知也不迟。';
+
+        return {
+          provenance: '对照了《本周手工课排期与物料》（' + (isV2 ? '12 月 4 日更新' : '12 月 2 日排期') + '）与《手工课复盘合集》第 4 次记录',
+          paragraphs: [intro],
+          block: {
+            type: 'comparison',
+            colSat: '周六 12 月 5 日',
+            colSun: '周日 12 月 6 日',
+            recommendCol: 'sun',
+            rows: rows
+          },
+          afterParagraphs: [conclusion],
+          citations: [
+            cite('craft-schedule', 'schedule', isV2 ? '12 月 4 日更新' : '12 月 2 日排期', effectiveRev),
+            cite('craft-reviews', 'reschedule', '第 4 次复盘')
+          ],
+          suggestions: isV2
+            ? ['查一下 6 次复盘的规律', '查一下小桥图书馆周六还书', '帮我写一句可复制的家长通知', '看看排期记录原文']
+            : ['如果周六场地批了、彩纸也到了呢？', '查一下 6 次复盘的规律', '查一下小桥图书馆周六还书', '看看第 4 次复盘原文']
+        };
+      }
+
+      function buildPatternReply(subMode) {
+        state.lastTopic = 'craft-pattern';
+        state.lastFormat = 'pattern';
+
+        if (subMode === 'volunteer') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》开场情况',
+            paragraphs: [
+              '**第 5 次**虽然临时换了两位义工，但因为**材料包在签到前已经提前摆好**，最后还是按点开了场。',
+              '不过单凭这一次例外，还不能断定换人对所有活动都没影响，只能说明提前分好材料包能把开场前的手忙脚乱降下来。'
+            ],
+            citations: [cite('craft-reviews', 'materials', '开场情况')],
+            suggestions: ['另外两次课为什么没算进来？', '列一份开课前准备清单', '查一下小桥图书馆周六还书', '看看复盘原文']
+          };
+        }
+
+        if (subMode === 'incomplete') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》记录范围说明',
+            paragraphs: [
+              '9 到 11 月一共办了 8 次课，其中 **有 2 次只记了签到人数，没记什么时候分材料、什么时候开场**，所以没有放进这次比较里。',
+              '因此现在看到的规律只覆盖有完整经过的那 6 次，不能直接推演到所有场次。'
+            ],
+            citations: [cite('craft-reviews', 'incomplete', '记录范围')],
+            suggestions: ['把 6 次复盘的对照展开看看', '第 5 次临时换义工怎么没迟到？', '比较一下周六和周日', '查一下剪刀够不够']
+          };
+        }
+
+        if (subMode === 'lastTwo') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》',
+            paragraphs: [
+              '有完整记录的最后两次里：**第 5 次准时开场**（提前摆好了材料包，哪怕临时换了两位义工也没耽误）；**第 6 次推迟了 10–15 分钟**（到签到时才开始分材料）。',
+              '另外还有 2 次课只记了签到人数，没写开场经过，所以没法判断那两次有没有晚开场。'
+            ],
+            citations: [
+              cite('craft-reviews', 'materials', '开场情况'),
+              cite('craft-reviews', 'incomplete', '记录范围')
+            ],
+            suggestions: ['把 6 次复盘放一起看', '列一份开课前准备清单', '比较一下周六和周日', '查一下小桥图书馆周六还书']
+          };
+        }
+
+        const sessions = [
+          { num: '第 1 次', onTime: true, prep: '提前分好材料', result: '准时开场' },
+          { num: '第 2 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟' },
+          { num: '第 3 次', onTime: true, prep: '提前分好材料', result: '准时开场', extra: '同场记有东门走错提醒' },
+          { num: '第 4 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟', extra: '同场记有临时改周六少 4 组' },
+          { num: '第 5 次', onTime: true, prep: '提前摆好材料包', result: '准时开场', extra: '例外对照：临时换了两位义工仍准点' },
+          { num: '第 6 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟' }
+        ];
+
+        return {
+          provenance: '整理了《手工课复盘合集（6 次完整记录）》9–11 月开场经过',
+          paragraphs: [
+            '把有完整过程的 **6 次手工课** 排开对照，**晚开场的 3 次（第 2、4、6 次）全都是在签到时才开始分材料**，而提前分好材料的 3 次（第 1、3、5 次）全都准时开场：'
+          ],
+          block: {
+            type: 'pattern',
+            sessions: sessions,
+            foot: '边界说明：另有 2 次课只记了签到人数，没有记录开场经过，未纳入本次比较；单看这 6 次还不能断定晚开场全由分材料引起，但把分材料挪到签到前是眼下最直接可做的调整。'
+          },
+          citations: [
+            cite('craft-reviews', 'materials', '开场情况'),
+            cite('craft-reviews', 'incomplete', '记录范围')
+          ],
+          suggestions: ['列一份这周开课前准备清单', '查一下小桥图书馆周六还书', '查一下剪刀和备品够不够', '看看 6 次复盘原文']
+        };
+      }
+
+      function buildChecklistReply() {
+        state.lastTopic = 'craft-checklist';
+        state.lastFormat = 'checklist';
+        const schedRev = getDocRev('craft-schedule');
+        const totalScissors = 9 + (state.userNotes.extraScissors || 0);
+        const items = [
+          {
+            id: 'chk-time',
+            text: schedRev === 'v2'
+              ? '确认最终上课日期：周六与周日场地均已确认，最晚周五下午前取消其中一天。'
+              : '先按周日（12/6）准备，周六场地与彩纸落实前暂不催家长改期。'
+          },
+          {
+            id: 'chk-door',
+            text: state.userNotes.noticeAddedDoor
+              ? '报名通知已补上「从东门进，上二楼」指引。'
+              : '报名通知草稿补上一句「从东门进，上二楼」（第 3 次复盘曾有三位家长走到旧楼）。'
+          },
+          {
+            id: 'chk-materials',
+            text: '签到前提前分好并摆好材料包（6 次完整复盘里，提前分材料的 3 次均准时开场）。'
+          },
+          {
+            id: 'chk-scissors',
+            text: state.userNotes.bringOwnScissors
+              ? '通知里把「现场统一准备剪刀」改为请家长自带儿童安全剪刀。'
+              : totalScissors >= 12
+                ? '儿童安全剪刀已有 ' + totalScissors + ' 把，够 12 组家庭使用；固体胶 18 支充足。'
+                : '补齐儿童安全剪刀（现有 ' + totalScissors + ' 把，12 组家庭还差 ' + (12 - totalScissors) + ' 把），或改请家长自带。'
+          },
+          {
+            id: 'chk-paper',
+            text: schedRev === 'v2'
+              ? '去门卫室取已签收的彩色卡纸（12 月 4 日 10:40 签收）。'
+              : '留意周五（12/4）送达的彩色卡纸物流，到货后一并分装。'
+          }
+        ];
+
+        return {
+          provenance: '汇总了排期备忘、报名通知草稿、6 次复盘与备品清单 4 份记录',
+          paragraphs: ['把这周手工课眼下散在 4 份记录里的待办整理成一份核对清单，可以直接在下面勾选（本地临时记录）：'],
+          block: { type: 'checklist', items: items },
+          citations: [
+            cite('craft-schedule', 'schedule', schedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期'),
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('craft-reviews', 'door', '第 3 次复盘'),
+            cite('craft-supplies', 'scissors', '备品清单')
+          ],
+          suggestions: ['帮我写一句可复制的家长通知', '查一下小桥图书馆周六还书', '比较一下周六和周日']
+        };
+      }
+
+      function buildLibraryReply(subMode) {
+        state.lastTopic = 'lib';
+        state.lastFormat = 'prose';
+        const noticeRev = getDocRev('lib-notice');
+        const todoRev = getDocRev('lib-todo');
+
+        if (subMode === 'comparison') {
+          state.lastFormat = 'comparison';
+          const updated = noticeRev === 'v2';
+          const refs = [cite('lib-notice', 'closed', '周六安排', 'v1')];
+          if (updated) refs.push(cite('lib-notice', 'sunday', '周日加开', 'v2'));
+          if (todoRev === 'cancelled') {
+            refs.push(cite('lib-renew', 'renewed', '12 月 4 日续借'));
+          } else {
+            refs.push(cite('lib-todo', 'plan', '原定待办', 'active'));
+          }
+          const lead = todoRev === 'cancelled'
+            ? '你的两本书已经在线续借到 12 月 19 日，周六不用跑东馆了；如果要看本周末开放情况，对照如下：'
+            : '周六想还书，可以去西馆服务台。' + (updated ? '如果更方便去东馆，周日 09:00–17:00 也有加开窗口且免 2 天逾期费。' : '目前的 12 月 3 日公告只确认了周六的安排。');
+          return {
+            provenance: '对照了《周末开放调整》与你的还书待办/借阅记录',
+            paragraphs: [lead],
+            block: {
+              type: 'comparison',
+              colSat: '周六 12 月 5 日',
+              colSun: '周日 12 月 6 日',
+              rows: [
+                { dim: '东馆', sat: '闭馆，自助还书箱停用', sun: updated ? '09:00–17:00 加开窗口，早 9 点起恢复还书箱' : '12 月 3 日公告未提及' },
+                { dim: '西馆', sat: '正常开放，可到服务台还书', sun: '这份公告未提及' }
+              ]
+            },
+            citations: refs,
+            suggestions: updated
+              ? ['看看补充公告原文', '我已在线上续借，周六不用去了', '比较一下手工课周六和周日']
+              : ['按 12 月 4 日补充公告再看一遍', '我已在线上续借，周六不用去了', '看看馆方公告原文']
+          };
+        }
+
+        if (subMode === 'hours') {
+          return {
+            paragraphs: ['周六东馆闭馆，自助还书箱也停用。西馆照常开放，可以到服务台还书。'],
+            citations: [cite('lib-notice', 'closed', '周六的开放安排', 'v1')],
+            suggestions: ['那周日呢？', '看看馆方公告原文']
+          };
+        }
+
+        if (subMode === 'west-sunday') {
+          return {
+            paragraphs: ['这份公告确认了西馆周六照常开放。西馆周日几点开门，手头的记录里没写。'],
+            citations: [cite('lib-notice', 'closed', '西馆周六正常开放', 'v1')],
+            suggestions: ['东馆周日开吗？']
+          };
+        }
+
+        if (subMode === 'old-note') {
+          return {
+            provenance: '查阅了《去年借书游记》',
+            paragraphs: ['那篇是 **2025 年 11 月 18 日** 写的随记，只提了在 **西馆** 借过两本建筑画册、窗边座位安静，和今年 12 月去东馆还书没有关系。'],
+            citations: [cite('lib-old-note', 'westOld', '去年 11 月记录')],
+            suggestions: ['那周六去东馆还书现在什么情况？', '改去西馆还书行吗？', '比较一下手工课周六和周日']
+          };
+        }
+
+        if (subMode === 'west') {
+          return {
+            provenance: '查阅了《周末开放调整》（12 月 3 日公告）',
+            paragraphs: [
+              '可以。12 月 3 日馆方公告明确写着 **12 月 5 日（周六）西馆正常开放**，原计划去东馆借还书的读者可以前往西馆服务台办理。',
+              '注意东馆门口的自助还书箱周六也暂停使用，不能顺路投箱。'
+            ],
+            citations: [
+              cite('lib-notice', 'closed', '12 月 3 日公告', 'v1'),
+              cite('lib-notice', 'west', '西馆服务台', 'v1')
+            ],
+            suggestions: ['馆方有没有说周日加开？', '我已在线上续借，周六不用去了', '看看《周末开放调整》原文', '比较一下手工课周六和周日']
+          };
+        }
+
+        if (subMode === 'sunday') {
+          if (noticeRev === 'v2') {
+            return {
+              provenance: '查阅了《周末开放调整》（12 月 4 日补充公告）',
+              paragraphs: [
+                '是的，**12 月 4 日补充公告**写着：东馆 12 月 5 日仍闭馆，但增设 **12 月 6 日（周日）09:00–17:00 临时加开窗口**，并**免除原定周六到期图书 2 天逾期费**。',
+                '自助还书箱也从 12 月 6 日早 9 点起恢复。'
+              ],
+              citations: [cite('lib-notice', 'sunday', '12 月 4 日补充公告', 'v2')],
+              suggestions: ['看看补充公告原文', '我已在线上续借，周六不用去了', '比较一下手工课周六和周日']
+            };
+          }
+          return {
+            provenance: '查阅了《周末开放调整》（当前为 12 月 3 日公告）',
+            paragraphs: [
+              '按当前看到的 **12 月 3 日公告**，里面只写了周六东馆闭馆、西馆正常开放，还没有提到周日是否加开。',
+              '本示例内置了后续的 **12 月 4 日补充公告** 版本，你可以点顶部「示例资料」切换版本，或者直接让我「按 12 月 4 日补充公告再看一遍」。'
+            ],
+            citations: [cite('lib-notice', 'closed', '12 月 3 日公告', 'v1')],
+            suggestions: ['按 12 月 4 日补充公告再看一遍', '改去西馆还书行吗？', '我已在线上续借，周六不用去了', '看看《周末开放调整》原文']
+          };
+        }
+
+        if (subMode === 'renew-question') {
+          if (todoRev === 'cancelled') {
+            return {
+              provenance: '查阅了《12 月借阅处理记录》与《周六还书计划》',
+              paragraphs: ['记录里已经写着《设计心理学》和《系统之美》**在线上续借到了 12 月 19 日**，周六的还书待办也已取消，这周六不用去东馆了。'],
+              citations: [
+                cite('lib-renew', 'renewed', '12 月 4 日记录'),
+                cite('lib-todo', 'cancelled', '已取消待办', 'cancelled')
+              ],
+              suggestions: ['看看续借记录原文', '比较一下手工课周六和周日', '查一下 6 次复盘的规律']
+            };
+          }
+          return {
+            provenance: '查阅了《周六还书计划》（当前原定待办）',
+            paragraphs: [
+              '目前能看到的待办仍是 **12 月 5 日去东馆还书**，还没有这两本书续借成功的记录。',
+              '本地示例资料里没有收录馆方的借阅/续借规则，所以我不能替你断定这两本书是否满足线上续借条件。如果你已经自己办好续借，直接告诉我一声就行。'
+            ],
+            citations: [cite('lib-todo', 'plan', '原定待办', 'active')],
+            suggestions: ['我已在线上续借，周六不用去了', '改去西馆还书行吗？', '按 12 月 4 日补充公告再看一遍']
+          };
+        }
+
+        if (todoRev === 'cancelled') {
+          return {
+            provenance: '查阅了《12 月借阅处理记录》与《周六还书计划》',
+            paragraphs: [
+              '《设计心理学》和《系统之美》已经在线上续借到 **12 月 19 日**，滴答清单里原来的周六还书待办也已取消。',
+              '所以东馆 12 月 5 日检修闭馆这件事，眼下已经不再影响你的周末安排。'
+            ],
+            citations: [
+              cite('lib-renew', 'renewed', '12 月 4 日记录'),
+              cite('lib-todo', 'cancelled', '已取消待办', 'cancelled')
+            ],
+            suggestions: ['看看续借记录原文', '比较一下手工课周六和周日', '查一下 6 次复盘的规律']
+          };
+        }
+
+        if (noticeRev === 'v2') {
+          return {
+            provenance: '对照了《周末开放调整》（12 月 4 日补充公告）与《周六还书计划》',
+            paragraphs: [
+              '东馆 **12 月 5 日（周六）仍然闭馆**、还书箱暂停使用；不过 12 月 4 日补充公告增设了 **12 月 6 日（周日）09:00–17:00 临时加开窗口**，原定周六到期的书免 2 天逾期费。',
+              '你的《设计心理学》《系统之美》正好 12 月 5 日到期，现在可以改在周日去东馆还，也可以周六去西馆服务台办理。'
+            ],
+            citations: [
+              cite('lib-notice', 'sunday', '12 月 4 日补充公告', 'v2'),
+              cite('lib-todo', 'plan', '原定待办', 'active')
+            ],
+            suggestions: ['看看补充公告原文', '我已在线上续借，周六不用去了', '比较一下手工课周六和周日']
+          };
+        }
+
+        return {
+          provenance: '对照了《周末开放调整》（12 月 3 日公告）与《周六还书计划》',
+          paragraphs: [
+            '**12 月 5 日（周六）小桥图书馆东馆因配电室检修全天闭馆**，门口自助还书箱也暂停使用；**西馆当天照常开放**。',
+            '你原打算去东馆还的两本书（《设计心理学》《系统之美》）周六到期。最省事的是当天改去西馆服务台。'
+          ],
+          citations: [
+            cite('lib-notice', 'closed', '12 月 3 日公告', 'v1'),
+            cite('lib-todo', 'plan', '原定待办', 'active'),
+            cite('lib-notice', 'west', '西馆服务台', 'v1')
+          ],
+          suggestions: ['改去西馆还书行吗？', '按 12 月 4 日补充公告再看一遍', '我已在线上续借，周六不用去了', '看看《周末开放调整》原文']
+        };
+      }
+
+      function buildScissorsReply(subMode) {
+        state.lastTopic = 'craft-scissors';
+        state.lastFormat = 'prose';
+        if (subMode === 'glue') {
+          return {
+            provenance: '查阅了《手工课备品清单》（11 月 29 日盘点）',
+            paragraphs: ['11 月 29 日盘点记着 **固体胶有 18 支，充足**。彩色卡纸当时余量较少，已网购新一批。'],
+            citations: [cite('craft-supplies', 'glue', '备品清单')],
+            suggestions: ['那儿童剪刀够不够？', '列一份开课前准备清单', '比较一下周六和周日']
+          };
+        }
+
+        const total = 9 + (state.userNotes.extraScissors || 0);
+        if (state.userNotes.bringOwnScissors) {
+          return {
+            provenance: '结合你刚才的补充与《本周手工课报名通知（草稿）》',
+            paragraphs: ['按你刚才定的安排，这次改请家长自带剪刀。别忘了把报名通知草稿里的「剪刀由现场统一准备」换掉。'],
+            citations: [cite('craft-notice-draft', 'location', '通知草稿')],
+            suggestions: ['加上剪刀提醒重新写一句家长通知', '比较一下周六和周日', '看看备品清单原文']
+          };
+        }
+
+        if (total >= 12) {
+          return {
+            provenance: '结合《手工课备品清单》与你刚才补充的数量',
+            paragraphs: ['原清单里完好儿童剪刀有 9 把，算上你补充新买的 ' + state.userNotes.extraScissors + ' 把，现在一共有 **' + total + ' 把**，本周 12 组家庭每组都能分到一把。'],
+            citations: [
+              cite('craft-supplies', 'scissors', '备品清单'),
+              cite('craft-schedule', 'families', '已报名人数')
+            ],
+            suggestions: ['列一份开课前准备清单', '帮我写一句可复制的家长通知', '比较一下周六和周日']
+          };
+        }
+
+        return {
+          provenance: '对照了《本周手工课报名通知（草稿）》《手工课备品清单》与排期人数',
+          paragraphs: [
+            '报名通知草稿写着「**剪刀由现场统一准备**」，本周目前已报名 **12 组家庭**。',
+            '11 月 29 日盘点时有 9 把完好的儿童剪刀。' + (state.userNotes.extraScissors ? '算上你后来补的，现在有 ' + total + ' 把。' : '') + '按每组一把，还差 **' + (12 - total) + ' 把**。',
+            '如果你这两天已经补买，或者打算这次改请家长自带，直接告诉我一声，我可以顺手把通知文案也改好。'
+          ],
+          citations: [
+            cite('craft-supplies', 'scissors', '备品清单'),
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('craft-schedule', 'families', '已报名人数')
+          ],
+          suggestions: ['昨天已经补买了 4 把新剪刀', '这次改让家长自带剪刀', '加上剪刀提醒写一句家长通知', '看看备品清单原文']
+        };
+      }
+
+      function buildChangeOverviewReply() {
+        state.lastTopic = 'overview';
+        state.lastFormat = 'prose';
+        const libNoticeRev = getDocRev('lib-notice');
+        const libTodoRev = getDocRev('lib-todo');
+        const craftSchedRev = getDocRev('craft-schedule');
+
+        const bullets = [];
+        if (libTodoRev === 'cancelled') {
+          bullets.push('**图书馆还书**：两本书已在线续借到 12 月 19 日，原周六还书待办已取消，东馆闭馆不再影响行程。');
+        } else if (libNoticeRev === 'v2') {
+          bullets.push('**图书馆还书**：东馆周六仍闭馆，但 12 月 4 日补充公告新增 **周日 09:00–17:00 临时加开**，并免周六到期图书 2 天逾期费。');
+        } else {
+          bullets.push('**图书馆还书（可能扑空）**：12 月 5 日（周六）小桥图书馆东馆检修闭馆、还书箱停用，正好撞上你周六还《设计心理学》《系统之美》（当天到期）的待办。');
+        }
+
+        if (craftSchedRev === 'v2') {
+          bullets.push('**手工课排期**：12 月 4 日已更新——周六场地获批、彩纸已在门卫室签收，周日原预约仍保留，可最晚周五下午前取消其中一天。');
+        } else {
+          bullets.push('**手工课排期**：周日二楼活动室已确认；周六场地还在等回复，彩纸预计周五送达。');
+        }
+
+        if (!state.userNotes.noticeAddedDoor) {
+          bullets.push('**报名通知**里还可以补一句「从东门进，上二楼」。上次有三位家长走到了旧楼。');
+        }
+        const shortage = 12 - (9 + state.userNotes.extraScissors);
+        if (shortage > 0 && !state.userNotes.bringOwnScissors) {
+          bullets.push('按每组一把算，现场的儿童剪刀还差 ' + shortage + ' 把。');
+        }
+
+        return {
+          provenance: '核对了近期有更新的馆方公告、个人待办、排期备忘与活动草稿（已排除去年西馆旧游记）',
+          paragraphs: ['有几件事和你这周的安排直接相关：'],
+          bullets: bullets,
+          citations: [
+            cite('lib-notice', libNoticeRev === 'v2' ? 'sunday' : 'closed', libNoticeRev === 'v2' ? '12 月 4 日补充公告' : '12 月 3 日公告'),
+            cite('lib-todo', libTodoRev === 'cancelled' ? 'cancelled' : 'plan', libTodoRev === 'cancelled' ? '已取消待办' : '原定待办'),
+            cite('craft-schedule', 'schedule', craftSchedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期'),
+            ...(!state.userNotes.noticeAddedDoor ? [cite('craft-reviews', 'door', '上次的入口')] : []),
+            ...(shortage > 0 && !state.userNotes.bringOwnScissors ? [cite('craft-supplies', 'scissors', '备品清单')] : [])
+          ],
+          suggestions: ['以前怎么做的？通知草稿要注意什么？', '比较一下周六和周日', '查一下图书馆周六还能去西馆吗？', '查一下 6 次复盘的规律']
+        };
+      }
+
+      /* --- Additional Grounded Builders for New AI 洞察视角 --- */
+      function buildResourceAuditReply() {
+        state.lastTopic = 'craft-scissors';
+        state.lastFormat = 'prose';
+        const schedRev = getDocRev('craft-schedule');
+        const totalScissors = 9 + (state.userNotes.extraScissors || 0);
+        return {
+          provenance: '汇总了《手工课备品清单》与《本周手工课排期与物料》',
+          paragraphs: ['按目前 **12 组已报名家庭** 清点手头的场地与物料资源：'],
+          bullets: [
+            '**场地**：周日（12/6）二楼活动室已确认；' + (schedRev === 'v2' ? '周六（12/5）也已获批，最晚周五下午取消其一。' : '周六场地仍在等物业回复。'),
+            '**固体胶**：18 支，明显充足。',
+            '**彩色卡纸**：' + (schedRev === 'v2' ? '新一批已于 12 月 4 日 10:40 在门卫室签收，记得取回。' : '原余量较少，网购新一批预计周五（12/4）送达。'),
+            '**儿童安全剪刀**：' + (state.userNotes.bringOwnScissors ? '这次已决定请家长自带，发通知时可以写明。' : (totalScissors >= 12 ? '现有 ' + totalScissors + ' 把，够 12 组家庭。' : '能用的有 ' + totalScissors + ' 把，按每组一把算，还差 ' + (12 - totalScissors) + ' 把。'))
+          ],
+          citations: [
+            cite('craft-supplies', 'scissors', '备品盘点'),
+            cite('craft-supplies', 'glue', '固体胶与卡纸'),
+            cite('craft-schedule', 'schedule', schedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期')
+          ],
+          suggestions: ['昨天已经补买了 4 把新剪刀', '列一份开课前准备清单', '帮我写一句可复制的家长通知']
+        };
+      }
+
+      function buildBlindSpotsReply() {
+        state.lastTopic = 'overview';
+        state.lastFormat = 'prose';
+        const libTodoRev = getDocRev('lib-todo');
+        const libNoticeRev = getDocRev('lib-notice');
+        const totalScissors = 9 + (state.userNotes.extraScissors || 0);
+        const bullets = [];
+        if (libTodoRev !== 'cancelled') {
+          bullets.push(libNoticeRev === 'v2'
+            ? '**还书时间差**：原待办仍写着周六去东馆还书，但东馆周六闭馆，需要改去西馆或挪到周日加开窗口。'
+            : '**周六还书扑空隐患**：待办排在 12 月 5 日去东馆还两本当天到期的书，而 12 月 3 日公告东馆周六闭馆且还书箱停用。');
+        }
+        if (!state.userNotes.bringOwnScissors && totalScissors < 12) {
+          bullets.push('通知写着「剪刀由现场统一准备」。目前有 ' + totalScissors + ' 把能用，12 组家庭还差 ' + (12 - totalScissors) + ' 把。');
+        }
+        if (!state.userNotes.noticeAddedDoor) {
+          bullets.push('**入口指引再次漏写**：第 3 次复盘特意记过要写「从东门进，上二楼」，但这周的草稿仍只写了「社区中心二楼活动室」。');
+        }
+        if (!bullets.length) {
+          bullets.push('你刚才已经把主要冲突（续借/剪刀/东门入口）都处理过了，眼下资料里没有新的明显打架项，只剩确认周六还是周日开课。');
+        }
+        return {
+          provenance: '交叉核对了通知草稿、备品清单、活动复盘与图书馆公告',
+          paragraphs: ['把 8 份资料互相核对，挑出最容易顺手忽略的几处盲区：'],
+          bullets: bullets,
+          citations: [
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('craft-supplies', 'scissors', '备品清单'),
+            ...(!state.userNotes.noticeAddedDoor ? [cite('craft-reviews', 'door', '第 3 次复盘')] : []),
+            cite('lib-todo', libTodoRev === 'cancelled' ? 'cancelled' : 'plan', '还书安排'),
+            cite('lib-notice', libNoticeRev === 'v2' ? 'sunday' : 'closed', '馆方公告')
+          ],
+          suggestions: ['帮我写一句可复制的家长通知', '这次改让家长自带剪刀', '查一下小桥图书馆周六还书']
+        };
+      }
+
+      function buildControllableReply() {
+        state.lastTopic = 'craft-tradeoff';
+        state.lastFormat = 'split';
+        const schedRev = getDocRev('craft-schedule');
+        const libTodoRev = getDocRev('lib-todo');
+        const actionable = [
+          state.userNotes.noticeAddedDoor ? '通知草稿已补上东门提示，发群前复核时间即可。' : '现在就能把「从东门进，上二楼」补进报名通知草稿。',
+          '可以在签到前分好材料包。之前这样做的三堂课都准时开场。',
+          state.userNotes.bringOwnScissors ? '已决定请家长自带剪刀，把这句话写进通知就好。' : state.userNotes.extraScissors >= 3 ? '剪刀已够 12 组家庭，可以按组配好。' : '可以先补齐剪刀，或者在通知里请家长自带。',
+          libTodoRev === 'cancelled' ? '两本书已续借到 12 月 19 日，还书行程已落定。' : '还书可主动改去西馆服务台，或确认能否线上续借。'
+        ];
+        const external = [
+          schedRev === 'v2' ? '周六场地与彩纸物流现已落实；剩下需看 12 组家庭能否配合短窗口改期。' : '周六二楼活动室是否获批（待物业回复），以及彩纸物流能否周五按时送达。',
+          '小桥图书馆东馆 12 月 5 日因配电室检修闭馆，还书箱同步停用。'
+        ];
+        return {
+          provenance: '基于《本周手工课排期与物料》《通知草稿》《备品清单》与《周末开放调整》拆解',
+          paragraphs: ['把这周牵扯到的几件事拆成「现在就能动手」和「依赖外部条件」两边，先做可控的部分最省心：'],
+          block: {
+            type: 'split',
+            leftTitle: '现在就能自己定下来',
+            leftItems: actionable,
+            rightTitle: '受外部条件约束',
+            rightItems: external
+          },
+          citations: [
+            cite('craft-schedule', 'schedule', schedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期'),
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('lib-notice', getDocRev('lib-notice') === 'v2' ? 'sunday' : 'closed', '馆方公告')
+          ],
+          suggestions: ['列一份开课前准备清单', '帮我写一句可复制的家长通知', '比较一下周六和周日']
+        };
+      }
+
+      function buildHabitInertiaReply() {
+        state.lastTopic = 'craft-pattern';
+        state.lastFormat = 'prose';
+        return {
+          provenance: '对照了《手工课复盘合集（6 次完整记录）》与《本周手工课报名通知（草稿）》',
+          paragraphs: ['从 6 次完整复盘和本周草稿里，能看到两条反复起作用的「旧习惯」：'],
+          bullets: [
+            '**家长的认路惯性**：第 3 次换到二楼活动室时，三位家长顺着旧习惯直接走到了旧楼；如果这周草稿继续只写「二楼活动室」，很容易再次走错。',
+            '**现场分材料的准备惯性**：第 2、4、6 次都是等家长签到时才顺手发材料，结果三次全都晚开场 10–15 分钟；反过来，第 5 次哪怕临时换了两位义工，只要提前把材料包摆好，依然准点开场。'
+          ],
+          citations: [
+            cite('craft-reviews', 'door', '第 3 次复盘'),
+            cite('craft-reviews', 'materials', '6 次开场对照'),
+            cite('craft-notice-draft', 'location', '本周草稿')
+          ],
+          suggestions: ['把 6 次复盘的对照展开看看', '帮我写一句可复制的家长通知', '列一份开课前准备清单']
+        };
+      }
+
+      function buildSignalNoiseReply() {
+        state.lastTopic = 'overview';
+        state.lastFormat = 'split';
+        return {
+          provenance: '梳理了内置 8 份资料的时间、对象与完整度',
+          paragraphs: ['这 8 份内置资料并不是全都直接影响这周的安排，筛一遍边界会更清楚：'],
+          block: {
+            type: 'split',
+            leftTitle: '直接影响本周安排（核心信号）',
+            leftItems: [
+              getDocRev('lib-todo') === 'cancelled' ? '两本书已续借，周六闭馆已不影响原来的还书安排。' : '周末公告和还书计划都提到了东馆。周六闭馆正好赶上两本书到期。',
+              '《本周手工课排期与物料》与《报名通知草稿》：决定上课时间、入口提示与通知文案。',
+              '《手工课备品清单》与 6 次完整复盘：决定剪刀缺口与提前分材料的开场节奏。'
+            ],
+            rightTitle: '已识别并排除的无关/残缺信息',
+            rightItems: [
+              '《去年借书游记》（2025-11-18）：只记了去年在西馆借建筑画册、窗边安静，与今年 12 月还书无关。',
+              '手工课复盘中另有 2 次只记了签到人数、没记开场经过，不纳入规律推演，避免过度下结论。'
+            ]
+          },
+          citations: [
+            cite('lib-old-note', 'westOld', '去年旧游记'),
+            cite('craft-reviews', 'incomplete', '未纳入的 2 次记录'),
+            cite('lib-notice', getDocRev('lib-notice') === 'v2' ? 'sunday' : 'closed', '馆方公告')
+          ],
+          suggestions: ['看看《去年借书游记》原文', '那周六去东馆还书现在什么情况？', '比较一下手工课周六和周日']
+        };
+      }
+
+      function buildSmoothOpeningReply() {
+        state.lastTopic = 'craft-pattern';
+        state.lastFormat = 'prose';
+        return {
+          provenance: '借鉴了《手工课复盘合集》第 5 次例外记录与《手工课备品清单》',
+          paragraphs: [
+            '第 5 次手工课提供了一个很轻的思路：**当时临时换了两位义工，但因为材料包已经提前摆好，开场照样准点**。',
+            '把这条经验挪到本周的 12 组家庭，可以做成一个不依赖熟手的 3 步开场小流程：'
+          ],
+          bullets: [
+            '**签到前 20 分钟按组摆袋**：把卡纸和 18 支里的 12 支固体胶先按 12 组装袋摆到桌上，签到台只管核对人数。',
+            '**剪刀单独标清**：在装袋前先确认 12 把剪刀是否补齐（或改通知家长自带），免得开场后再找替换（那 3 把卡顿的提前收走）。',
+            '**门口与通知双提示**：通知写明「从东门进，上二楼」，减少开场前 5 分钟接电话指路。'
+          ],
+          citations: [
+            cite('craft-reviews', 'materials', '第 5 次复盘'),
+            cite('craft-supplies', 'scissors', '备品清单'),
+            cite('craft-reviews', 'door', '第 3 次复盘')
+          ],
+          suggestions: ['列一份开课前准备清单', '帮我写一句可复制的家长通知', '查一下剪刀够不够']
+        };
+      }
+
+      function buildWeekendFlowReply() {
+        state.lastTopic = 'overview';
+        state.lastFormat = 'comparison';
+        const libNoticeRev = getDocRev('lib-notice');
+        const libTodoRev = getDocRev('lib-todo');
+        const craftSchedRev = getDocRev('craft-schedule');
+
+        const satLib = libTodoRev === 'cancelled'
+          ? '已续借至 12/19，无需出行'
+          : '东馆闭馆且还书箱停用；若当天还需改去西馆服务台';
+        const sunLib = libTodoRev === 'cancelled'
+          ? '无需出行'
+          : libNoticeRev === 'v2'
+            ? '东馆 09:00–17:00 临时加开窗口，免 2 天逾期费'
+            : '12 月 3 日公告未提周日安排（可切到 12/4 补充公告查看）';
+
+        const satCraft = craftSchedRev === 'v2'
+          ? '场地与彩纸已齐（14:00–16:00），但改期窗口偏紧'
+          : '场地待回复、彩纸预计周五到，暂不建议改到周六';
+        const sunCraft = '14:00–16:00 二楼活动室已确认，与通知草稿一致';
+
+        return {
+          provenance: '把《周末开放调整》《周六还书计划》与《本周手工课排期与物料》排到同一时间线',
+          paragraphs: ['把还书和手工课这两件事放到本周末同一张表里看，可以少跑冤枉路：'],
+          block: {
+            type: 'comparison',
+            colSat: '周六 12 月 5 日',
+            colSun: '周日 12 月 6 日',
+            rows: [
+              { dim: '小桥图书馆', sat: satLib, sun: sunLib },
+              { dim: '社区手工课', sat: satCraft, sun: sunCraft }
+            ]
+          },
+          afterParagraphs: [
+            libTodoRev === 'cancelled'
+              ? '两本书续借之后，周六已经空出来，这周末只要把精力放在周日下午的手工课准备上即可。'
+              : libNoticeRev === 'v2'
+                ? '周日上午去东馆加开窗口还书、下午 14:00 办手工课，两天事情能顺手收在周日一天里。'
+                : '按目前公告，若不想逾期可以周六上午去西馆还书，手工课仍稳稳留在周日下午。'
+          ],
+          citations: [
+            cite('lib-notice', libNoticeRev === 'v2' ? 'sunday' : 'closed', libNoticeRev === 'v2' ? '12 月 4 日补充公告' : '12 月 3 日公告'),
+            cite('lib-todo', libTodoRev === 'cancelled' ? 'cancelled' : 'plan', libTodoRev === 'cancelled' ? '已取消待办' : '原定待办'),
+            cite('craft-schedule', 'schedule', craftSchedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期')
+          ],
+          suggestions: ['按 12 月 4 日补充公告再看一遍', '比较一下手工课周六和周日', '列一份开课前准备清单']
+        };
+      }
+
+      function resolveSourceRequest(text) {
+        if (/第\s*3\s*次|东门|旧楼/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'door', desc: '《手工课复盘合集》第 3 次复盘（东门与三位家长）' };
+        if (/第\s*4\s*次|临时改周六/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'reschedule', desc: '《手工课复盘合集》第 4 次复盘' };
+        if (/复盘|6\s*次|六次|开场|分材料/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'materials', desc: '《手工课复盘合集》开场情况' };
+        if (/补充公告/.test(text)) return { docId: 'lib-notice', rev: 'v2', passageId: 'sunday', desc: '《周末开放调整》12 月 4 日补充公告' };
+        if (/图书馆|公告|东馆|西馆|开放调整/.test(text)) {
+          const r = getDocRev('lib-notice');
+          return { docId: 'lib-notice', rev: r, passageId: r === 'v2' ? 'sunday' : 'closed', desc: '《周末开放调整》' };
+        }
+        if (/续借/.test(text)) return { docId: 'lib-renew', rev: 'v1', passageId: 'renewed', desc: '《12 月借阅处理记录》' };
+        if (/待办|还书计划/.test(text)) {
+          const r = getDocRev('lib-todo');
+          return { docId: 'lib-todo', rev: r, passageId: r === 'cancelled' ? 'cancelled' : 'plan', desc: '《周六还书计划》' };
+        }
+        if (/游记/.test(text)) return { docId: 'lib-old-note', rev: 'v1', passageId: 'westOld', desc: '《去年借书游记》' };
+        if (/排期|物料|场地|彩纸/.test(text)) {
+          const r = getDocRev('craft-schedule');
+          return { docId: 'craft-schedule', rev: r, passageId: 'schedule', desc: '《本周手工课排期与物料》' };
+        }
+        if (/通知|草稿/.test(text)) return { docId: 'craft-notice-draft', rev: 'v1', passageId: 'location', desc: '《本周手工课报名通知（草稿）》' };
+        if (/备品|剪刀|固体胶/.test(text)) return { docId: 'craft-supplies', rev: 'v1', passageId: 'scissors', desc: '《手工课备品清单》' };
+
+        if (state.lastTopic === 'craft-door') return { docId: 'craft-reviews', rev: 'v1', passageId: 'door', desc: '《手工课复盘合集》第 3 次复盘' };
+        if (state.lastTopic === 'craft-tradeoff') return { docId: 'craft-schedule', rev: getDocRev('craft-schedule'), passageId: 'schedule', desc: '《本周手工课排期与物料》' };
+        if (state.lastTopic === 'craft-pattern') return { docId: 'craft-reviews', rev: 'v1', passageId: 'materials', desc: '《手工课复盘合集》开场情况' };
+        if (state.lastTopic === 'craft-scissors') return { docId: 'craft-supplies', rev: 'v1', passageId: 'scissors', desc: '《手工课备品清单》' };
+        if (state.lastTopic === 'lib') {
+          const r = getDocRev('lib-notice');
+          return { docId: 'lib-notice', rev: r, passageId: r === 'v2' ? 'sunday' : 'closed', desc: '《周末开放调整》' };
+        }
+        return null;
+      }
+
+      function generateReply(rawText, forcedPerspective) {
+        const text = (rawText || '').trim();
+        if (/^(?:好[的啊]?|行|明白了|知道了|收到|谢谢[你啦]?|先这样[吧啦]?|就先聊到这[里儿]?|回头再聊)[。！!\s]*$/u.test(text)) {
+          return { paragraphs: ['好，随时回来接着聊。'] };
+        }
+
+        // 0. Direct finding capsule & AI 洞察视角 starts
+        if (forcedPerspective === 'lib-overview') return buildLibraryReply('overview');
+        if (forcedPerspective === 'craft-scissors') return buildScissorsReply('overview');
+        if (forcedPerspective === 'default-insight') return buildChangeOverviewReply();
+        if (forcedPerspective === 'weekly-review') return buildPatternReply('full');
+        if (forcedPerspective === 'past-lessons') return buildDoorExperienceReply();
+        if (forcedPerspective === 'resource-audit') return buildResourceAuditReply();
+        if (forcedPerspective === 'sat-vs-sun') return buildSatSunComparisonReply();
+        if (forcedPerspective === 'library-options') return buildLibraryReply('comparison');
+        if (forcedPerspective === 'preclass-checklist') return buildChecklistReply();
+        if (forcedPerspective === 'blind-spots') return buildBlindSpotsReply();
+        if (forcedPerspective === 'controllable') return buildControllableReply();
+        if (forcedPerspective === 'habit-inertia') return buildHabitInertiaReply();
+        if (forcedPerspective === 'signal-noise') return buildSignalNoiseReply();
+        if (forcedPerspective === 'draft-rewrite') return buildParentNoticeDraftReply();
+        if (forcedPerspective === 'smooth-opening') return buildSmoothOpeningReply();
+        if (forcedPerspective === 'weekend-flow') return buildWeekendFlowReply();
+
+        // 1. Explicit delegation cancellation / creation
+        const cancellation = cancelDelegation(text);
+        if (cancellation) return { paragraphs: [cancellation] };
+
+        if (isExplicitDelegation(text)) {
+          const existing = state.delegations.find(function (d) { return d.raw === text; });
+          const delId = existing ? existing.id : nextId('del');
+          if (!existing) {
+            state.delegations.push({ id: delId, label: text, raw: text, time: nowLabel() });
+          }
+          return {
+            paragraphs: [existing ? '这件事已经记下了。' : '记下了。这份离线示例只在这里保存你的交代，不会在后台静默订阅其他事项。'],
+            block: { type: 'delegation', delegationId: delId, label: text }
+          };
+        }
+
+        if (/必须.*(?:留意|关注|按.*流程)|非得.*留意|要不要.*留意|如果.*(?:留意|提醒我).*(?:怎样|如何|怎么样)/u.test(text)) {
+          return { paragraphs: ['看完就可以走，也可以随时换题接着聊。只有你明确交代以后要提醒，我才会把这件事记下来。'] };
+        }
+
+        // 2. Explicit request to open original source text
+        if (/(?:看看|打开|查看|给我看|展示|调出).*(?:原文|原句|出处|草稿|公告|清单|复盘记录)|^(?:看|查)?原文/.test(text)) {
+          const target = resolveSourceRequest(text);
+          if (target) {
+            state.openSource = { docId: target.docId, rev: target.rev, passageId: target.passageId };
+            return {
+              provenance: '已为你展开 ' + target.desc + ' 并标出对应原句',
+              paragraphs: ['已经在下方展开 **' + target.desc + '**，相关支持句子用蓝底标出来了。看完可以点右上角关闭或按 Esc 收起。'],
+              citations: [cite(target.docId, target.passageId, '再次定位原句', target.rev)],
+              suggestions: ['比较一下周六和周日', '帮我写一句可复制的家长通知', '查一下 6 次复盘的规律', '查一下小桥图书馆周六还书']
+            };
+          }
+        }
+
+        // 3. Explicit corpus version switch via chat
+        if (/按\s*12\s*月\s*4\s*日.*(?:补充公告|公告)|切到.*补充公告/.test(text)) {
+          state.corpusRevs['lib-notice'] = 'v2';
+          return buildLibraryReply('sunday');
+        }
+        if (/按\s*12\s*月\s*4\s*日.*(?:排期|更新)|切到.*12\s*月\s*4\s*日/.test(text)) {
+          state.corpusRevs['craft-schedule'] = 'v2';
+          return buildSatSunComparisonReply({ previewRev: 'v2' });
+        }
+
+        // 4. Explicit factual updates from user
+        if (isExplicitFactUpdate(text)) {
+          if (/(?:已(?:经)?|刚刚?|办好)(?:在)?(?:网上|在线上|线上|在线)?(?:成功)?续借|续借(?:好了|成功了|办好了)/.test(text)) {
+            state.corpusRevs['lib-todo'] = 'cancelled';
+            return buildLibraryReply('overview');
+          }
+          if (/场地.{0,6}(?:批了|获批|通过了|已批|确认了)/.test(text) && /彩纸.{0,7}(?:签收了|到了|已签收)/.test(text)) {
+            state.corpusRevs['craft-schedule'] = 'v2';
+            return buildSatSunComparisonReply({ previewRev: 'v2' });
+          }
+          const bought = text.match(/(?:补买了|新买了|买到了|买了)\s*(\d{1,2})\s*把(?:新)?剪刀/);
+          if (bought && Number(bought[1]) > 0) {
+            state.userNotes.extraScissors = (state.userNotes.extraScissors || 0) + Number(bought[1]);
+            return buildScissorsReply('overview');
+          }
+          if (/(?:改让|改由|决定让|让)家长自带.*剪刀|剪刀.*家长自带/.test(text)) {
+            state.userNotes.bringOwnScissors = true;
+            return buildScissorsReply('overview');
+          }
+          if (/(?:已经|刚)?(?:加上|补上|加了|补了|写好).*(?:东门|入口)/.test(text)) {
+            state.userNotes.noticeAddedDoor = true;
+            state.lastTopic = 'craft-door';
+            return {
+              provenance: '已记下你对《本周手工课报名通知（草稿）》的补充',
+              paragraphs: ['好，记下你已经在草稿里补上东门提示了。之后拟通知或列清单时都会按已补好处理。'],
+              citations: [cite('craft-notice-draft', 'location', '通知草稿')],
+              suggestions: ['比较一下周六和周日', '查一下剪刀够不够', '列一份开课前准备清单']
+            };
+          }
+        }
+
+        // 5. Free-text matching for the extended perspective lenses
+        if (/盲区|冲突|互相打架|漏掉.*隐患/.test(text)) return buildBlindSpotsReply();
+        if (/可控|能控制|外部条件|自己能先/.test(text)) return buildControllableReply();
+        if (/惯性|旧习惯|老习惯/.test(text)) return buildHabitInertiaReply();
+        if (/去噪|无关|排除.*资料|哪.*有关/.test(text)) return buildSignalNoiseReply();
+        if (/资源盘点|盘点.*(?:备品|资源)/.test(text)) return buildResourceAuditReply();
+        if (/省心.*开场|不靠熟手/.test(text)) return buildSmoothOpeningReply();
+        if (/顺手串联|同一张时间线|少跑.*冤枉路/.test(text)) return buildWeekendFlowReply();
+
+        // 6. Core topic routing (identical to insight-home.html)
+        const libraryNamed = /图书馆|东馆|西馆|还书|借书|借阅|续借|闭馆|馆方|两本书|补充公告|周日加开|设计心理学|系统之美|借书游记/.test(text);
+        const craftNamed = /手工课|开课|报名|家长|剪刀|备品|复盘|义工|分材料|场地|彩纸|活动室|排期/.test(text);
+        const bare = text.replace(/[，。！？、,\s?！]/g, '');
+        const justFormat = /^(?:那|请|帮我|能不能|可以|把它|把这两天|再)*(?:(?:用|列成|做成|换成|改成|整理成|给我)?(?:一张|个)?(?:表格?|要点)(?:展示|对比|看看|看)?|换个方式|换一种展示)(?:吧|吗|呢)?$/.test(bare);
+        const relativeDays = /^(?:那|我们|现在|这周|再|可以|请|帮我|把|比较一下|比较|对比一下|对比)*(?:改到|改成|提前到|选|去)?(?:周六|周日)(?:(?:和|还是|与|或|跟|、)?(?:周六|周日))?(?:比较一下|怎么选|哪个好|哪个合适|合适|行|可以|开|开门|开放|怎么样|呢|吗|吧|啊|呀)*$/.test(bare);
+        const libraryContext = libraryNamed || (state.lastTopic === 'lib' && !craftNamed);
+        const bothDays = /周六.*周日|周日.*周六/.test(text);
+
+        if (libraryContext) {
+          if ((justFormat && !/要点/.test(bare)) || (bothDays && (libraryNamed || relativeDays))) return buildLibraryReply('comparison');
+          if (justFormat) {
+            const answer = buildLibraryReply('comparison');
+            return {
+              bullets: [
+                '周六东馆闭馆，可以去西馆服务台还书。',
+                getDocRev('lib-notice') === 'v2' ? '周日东馆加开 09:00–17:00 的窗口，早 9 点起还书箱也能用。' : '这份公告没写周日的开放安排。'
+              ],
+              citations: answer.citations,
+              suggestions: answer.suggestions
+            };
+          }
+          if (/游记/.test(text)) return buildLibraryReply('old-note');
+          if (/续借/.test(text)) return buildLibraryReply('renew-question');
+          if (/西馆/.test(text)) return buildLibraryReply(/周日/.test(text) ? 'west-sunday' : 'west');
+          if (/加开|补充公告/.test(text) || (/周日/.test(text) && (libraryNamed || relativeDays))) return buildLibraryReply('sunday');
+          if (/开吗|开门|开放|开不开|几点开|闭馆/.test(text) || (relativeDays && /周六/.test(text))) return buildLibraryReply('hours');
+          if (/还书|两本书|到期|逾期|设计心理学|系统之美/.test(text) || /^(?:那|现在|我)*(?:怎么办|该怎么办|怎么还|东馆呢|西馆呢)$/.test(bare)) return buildLibraryReply('overview');
+        }
+
+        const wantsDraft = /(?:家长|报名|群).{0,4}通知.*(?:写|给|拟|生成|改|复制|一句|一段|一版|发|怎么写)|(?:写|给|拟|生成|来|改).*(?:家长|报名|家长群).*?(?:通知|文案)|(?:写|拟|给).*?(?:报名通知|家长通知)|可复制.*(?:家长|报名|群)/.test(text);
+        const wantsDraftRefine = state.lastTopic === 'craft-door' &&
+          /^(?:那|请|帮我|替我|给我|再|可以|把它|把这句|把这句话)*(?:写(?:成)?一句(?:话)?|来一句|给一句|拟一句|更短|精简|短一点|改成更短的一句话|加上剪刀(?:提醒)?(?:再写一版)?|把剪刀.*写.*|按周六(?:写|拟)(?:一版)?|改成周六的通知|再写一版|能复制的)(?:(?:发)?给家长(?:看|的话|的)?|的通知|的报名通知|吗|吧|呢)*$/.test(bare);
+
+        if (wantsDraft || wantsDraftRefine) {
+          return buildParentNoticeDraftReply({
+            short: /更短|精简|短一点|一句/.test(text) && !/周六|周日/.test(text),
+            includeScissors: /剪刀/.test(text) || state.userNotes.bringOwnScissors,
+            requestBringOwn: /自带.{0,4}剪刀/.test(text),
+            saturday: /周六/.test(text)
+          });
+        }
+
+        if (justFormat && state.lastTopic) {
+          if (state.lastTopic === 'craft-tradeoff' && /要点|文字/.test(text)) {
+            const isV2 = getDocRev('craft-schedule') === 'v2';
+            return {
+              provenance: '将周六与周日对照改写为简明要点',
+              paragraphs: ['换回要点形式，核心差异三条：'],
+              bullets: [
+                isV2 ? '**场地与彩纸**：周六场地已批、彩纸已在门卫室签收，周日预约仍保留。' : '**场地与彩纸**：周日活动室已订好；周六场地还在等回复，彩纸预计周五到。',
+                '**家长通知窗口**：临时改到周六只剩 1–2 天，窗口偏紧。',
+                '**历史复盘**：第 4 次提前两天改周六时，14 组家庭里有 4 组没来成，当时记着改周六最好周四晚前敲定。'
+              ],
+              citations: [
+                cite('craft-schedule', 'schedule', isV2 ? '12 月 4 日更新' : '12 月 2 日排期'),
+                cite('craft-reviews', 'reschedule', '第 4 次复盘')
+              ],
+              suggestions: ['帮我写一句可复制的家长通知', '查一下 6 次复盘的规律', '列一份开课前准备清单']
+            };
+          }
+          if (state.lastTopic === 'craft-door' || state.lastTopic === 'craft-scissors') {
+            return buildChecklistReply();
+          }
+        }
+
+        const priorCraft = (state.lastTopic || '').startsWith('craft-');
+        if (!libraryNamed && ((craftNamed && /对比|比较|怎么选|改到周六|提前到周六|周六.*周日|周日.*周六|稳不稳/.test(text)) ||
+            (relativeDays && (priorCraft || bothDays)))) {
+          const isHypoV2 = /如果|假如|假设|要是/.test(text) && /场地/.test(text) && /彩纸/.test(text);
+          return buildSatSunComparisonReply({
+            hypothetical: isHypoV2,
+            previewRev: isHypoV2 ? 'v2' : undefined
+          });
+        }
+        if (/如果|假如|假设|要是/.test(text) && /场地.*(?:批|确认)/.test(text) && /彩纸.*(?:到|签收)/.test(text)) {
+          return buildSatSunComparisonReply({ hypothetical: true, previewRev: 'v2' });
+        }
+
+        if ((craftNamed || (priorCraft && /^(?:那|请|再|帮我|列|给我|一份|个)*(?:清单|checklist|还要准备什么|整理成待办|核对项)$/.test(bare))) && /清单|checklist|开课前.*准备|还要准备什么|整理成待办|核对项/.test(text)) {
+          return buildChecklistReply();
+        }
+
+        if (/(?:一句话总结|用一句话|太长了|精简一下)/.test(text) && state.lastTopic) {
+          if (state.lastTopic === 'craft-tradeoff') {
+            return {
+              paragraphs: [
+                getDocRev('craft-schedule') === 'v2'
+                  ? '一句话：周六场地和彩纸都齐了，但临时改期只剩一天，想稳妥就留周日，想改周六先问家长。'
+                  : '一句话：周日活动室已订好，周六场地和彩纸还没落定，先按周日走最稳。'
+              ],
+              citations: [cite('craft-schedule', 'schedule', '排期记录')],
+              suggestions: ['帮我写一句可复制的家长通知', '查一下 6 次复盘的规律', '查一下小桥图书馆周六还书']
+            };
+          }
+          if (state.lastTopic === 'craft-pattern') {
+            return {
+              paragraphs: ['一句话：有完整记录的 6 次课里，提前分好材料的 3 次全准时，签到时才分材料的 3 次全晚 10–15 分钟。'],
+              citations: [cite('craft-reviews', 'materials', '开场情况')],
+              suggestions: ['列一份开课前准备清单', '比较一下周六和周日', '查一下小桥图书馆周六还书']
+            };
+          }
+          if (state.lastTopic === 'lib') {
+            return {
+              paragraphs: [
+                getDocRev('lib-todo') === 'cancelled'
+                  ? '一句话：两本书已续借到 12 月 19 日，周六不用跑东馆了。'
+                  : getDocRev('lib-notice') === 'v2'
+                    ? '一句话：东馆周六闭馆，但周日 09:00–17:00 加开且免 2 天逾期费。'
+                    : '一句话：东馆周六闭馆且还书箱停用，当天到期的两本书得改期或去西馆还。'
+              ],
+              citations: [cite('lib-notice', getDocRev('lib-notice') === 'v2' ? 'sunday' : 'closed', '馆方公告')],
+              suggestions: ['比较一下手工课周六和周日', '以前怎么做的？通知草稿有什么要补的？']
+            };
+          }
+        }
+
+        if (/以前怎么做|第\s*3\s*次|东门|旧楼|走错|报名通知.*(?:漏|补|注意|坑)|通知草稿.*(?:漏|补|注意)/.test(text)) {
+          return buildDoorExperienceReply();
+        }
+
+        if (craftNamed || state.lastTopic === 'craft-pattern' || /^(?:有没有规律|上次为什么晚开场)$/.test(bare)) {
+          if (/最近两次|最后两次/.test(text)) return buildPatternReply('lastTwo');
+          if (/义工|第\s*5\s*次|例外/.test(text)) return buildPatternReply('volunteer');
+          if (/没算|另外两|记录不全|哪两次/.test(text)) return buildPatternReply('incomplete');
+          if (/6\s*次|六次|规律|晚开场|准时|迟到|分材料|复盘/.test(text)) return buildPatternReply('full');
+        }
+
+        if (/固体胶/.test(text)) return buildScissorsReply('glue');
+        if (/剪刀|备品|卡纸/.test(text)) return buildScissorsReply('overview');
+        if (/有什么变化|最近.*(?:变化|更新|发现|安排|记录)|发生了什么/.test(text)) return buildChangeOverviewReply();
+
+        // Honest boundary when query is outside the 8 built-in offline sample documents
+        state.lastTopic = '';
+        state.lastFormat = '';
+        return {
+          paragraphs: ['这句在当前离线示例里还答不了。本页内置的 8 份资料覆盖「社区手工课筹备」与「小桥图书馆周末安排」，你可以直接围绕这两件事继续问，或点右上角「示例资料」看全文。'],
+          suggestions: ['查一下周六东馆闭馆', '比较一下手工课周六和周日', '查一下 6 次复盘的规律']
+        };
+      }
+
+      /* =======================================================================
+         UNIFIED CONTINUOUS CONVERSATION ACTION
+         ======================================================================= */
+      function sendUserTurn(rawText, forcedPerspective) {
+        const text = (rawText || '').trim();
+        if (!text) return;
+
+        state.view = 'thread';
+        if (!state.lensQuestion) state.draftHome = '';
+        state.lensQuestion = null;
+        state.draftThread = '';
+        state.openSource = null;
+
+        state.messages.push({
+          id: nextId('u'),
+          role: 'user',
+          text: text,
+          time: nowLabel()
+        });
+
+        const reply = generateReply(text, forcedPerspective);
+        state.messages.push(Object.assign({
+          id: nextId('a'),
+          role: 'assistant',
+          time: nowLabel()
+        }, reply));
+
+        announce('Axis 已回复');
+        render();
+
+        const targetEl = state.openSource
+          ? document.getElementById('source-sheet')
+          : (document.getElementById('chat-stream') && document.getElementById('chat-stream').lastElementChild);
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        const threadInput = document.getElementById('thread-input');
+        if (threadInput && !state.openSource) threadInput.focus({ preventScroll: true });
+      }
+
+      function setLayout(nextLayout, syncHash) {
+        if (nextLayout !== 'a' && nextLayout !== 'b' && nextLayout !== 'c') return;
+        state.layout = nextLayout;
+        state.view = 'home';
+        state.openSource = null;
+        if (syncHash !== false) {
+          try {
+            if (window.location.hash !== '#' + nextLayout) {
+              history.replaceState(null, '', '#' + nextLayout);
+            }
+          } catch (_) {
+            window.location.hash = '#' + nextLayout;
+          }
+        }
+        const meta = getLayoutMeta(nextLayout);
+        announce('已切换至版式 ' + meta.code + '：' + meta.name);
+        render();
+      }
+
+      /* =======================================================================
+         SHARED RENDER HELPERS (Top Switcher, Scope Drawer, Source Sheet, Thread)
+         ======================================================================= */
+      function renderSwitcherBar() {
+        const pillsHtml = LAYOUTS.map(function (l) {
+          const isAct = state.layout === l.id;
+          return (
+            '<a href="#' + l.id + '" class="layout-pill ' + (isAct ? 'is-active' : '') + '"' +
+            ' data-action="switch-layout" data-layout="' + l.id + '"' +
+            (isAct ? ' aria-current="page"' : '') + '>' +
+            '  <span class="layout-code">' + l.code + '</span>' +
+            '  <span class="layout-name-full">' + esc(l.name) + '</span>' +
+            '  <span class="layout-name-short">' + esc(l.shortName) + '</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        return (
+          '<nav class="switcher-shell" aria-label="洞察首页版式切换">' +
+          '  <div class="switcher-left">' +
+          '    <span class="switcher-caption">首页版式</span>' +
+          '    <div class="layout-pills">' + pillsHtml + '</div>' +
+          '  </div>' +
+          '  <div class="switcher-right">' +
+          '    <span class="demo-tag" title="离线交互示例，使用内置 8 份资料，无外部联网"><span class="demo-dot" aria-hidden="true"></span>离线示例</span>' +
+          '    <button type="button" class="btn btn-sm" data-action="toggle-scope">' + (state.showScope ? '收起资料' : '示例资料 (8)') + '</button>' +
+          '    <button type="button" class="btn btn-sm" data-action="reset-demo">重新体验</button>' +
+          '  </div>' +
+          '</nav>'
+        );
+      }
+
+      function renderCiteChip(ref) {
+        const doc = SOURCES[ref.docId];
+        if (!doc) return '';
+        const revObj = doc.revisions[ref.rev] || Object.values(doc.revisions)[0];
+        const sub = ref.subLabel || revObj.date;
+        return (
+          '<button type="button" class="cite-chip" data-action="open-source" data-doc="' +
+          esc(ref.docId) + '" data-rev="' + esc(ref.rev) + '" data-passage="' + esc(ref.passageId || '') + '">' +
+          '<span>' + esc(doc.title) + '</span>' +
+          '<span class="cite-chip-sub">' + esc(sub) + '</span>' +
+          '</button>'
+        );
+      }
+
+      function renderScopeDrawer() {
+        if (!state.showScope) return '';
+        const itemsHtml = Object.keys(SOURCES).map(function (docId) {
+          const doc = SOURCES[docId];
+          const revKeys = Object.keys(doc.revisions);
+          const activeRev = getDocRev(docId);
+          const revObj = doc.revisions[activeRev] || Object.values(doc.revisions)[0];
+          const firstPassage = revObj.passages ? Object.keys(revObj.passages)[0] : '';
+
+          const revSwitcher = revKeys.length > 1
+            ? '<div class="scope-rev-row">' +
+              revKeys.map(function (rk) {
+                const r = doc.revisions[rk];
+                const isAct = rk === activeRev;
+                return (
+                  '<button type="button" class="rev-pill ' + (isAct ? 'is-active' : '') +
+                  '" data-action="set-corpus-rev" data-doc="' + esc(docId) +
+                  '" data-rev="' + esc(rk) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+                  esc(r.label) + '</button>'
+                );
+              }).join('') +
+              '</div>'
+            : '';
+
+          return (
+            '<div class="scope-item">' +
+            '  <button type="button" class="scope-doc-open" data-action="open-source" data-doc="' +
+            esc(docId) + '" data-rev="' + esc(activeRev) + '" data-passage="' + esc(firstPassage) + '">' +
+            '    <span class="scope-doc-name">' + esc(doc.title) + '</span>' +
+            '    <span class="scope-doc-meta">' + esc(doc.channel) + ' · ' + esc(revObj.date) + '</span>' +
+            '  </button>' +
+               revSwitcher +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="paper scope-drawer" aria-label="离线示例资料范围">' +
+          '  <div class="scope-head">' +
+          '    <div>' +
+          '      <div class="scope-title">三版共用的 8 份内置示例资料</div>' +
+          '      <div class="scope-desc">点任意资料看原文；切换双版本资料后，中间的发现胶囊和后续助手回答都会同步更新。</div>' +
+          '    </div>' +
+          '    <button type="button" class="btn btn-sm btn-ghost" data-action="toggle-scope">收起</button>' +
+          '  </div>' +
+          '  <div class="scope-grid">' + itemsHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderSourceSheet() {
+        if (!state.openSource) return '';
+        const doc = SOURCES[state.openSource.docId];
+        if (!doc) return '';
+        const revKeys = Object.keys(doc.revisions);
+        const curKey = doc.revisions[state.openSource.rev] ? state.openSource.rev : getDocRev(doc.id);
+        const revObj = doc.revisions[curKey];
+
+        const passageText = getPassageText(doc.id, curKey, state.openSource.passageId);
+        const escapedBody = esc(revObj.body);
+        const escapedQuote = esc(passageText);
+        const bodyHtml = escapedQuote && escapedBody.indexOf(escapedQuote) !== -1
+          ? escapedBody.replace(escapedQuote, '<mark class="source-mark">' + escapedQuote + '</mark>')
+          : escapedBody;
+
+        const switcherHtml = revKeys.length > 1
+          ? revKeys.map(function (rk) {
+              const r = doc.revisions[rk];
+              const cls = rk === curKey ? 'btn-accent' : '';
+              return (
+                '<button type="button" class="btn btn-sm ' + cls +
+                '" data-action="switch-source-rev" data-doc="' + esc(doc.id) +
+                '" data-rev="' + esc(rk) + '">' + esc(r.label) + '</button>'
+              );
+            }).join('')
+          : '';
+
+        return (
+          '<section class="source-sheet" id="source-sheet" aria-label="原文查看">' +
+          '  <div class="source-sheet-head">' +
+          '    <div class="source-sheet-title">' +
+          '      <span>' + esc(doc.title) + '</span>' +
+          '      <span class="badge badge-neutral">' + esc(revObj.status) + '</span>' +
+          '    </div>' +
+          '    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                 switcherHtml +
+          '      <button type="button" class="btn btn-sm" data-action="close-source">关闭</button>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="source-sheet-body">' +
+          '    <div class="source-sheet-meta">' +
+          '      <span>来源：' + esc(doc.channel) + '</span>' +
+          '      <span>更新时间：' + esc(revObj.updatedAt) + '</span>' +
+          '    </div>' +
+          '    <pre class="source-text">' + bodyHtml + '</pre>' +
+          '  </div>' +
+          '</section>'
+        );
+      }
+
+      /* =======================================================================
+         HOME UPPER SPINE (1. Direct Composer + 2. Floating Concrete Capsules)
+         ======================================================================= */
+      function renderUpperSpine() {
+        const capsules = getFindingCapsules(state.corpusRevs, state.userNotes);
+        const lastUserMsg = state.messages.slice().reverse().find(function (m) { return m.role === 'user'; });
+
+        const resumeHtml = state.messages.length
+          ? '<div class="resume-strip">' +
+            '  <div class="resume-strip-text">' +
+            '    <span class="resume-strip-preview">' + esc(lastUserMsg ? lastUserMsg.text : '') + '</span>' +
+            '  </div>' +
+            '  <button type="button" class="btn btn-sm btn-accent" data-action="resume-thread">继续这段对话</button>' +
+            '</div>'
+          : '';
+
+        const capsulesHtml = capsules.map(function (c) {
+          return (
+            '<button type="button" class="finding-capsule" data-action="open-finding" data-id="' + esc(c.id) + '" title="' + esc(c.prompt) + '">' +
+            '  <span class="capsule-pip ' + esc(c.pip) + '" aria-hidden="true"></span>' +
+            '  <span>' + esc(c.label) + '</span>' +
+            '  <span class="capsule-tag">' + esc(c.sub) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<section class="composer-section" aria-label="直接向 Axis 助手提问">' +
+          '  <div class="composer-meta-row">' +
+          '    <div class="brand-inline">' +
+          '      <span class="brand-mark" aria-hidden="true">A</span>' +
+          '      <h1 class="brand-title">Axis 洞察</h1>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="ask-card">' +
+          '    <form class="ask-form" data-form="ask-home">' +
+          '      <textarea id="home-input" class="ask-textarea" rows="1" aria-label="接着聊，或者问点别的" placeholder="接着聊，或者问点别的…">' + esc(state.lensQuestion?.text ?? state.draftHome) + '</textarea>' +
+          '      <button type="submit" class="btn btn-sm btn-primary">发送</button>' +
+          '    </form>' +
+          '  </div>' +
+             resumeHtml +
+          '</section>' +
+
+          '<section class="findings-zone" aria-label="已从资料中发现的具体事情">' +
+          '  <div class="zone-kicker">' +
+          '    <span class="zone-kicker-title">最近的发现</span><button class="btn btn-sm" data-action="all-findings">查看全部 (' + capsules.length + ')</button>' +
+          '  </div>' +
+          '  <div class="capsule-cloud">' + capsulesHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      /* =======================================================================
+         LAYOUT A: 分类卡片图鉴 (Tabs + Pastel-Tinted 3-Col Cards)
+         ======================================================================= */
+      function renderPerspectivesLayoutA() {
+        const tabsHtml = CATEGORIES.map(function (c) {
+          const isAct = state.catA === c.key;
+          return (
+            '<button type="button" role="tab" class="a-tab ' + (isAct ? 'is-active' : '') + '"' +
+            ' aria-selected="' + (isAct ? 'true' : 'false') + '"' +
+            ' data-action="set-cat-a" data-cat="' + esc(c.key) + '">' +
+            esc(c.label) +
+            '</button>'
+          );
+        }).join('');
+
+        const items = filterPerspectivesByCat(state.catA);
+        const cardsHtml = items.map(function (p) {
+          const isPeeking = state.peekIdA === p.id;
+          const docTitles = p.docIds.map(function (id) { return SOURCES[id] ? SOURCES[id].title : ''; }).filter(Boolean).join(' · ');
+          return (
+            '<article class="a-card cat-' + esc(p.category) + '">' +
+            '  <div class="a-card-top">' +
+            '    <span class="a-card-icon">' + (ICONS[p.icon] || ICONS.layers) + '</span>' +
+            '    <div class="a-card-tools">' +
+            '      <button type="button" class="a-more-btn" data-action="toggle-peek-a" data-id="' + esc(p.id) + '"' +
+            '        aria-expanded="' + (isPeeking ? 'true' : 'false') + '" title="查看对照资料">' + ICONS.dots + '</button>' +
+            '    </div>' +
+            '  </div>' +
+            '  <button type="button" class="a-card-main" data-action="start-perspective" data-id="' + esc(p.id) + '">' +
+            '    <span class="a-card-title">' + esc(p.name) + '</span>' +
+            '    <span class="a-card-desc">' + esc(p.desc) + '</span>' +
+            '  </button>' +
+               (isPeeking
+                 ? '<div class="a-card-peek"><span>对照资料：</span><span class="a-card-peek-docs">' + esc(docTitles) + '</span></div>'
+                 : '') +
+            '</article>'
+          );
+        }).join('');
+
+        return (
+          '<section class="perspectives-section" aria-label="AI 洞察视角 · 分类卡片图鉴">' +
+          '  <div class="persp-head-row">' +
+          '    <h2 class="persp-heading">AI 洞察视角</h2>' +
+          '  </div>' +
+          '  <div class="a-tabs" role="tablist" aria-label="洞察视角分类">' + tabsHtml + '</div>' +
+          '  <div class="a-grid" role="tabpanel">' + cardsHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      /* =======================================================================
+         LAYOUT B: 分组阅读目录 (Editorial Grouped Directory & Index)
+         ======================================================================= */
+      function renderPerspectivesLayoutB() {
+        const filterDefs = [
+          { key: 'all', label: '全部目录', count: AI_PERSPECTIVES.length },
+          { key: 'featured', label: '精选', count: filterPerspectivesByCat('featured').length },
+          { key: 'review', label: '回顾', count: filterPerspectivesByCat('review').length },
+          { key: 'decision', label: '决策', count: filterPerspectivesByCat('decision').length },
+          { key: 'awareness', label: '觉察', count: filterPerspectivesByCat('awareness').length },
+          { key: 'inspiration', label: '灵感', count: filterPerspectivesByCat('inspiration').length }
+        ];
+
+        const filtersHtml = filterDefs.map(function (f) {
+          const isAct = state.catB === f.key;
+          return (
+            '<button type="button" class="b-pill ' + (isAct ? 'is-active' : '') + '"' +
+            ' aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
+            ' data-action="set-cat-b" data-cat="' + esc(f.key) + '">' +
+            '  <span>' + esc(f.label) + '</span>' +
+            '  <span class="b-pill-count">' + f.count + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const chapterCats = CATEGORIES.filter(function (c) { return c.key !== 'featured'; });
+        let visibleChapters = chapterCats;
+        if (state.catB !== 'all' && state.catB !== 'featured') {
+          visibleChapters = chapterCats.filter(function (c) { return c.key === state.catB; });
+        }
+
+        const chaptersHtml = visibleChapters.map(function (cat) {
+          let rows = AI_PERSPECTIVES.filter(function (p) { return p.category === cat.key; });
+          if (state.catB === 'featured') {
+            rows = rows.filter(function (p) { return p.featured; });
+          }
+          if (!rows.length) return '';
+          const collapsed = !!state.collapsedB[cat.key];
+
+          const rowsHtml = collapsed ? '' : (
+            '<div class="b-rows">' +
+            rows.map(function (p) {
+              return (
+                '<button type="button" class="b-row" data-action="start-perspective" data-id="' + esc(p.id) + '">' +
+                '  <span class="b-row-title-col">' +
+                '    <span class="b-row-icon tone-' + esc(p.category) + '">' + (ICONS[p.icon] || ICONS.layers) + '</span>' +
+                '    <span class="b-row-title">' + esc(p.name) + '</span>' +
+                '  </span>' +
+                '  <span class="b-row-desc">' + esc(p.desc) + '</span>' +
+                '  <span class="b-row-meta">' +
+                '    <span>' + p.docIds.length + ' 份资料</span>' +
+                '    <span class="b-row-go">开聊 →</span>' +
+                '  </span>' +
+                '</button>'
+              );
+            }).join('') +
+            '</div>'
+          );
+
+          return (
+            '<div class="b-chapter ' + (collapsed ? 'is-collapsed' : '') + '">' +
+            '  <button type="button" class="b-chapter-head" data-action="toggle-chapter-b" data-cat="' + esc(cat.key) + '" aria-expanded="' + (!collapsed ? 'true' : 'false') + '">' +
+            '    <span class="b-chapter-head-left">' +
+            '      <span class="b-chapter-bar bar-' + esc(cat.key) + '" aria-hidden="true"></span>' +
+            '      <span class="b-chapter-name">' + esc(cat.label) + '</span>' +
+            '    </span>' +
+            '    <span class="b-chapter-right">' +
+            '      <span>' + rows.length + ' 项</span>' +
+                   (collapsed ? ICONS.chevronRight : ICONS.chevronDown) +
+            '    </span>' +
+            '  </button>' +
+               rowsHtml +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="perspectives-section" aria-label="AI 洞察视角 · 分组阅读目录">' +
+          '  <div class="persp-head-row">' +
+          '    <h2 class="persp-heading">AI 洞察视角 · 目录索引</h2>' +
+          '  </div>' +
+          '  <div class="b-toolbar">' +
+          '    <div class="b-filter-group" role="group" aria-label="目录筛选">' + filtersHtml + '</div>' +
+          '  </div>' +
+          '  <div class="b-chapters">' + chaptersHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      /* =======================================================================
+         LAYOUT C: 逐页推荐探索 + 直达总览 (Spotlight Deck + Direct Overview)
+         ======================================================================= */
+      function renderPerspectivesLayoutC() {
+        const deck = filterPerspectivesByCat(state.catC);
+        const safeIdx = deck.length ? ((state.pageC % deck.length) + deck.length) % deck.length : 0;
+        const current = deck[safeIdx] || AI_PERSPECTIVES[0];
+        const catMeta = getCategoryMeta(current.category);
+
+        const catPillsHtml = CATEGORIES.map(function (c) {
+          const isAct = state.catC === c.key;
+          return (
+            '<button type="button" class="c-cat-pill ' + (isAct ? 'is-active' : '') + '"' +
+            ' aria-pressed="' + (isAct ? 'true' : 'false') + '"' +
+            ' data-action="set-cat-c" data-cat="' + esc(c.key) + '">' +
+            esc(c.key === 'featured' ? '重点推荐' : c.label) +
+            '</button>'
+          );
+        }).join('');
+
+        let mainBodyHtml = '';
+        if (state.overviewC) {
+          // Direct Overview Sheet showing all 4 categories at once
+          const groups = CATEGORIES.filter(function (c) { return c.key !== 'featured'; });
+          const groupsHtml = groups.map(function (cat) {
+            const list = AI_PERSPECTIVES.filter(function (p) { return p.category === cat.key; });
+            return (
+              '<div class="c-ov-group">' +
+              '  <div class="c-ov-group-title tone-' + esc(cat.key) + '">' +
+              '    <span class="b-chapter-bar bar-' + esc(cat.key) + '" style="height:12px;" aria-hidden="true"></span>' +
+              '    <span>' + esc(cat.label) + '（' + list.length + '）</span>' +
+              '  </div>' +
+                 list.map(function (p) {
+                   return (
+                     '<div class="c-ov-item">' +
+                     '  <button type="button" class="c-ov-main" data-action="start-perspective" data-id="' + esc(p.id) + '">' +
+                     '    <span class="c-ov-name">' + esc(p.name) + '</span>' +
+                     '    <span class="c-ov-desc">' + esc(p.desc) + '</span>' +
+                     '  </button>' +
+                     '  <button type="button" class="btn btn-sm btn-ghost" data-action="jump-spotlight-c" data-id="' + esc(p.id) + '">逐页看</button>' +
+                     '</div>'
+                   );
+                 }).join('') +
+              '</div>'
+            );
+          }).join('');
+
+          mainBodyHtml = (
+            '<div class="c-overview" aria-label="全部洞察视角总览">' +
+            '  <div class="c-overview-head">' +
+            '    <span class="c-overview-title">全部 ' + AI_PERSPECTIVES.length + ' 个洞察视角总览</span>' +
+            '    <button type="button" class="btn btn-sm" data-action="toggle-overview-c">回到逐页探索</button>' +
+            '  </div>' +
+            '  <div class="c-overview-grid">' + groupsHtml + '</div>' +
+            '</div>'
+          );
+        } else {
+          const docChipsHtml = current.docIds.map(function (id) {
+            const d = SOURCES[id];
+            return d ? '<span class="c-doc-tag">' + esc(d.title) + '</span>' : '';
+          }).join('');
+
+          const railHtml = deck.map(function (p, i) {
+            const isCur = i === safeIdx;
+            return (
+              '<button type="button" class="c-rail-item ' + (isCur ? 'is-current' : '') + '"' +
+              ' aria-current="' + (isCur ? 'step' : 'false') + '"' +
+              ' data-action="goto-page-c" data-index="' + i + '">' +
+              '  <span class="c-rail-idx">' + String(i + 1).padStart(2, '0') + '</span>' +
+              '  <span>' + esc(p.name) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          mainBodyHtml = (
+            '<div class="c-stage" id="c-spotlight-deck" tabindex="0" aria-roledescription="逐页视角探索" aria-label="用左右方向键切换推荐视角">' +
+            '  <article class="c-spotlight cat-' + esc(current.category) + '">' +
+            '    <div class="c-spot-top">' +
+            '      <div class="c-spot-badges">' +
+            '        <span class="c-cat-chip tone-' + esc(current.category) + '">' + esc(catMeta.label) + '</span>' +
+            '      </div>' +
+            '      <span class="c-page-num">第 ' + (safeIdx + 1) + ' / ' + deck.length + ' 页</span>' +
+            '    </div>' +
+            '    <div class="c-spot-body">' +
+            '      <span class="c-spot-icon tone-' + esc(current.category) + '">' + (ICONS[current.icon] || ICONS.layers) + '</span>' +
+            '      <div class="c-spot-copy">' +
+            '        <h3 class="c-spot-title">' + esc(current.name) + '</h3>' +
+            '        <p class="c-spot-desc">' + esc(current.desc) + '</p>' +
+            '        <div class="c-spot-docs">' +
+            '          <span>将对照：</span>' + docChipsHtml +
+            '        </div>' +
+            '      </div>' +
+            '    </div>' +
+            '    <div class="c-spot-foot">' +
+            '      <button type="button" class="btn btn-primary" data-action="start-perspective" data-id="' + esc(current.id) + '">用「' + esc(current.name) + '」视角填写问题</button>' +
+            '      <div class="c-pager">' +
+            '        <button type="button" class="btn btn-sm" data-action="prev-page-c" aria-label="上一个视角">' + ICONS.arrowLeft + '<span>上一个</span></button>' +
+            '        <button type="button" class="btn btn-sm" data-action="next-page-c" aria-label="下一个视角"><span>下一个</span>' + ICONS.arrowRight + '</button>' +
+            '      </div>' +
+            '    </div>' +
+            '  </article>' +
+            '  <div class="c-rail" role="group" aria-label="逐页快速跳转">' + railHtml + '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<section class="perspectives-section" aria-label="AI 洞察视角 · 逐页推荐探索">' +
+          '  <div class="persp-head-row">' +
+          '    <h2 class="persp-heading">AI 洞察视角 · 逐页探索</h2>' +
+          '  </div>' +
+          '  <div class="c-bar">' +
+          '    <div class="c-cat-pills" role="group" aria-label="逐页推荐范围">' + catPillsHtml + '</div>' +
+          '    <button type="button" class="btn btn-sm ' + (state.overviewC ? 'btn-accent' : '') + '"' +
+          '      data-action="toggle-overview-c" aria-expanded="' + (state.overviewC ? 'true' : 'false') + '">' +
+                 ICONS.grid + '<span>' + (state.overviewC ? '返回逐页' : '直达总览 (' + AI_PERSPECTIVES.length + ')') + '</span>' +
+          '    </button>' +
+          '  </div>' +
+             mainBodyHtml +
+          '</section>'
+        );
+      }
+
+      /* =======================================================================
+         HOME VIEW & THREAD VIEW RENDERING
+         ======================================================================= */
+      function renderDelegationsBar() {
+        if (!state.delegations.length) return '';
+        return (
+          '<section class="paper delegation-bar" aria-label="你明确委托的本地记录">' +
+          '  <div class="delegation-bar-head"><span>你明确交代的本地提醒（仅存本页）</span></div>' +
+             state.delegations.map(function (d) {
+               return (
+                 '<div class="delegation-item">' +
+                 '  <span>' + esc(d.label) + '</span>' +
+                 '  <button type="button" class="btn btn-sm btn-ghost" data-action="remove-delegation" data-id="' + esc(d.id) + '">取消</button>' +
+                 '</div>'
+               );
+             }).join('') +
+          '</section>'
+        );
+      }
+
+      function renderHome() {
+        const layoutMeta = getLayoutMeta(state.layout);
+        const perspHtml = state.layout === 'b'
+          ? renderPerspectivesLayoutB()
+          : state.layout === 'c'
+            ? renderPerspectivesLayoutC()
+            : renderPerspectivesLayoutA();
+
+        return (
+          renderSwitcherBar() +
+          renderScopeDrawer() +
+          renderSourceSheet() +
+          '<main class="home-surface is-layout-' + esc(state.layout) + '" aria-label="Axis 洞察首页 · 版式 ' + esc(layoutMeta.code) + '">' +
+            renderUpperSpine() +
+          '  <hr class="section-divider" />' +
+            perspHtml +
+          '</main>' +
+          renderDelegationsBar()
+        );
+      }
+
+      function renderMessageBlock(msg) {
+        const b = msg.block;
+        if (!b) return '';
+
+        if (b.type === 'draft') {
+          return (
+            '<div class="draft-box">' +
+            '  <div class="draft-head">' +
+            '    <span class="draft-label">' + esc(b.label) + '</span>' +
+            '    <button type="button" class="btn btn-sm" data-action="copy-draft" data-msg-id="' + esc(msg.id) + '">复制这句话</button>' +
+            '  </div>' +
+            '  <p class="draft-content">' + esc(b.text) + '</p>' +
+               (b.note ? '<div class="draft-note">' + esc(b.note) + '</div>' : '') +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'comparison') {
+          const rowsHtml = b.rows.map(function (r) {
+            return (
+              '<tr>' +
+              '  <th scope="row">' + esc(r.dim) + '</th>' +
+              '  <td data-col="' + esc(b.colSat) + '">' + esc(r.sat) + '</td>' +
+              '  <td data-col="' + esc(b.colSun) + '" class="' + (b.recommendCol === 'sun' ? 'compare-col-rec' : '') + '">' + esc(r.sun) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+          return (
+            '<div class="compare-box">' +
+            '  <table class="compare-table">' +
+            '    <thead>' +
+            '      <tr>' +
+            '        <th scope="col">对比项</th>' +
+            '        <th scope="col">' + esc(b.colSat) + '</th>' +
+            '        <th scope="col" class="' + (b.recommendCol === 'sun' ? 'compare-col-rec' : '') + '">' + esc(b.colSun) + '</th>' +
+            '      </tr>' +
+            '    </thead>' +
+            '    <tbody>' + rowsHtml + '</tbody>' +
+            '  </table>' +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'split') {
+          return (
+            '<div class="split-box">' +
+            '  <div class="split-col is-actionable">' +
+            '    <div class="split-col-title">' + esc(b.leftTitle) + '</div>' +
+            '    <ul>' + b.leftItems.map(function (t) { return '<li>' + formatBold(t) + '</li>'; }).join('') + '</ul>' +
+            '  </div>' +
+            '  <div class="split-col">' +
+            '    <div class="split-col-title">' + esc(b.rightTitle) + '</div>' +
+            '    <ul>' + b.rightItems.map(function (t) { return '<li>' + formatBold(t) + '</li>'; }).join('') + '</ul>' +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'pattern') {
+          const cellsHtml = b.sessions.map(function (s) {
+            return (
+              '<div class="session-cell ' + (s.onTime ? 'is-ontime' : 'is-delayed') + '">' +
+              '  <div class="session-top">' +
+              '    <span>' + esc(s.num) + '</span>' +
+              '    <span class="' + (s.onTime ? 'session-tag-ok' : 'session-tag-late') + '">' + esc(s.result) + '</span>' +
+              '  </div>' +
+              '  <div class="session-desc">' + esc(s.prep) + '</div>' +
+                 (s.extra ? '<div class="session-note">' + esc(s.extra) + '</div>' : '') +
+              '</div>'
+            );
+          }).join('');
+          return (
+            '<div class="pattern-box">' +
+            '  <div class="pattern-grid">' + cellsHtml + '</div>' +
+            '  <div class="pattern-foot">' + esc(b.foot) + '</div>' +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'checklist') {
+          const itemsHtml = b.items.map(function (item) {
+            const done = !!state.checkedItems[item.id];
+            return (
+              '<label class="check-row ' + (done ? 'is-done' : '') + '">' +
+              '  <input type="checkbox" data-check-id="' + esc(item.id) + '" ' + (done ? 'checked' : '') + ' />' +
+              '  <span>' + esc(item.text) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          return '<div class="checklist-box">' + itemsHtml + '</div>';
+        }
+
+        if (b.type === 'delegation') {
+          const stillActive = state.delegations.some(function (d) { return d.id === b.delegationId; });
+          return (
+            '<div class="callout-box ' + (stillActive ? 'is-green' : '') + '">' +
+            '  <span>' + (stillActive ? '已本地记下你的交代：' + esc(b.label) : '这项本地交代已取消：' + esc(b.label)) + '</span>' +
+               (stillActive
+                 ? '<button type="button" class="btn btn-sm" data-action="remove-delegation" data-id="' + esc(b.delegationId) + '">取消这项交代</button>'
+                 : '') +
+            '</div>'
+          );
+        }
+
+        return '';
+      }
+
+      function renderMessage(msg) {
+        if (msg.role === 'user') {
+          return (
+            '<div class="msg msg-user">' +
+            '  <div class="msg-user-bubble">' + esc(msg.text) + '</div>' +
+            '</div>'
+          );
+        }
+
+        const parasHtml = (msg.paragraphs || []).map(function (p) { return '<p>' + formatBold(p) + '</p>'; }).join('');
+        const bulletsHtml = msg.bullets && msg.bullets.length
+          ? '<ul class="msg-bullets">' + msg.bullets.map(function (li) { return '<li>' + formatBold(li) + '</li>'; }).join('') + '</ul>'
+          : '';
+        const afterHtml = (msg.afterParagraphs || []).map(function (p) { return '<p>' + formatBold(p) + '</p>'; }).join('');
+        const citesHtml = msg.citations && msg.citations.length
+          ? '<div class="cite-strip" aria-label="查看出处" title="' + esc(msg.provenance || '查看原文') + '">' +
+            msg.citations.map(renderCiteChip).join('') +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="msg msg-assistant">' +
+          '  <div class="msg-head">' +
+          '    <span class="msg-speaker"><span class="msg-speaker-dot" aria-hidden="true"></span>Axis 助手</span>' +
+          '    <span>' + esc(msg.time) + '</span>' +
+          '  </div>' +
+          '  <div class="msg-prose">' +
+               parasHtml +
+               bulletsHtml +
+               renderMessageBlock(msg) +
+               afterHtml +
+          '  </div>' +
+             citesHtml +
+          '</article>'
+        );
+      }
+
+      function renderThread() {
+        const layoutMeta = getLayoutMeta(state.layout);
+        const lastAssistant = state.messages.slice().reverse().find(function (m) { return m.role === 'assistant'; });
+        const suggestions = lastAssistant && lastAssistant.suggestions || [];
+
+        const suggestHtml = suggestions.map(function (q) {
+          return '<button type="button" class="suggest-chip" data-action="send-suggest" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+        }).join('');
+
+        return (
+          renderSwitcherBar() +
+          renderScopeDrawer() +
+          '<main class="paper thread-shell" aria-label="Axis 连续对话">' +
+          '  <div class="thread-bar">' +
+          '    <div class="thread-bar-left">' +
+          '      <button type="button" class="btn btn-sm" data-action="go-home">' + ICONS.arrowLeft + '<span>返回首页（版式 ' + esc(layoutMeta.code) + '）</span></button>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="chat-stream" id="chat-stream">' +
+               state.messages.map(renderMessage).join('') +
+          '  </div>' +
+             (state.openSource ? '<div style="padding:0 16px 14px;">' + renderSourceSheet() + '</div>' : '') +
+          '  <div class="composer-dock">' +
+          '    <form class="thread-input-wrap" data-form="ask-thread">' +
+          '      <textarea id="thread-input" class="ask-textarea" rows="1" aria-label="给 Axis 发消息" placeholder="接着聊，或者换个话题…">' + esc(state.draftThread) + '</textarea>' +
+          '      <button type="submit" class="btn btn-sm btn-primary">发送</button>' +
+          '    </form>' +
+               (suggestHtml ? '<details class="reply-ideas"><summary>试试这样问</summary><div class="suggest-row">' + suggestHtml + '</div></details>' : '') +
+          '  </div>' +
+          '</main>'
+        );
+      }
+
+      let browsing = false, findingId = '', galleryTrigger = '', findingQuery = '', tableView = false;
+      function findingRows() {
+        return getFindingCapsules(state.corpusRevs,state.userNotes).filter(c=>(c.label+' '+c.sub).includes(findingQuery.trim()));
+      }
+      function findingList() {
+        const rows = findingRows().map(c=>{
+          const button = '<button class="btn" data-action="read-row" data-id="'+esc(c.id)+'">'+esc(c.label)+'</button>';
+          return tableView ? '<tr><td>'+button+'</td><td>'+esc(c.sub)+'</td></tr>' : '<p>'+button+' '+esc(c.sub)+'</p>';
+        }).join('');
+        return rows ? (tableView ? '<table><thead><tr><th>发现</th><th>摘要</th></tr></thead><tbody>'+rows+'</tbody></table>' : rows) : '<p>没有符合搜索条件的发现</p>';
+      }
+      function renderBrowser() {
+        const all=getFindingCapsules(state.corpusRevs,state.userNotes), item=all.find(c=>c.id===findingId);
+        const direct=galleryTrigger!=='all-findings';
+        let detail='';
+        if(item){
+          const topic=state.lastTopic, format=state.lastFormat;
+          const record=generateReply(item.prompt,item.forced);
+          state.lastTopic=topic; state.lastFormat=format;
+          const ref=record.citations?.[0];
+          const quote=ref && SOURCES[ref.docId]?.revisions[ref.rev]?.passages[ref.passageId];
+          detail='<article><button class="btn" data-action="close-reading">关闭详情</button><h2>'+esc(item.label)+'</h2>'+
+            '<p>保存时的引文：'+esc(quote || '这条示例没有保存直接引文。')+'</p><p>限制与未知：'+esc(record.unknown || '这条示例未单独列出。')+'</p>'+
+            (record.paragraphs||[]).map(p=>'<p>'+formatBold(p)+'</p>').join('')+renderMessageBlock(record)+
+            (record.citations||[]).map(renderCiteChip).join('')+'<p><button class="btn" data-action="ask-finding">继续追问</button></p></article>';
+        }
+        return renderSourceSheet()+renderScopeDrawer()+'<main class="home-surface"><header class="zone-kicker"><button class="btn" data-action="back-gallery">← 返回 Axis 洞察</button><strong>'+
+          (direct?'发现详情':'全部发现 ('+all.length+')')+'</strong>'+(direct?'<button class="btn" data-action="all-findings">查看全部</button>':'<input id="finding-search" placeholder="搜索发现" aria-label="搜索发现" value="'+esc(findingQuery)+'"><button class="btn" data-action="finding-layout">'+(tableView?'列表':'表格')+'</button>')+'<details><summary>更多</summary><button class="btn" data-action="toggle-scope">示例资料</button></details></header><div class="finding-panes">'+
+          (direct?'':'<section id="finding-rows">'+findingList()+'</section>')+detail+'</div></main>';
+      }
+      function closeReading(home) {
+        const id=findingId;
+        findingId='';
+        if(home || galleryTrigger!=='all-findings') browsing=false;
+        render();
+        const selector=browsing?'[data-action="read-row"][data-id="'+id+'"]':galleryTrigger==='all-findings'?'[data-action="all-findings"]':'[data-action="open-finding"][data-id="'+galleryTrigger+'"]';
+        document.querySelector(selector)?.focus();
+      }
+      document.addEventListener('input', e=>{if(e.target.id==='finding-search'){findingQuery=e.target.value;document.getElementById('finding-rows').innerHTML=findingList();}});
+      document.addEventListener('keydown',e=>{
+        if(!browsing || state.openSource)return;
+        if(e.target.matches('input,textarea') && e.key!=='Escape' && !(e.altKey&&e.key==='ArrowLeft'))return;
+        if(e.key==='Escape' && e.target.id==='finding-search' && findingQuery){findingQuery='';render();document.getElementById('finding-search').focus();return;}
+        if(e.key==='Escape'||(e.altKey&&e.key==='ArrowLeft')){e.preventDefault();closeReading(!findingId);return;}
+        if(!['j','k'].includes(e.key))return;
+        const rows=findingRows(), index=rows.findIndex(row=>row.id===(findingId||e.target.dataset.id));
+        const next=rows[Math.max(0,Math.min(rows.length-1,index+(e.key==='j'?1:-1)))];
+        if(!next)return;
+        if(findingId){findingId=next.id;render();document.querySelector('[data-action="close-reading"]').focus();}
+        else document.querySelector('[data-action="read-row"][data-id="'+next.id+'"]')?.focus();
+      });
+      function render() {
+        const app = document.getElementById('app');
+        app.innerHTML = browsing ? renderBrowser() : state.view === 'thread' && state.messages.length ? renderThread() : renderHome();
+        autoSizeAllTextareas();
+        saveState();
+      }
+
+      function autoSizeAllTextareas() {
+        document.querySelectorAll('.ask-textarea').forEach(function (ta) {
+          ta.style.height = 'auto';
+          ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+        });
+      }
+
+      async function copyDraft(text, button) {
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          try {
+            ta.select();
+            copied = document.execCommand('copy');
+          } catch (_) {
+            copied = false;
+          } finally {
+            ta.remove();
+            button.focus({ preventScroll: true });
+          }
+        }
+        const note = copied ? '已复制' : '请选中文字复制';
+        button.textContent = note;
+        announce(note);
+        setTimeout(function () { button.textContent = '复制这句话'; }, 2200);
+      }
+
+      function closeSource() {
+        state.openSource = null;
+        render();
+        if (lastSourceTrigger) {
+          const el = document.querySelector(lastSourceTrigger);
+          if (el) el.focus({ preventScroll: true });
+        }
+      }
+
+      /* =======================================================================
+         EVENT DELEGATION & KEYBOARD SUPPORT
+         ======================================================================= */
+      document.addEventListener('click', function (e) {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+
+        if (action === 'switch-layout') {
+          e.preventDefault();
+          setLayout(target.dataset.layout, true);
+          return;
+        }
+
+        if (['open-finding','all-findings','read-row'].includes(action)) {
+          if(action==='all-findings' && !browsing) findingQuery='';
+          if(action!=='read-row') galleryTrigger=action==='all-findings'?action:target.dataset.id;
+          browsing=true; findingId=action==='all-findings'?'':target.dataset.id; render();
+          document.querySelector(findingId?'[data-action="close-reading"]':'#finding-search')?.focus(); return;
+        }
+        if(action==='finding-layout'){tableView=!tableView;render();document.querySelector('[data-action="finding-layout"]').focus();return;}
+        if(action==='back-gallery'||action==='close-reading'){closeReading(action==='back-gallery');return;}
+        if(action==='ask-finding'){
+          const item=getFindingCapsules(state.corpusRevs,state.userNotes).find(c=>c.id===findingId);
+          if(item){browsing=false;sendUserTurn(item.prompt,item.forced);} return;
+        }
+        if (action === 'start-perspective') {
+          const p = AI_PERSPECTIVES.find(function (x) { return x.id === target.dataset.id; });
+          if (p) {
+            state.lensQuestion = {id:p.id, text:p.prompt};
+            render(); document.getElementById('home-input')?.focus();
+          }
+          return;
+        }
+
+        // Layout A interactions
+        if (action === 'set-cat-a') {
+          state.catA = target.dataset.cat || 'featured';
+          state.peekIdA = null;
+          announce('已切换至分类：' + getCategoryMeta(state.catA).label);
+          render();
+          const activeTab = document.querySelector('.a-tab[data-cat="' + state.catA + '"]');
+          if (activeTab) activeTab.focus({ preventScroll: true });
+          return;
+        }
+
+        if (action === 'toggle-peek-a') {
+          const id = target.dataset.id;
+          state.peekIdA = state.peekIdA === id ? null : id;
+          render();
+          const btn = document.querySelector('[data-action="toggle-peek-a"][data-id="' + id + '"]');
+          if (btn) btn.focus({ preventScroll: true });
+          return;
+        }
+
+        // Layout B interactions
+        if (action === 'set-cat-b') {
+          state.catB = target.dataset.cat || 'all';
+          announce('目录已筛选');
+          render();
+          return;
+        }
+
+        if (action === 'toggle-chapter-b') {
+          const cat = target.dataset.cat;
+          state.collapsedB[cat] = !state.collapsedB[cat];
+          render();
+          const head = document.querySelector('[data-action="toggle-chapter-b"][data-cat="' + cat + '"]');
+          if (head) head.focus({ preventScroll: true });
+          return;
+        }
+
+        // Layout C interactions
+        if (action === 'set-cat-c') {
+          state.catC = target.dataset.cat || 'featured';
+          state.pageC = 0;
+          state.overviewC = false;
+          announce('逐页探索切换为：' + getCategoryMeta(state.catC).label);
+          render();
+          return;
+        }
+
+        if (action === 'prev-page-c') {
+          const deck = filterPerspectivesByCat(state.catC);
+          if (deck.length) {
+            state.pageC = (state.pageC - 1 + deck.length) % deck.length;
+            announce('已切到第 ' + (state.pageC + 1) + ' 页：' + deck[state.pageC].name);
+            render();
+          }
+          return;
+        }
+
+        if (action === 'next-page-c') {
+          const deck = filterPerspectivesByCat(state.catC);
+          if (deck.length) {
+            state.pageC = (state.pageC + 1) % deck.length;
+            announce('已切到第 ' + (state.pageC + 1) + ' 页：' + deck[state.pageC].name);
+            render();
+          }
+          return;
+        }
+
+        if (action === 'goto-page-c') {
+          const idx = Number(target.dataset.index) || 0;
+          state.pageC = idx;
+          state.overviewC = false;
+          render();
+          return;
+        }
+
+        if (action === 'toggle-overview-c') {
+          state.overviewC = !state.overviewC;
+          announce(state.overviewC ? '已打开全部洞察视角总览' : '已返回逐页探索');
+          render();
+          return;
+        }
+
+        if (action === 'jump-spotlight-c') {
+          const p = AI_PERSPECTIVES.find(function (x) { return x.id === target.dataset.id; });
+          if (p) {
+            state.catC = p.category;
+            const deck = filterPerspectivesByCat(p.category);
+            const idx = deck.findIndex(function (x) { return x.id === p.id; });
+            state.pageC = idx >= 0 ? idx : 0;
+            state.overviewC = false;
+            announce('已在逐页探索中定位到：' + p.name);
+            render();
+          }
+          return;
+        }
+
+        // Thread & Shared Controls
+        if (action === 'resume-thread') {
+          state.view = 'thread';
+          state.openSource = null;
+          render();
+          const ti = document.getElementById('thread-input');
+          if (ti) ti.focus({ preventScroll: true });
+          return;
+        }
+
+        if (action === 'go-home') {
+          state.view = 'home';
+          state.openSource = null;
+          render();
+          const hi = document.getElementById('home-input');
+          if (hi) hi.focus({ preventScroll: true });
+          return;
+        }
+
+        if (action === 'send-suggest') {
+          sendUserTurn(target.dataset.q || '');
+          return;
+        }
+
+        if (action === 'copy-draft') {
+          const msg = state.messages.find(function (m) { return m.id === target.dataset.msgId; });
+          if (msg && msg.block && msg.block.text) copyDraft(msg.block.text, target);
+          return;
+        }
+
+        if (action === 'open-source') {
+          const docId = target.dataset.doc;
+          const rev = target.dataset.rev || getDocRev(docId);
+          const passage = target.dataset.passage || '';
+          lastSourceTrigger = '[data-action="open-source"][data-doc="' + docId + '"][data-rev="' + rev + '"][data-passage="' + passage + '"]';
+          state.openSource = { docId: docId, rev: rev, passageId: passage };
+          render();
+          const sheet = document.getElementById('source-sheet');
+          if (sheet) {
+            if (typeof sheet.scrollIntoView === 'function') sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const closeBtn = sheet.querySelector('[data-action="close-source"]');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        if (action === 'switch-source-rev') {
+          if (state.openSource) {
+            const docId = target.dataset.doc;
+            const rev = target.dataset.rev;
+            state.openSource = { docId: docId, rev: rev, passageId: '' };
+            render();
+            const activeBtn = document.querySelector('[data-action="switch-source-rev"][data-rev="' + rev + '"]');
+            if (activeBtn) activeBtn.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        if (action === 'close-source') {
+          closeSource();
+          return;
+        }
+
+        if (action === 'toggle-scope') {
+          state.showScope = !state.showScope;
+          render();
+          return;
+        }
+
+        if (action === 'set-corpus-rev') {
+          const docId = target.dataset.doc;
+          const rev = target.dataset.rev;
+          if (SOURCES[docId] && SOURCES[docId].revisions[rev]) {
+            state.corpusRevs[docId] = rev;
+            if (state.openSource && state.openSource.docId === docId) {
+              state.openSource.rev = rev;
+              state.openSource.passageId = '';
+            }
+            announce('已切换资料版本为 ' + SOURCES[docId].revisions[rev].label);
+            render();
+          }
+          return;
+        }
+
+        if (action === 'remove-delegation') {
+          const id = target.dataset.id;
+          state.delegations = state.delegations.filter(function (d) { return d.id !== id; });
+          announce('已取消该项本地交代');
+          render();
+          return;
+        }
+
+        if (action === 'reset-demo') {
+          const curLayout = state.layout;
+          clearSavedState();
+          state = createInitialState();
+          state.layout = curLayout;
+          msgSeq = 1;
+          announce('已重置为初始离线示例状态');
+          render();
+          const hi = document.getElementById('home-input');
+          if (hi) hi.focus({ preventScroll: true });
+          return;
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        const el = e.target;
+        if (el && el.dataset && el.dataset.checkId) {
+          state.checkedItems[el.dataset.checkId] = !!el.checked;
+          render();
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const el = e.target;
+        if (!el) return;
+        if (el.id === 'home-input') {
+          if (state.lensQuestion) state.lensQuestion.text = el.value; else state.draftHome = el.value;
+          autoSizeAllTextareas();
+          saveState();
+        } else if (el.id === 'thread-input') {
+          state.draftThread = el.value;
+          autoSizeAllTextareas();
+          saveState();
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target;
+        const kind = form && form.dataset ? form.dataset.form : '';
+        if (!kind) return;
+        e.preventDefault();
+        if (kind === 'ask-home') {
+          const hi = document.getElementById('home-input');
+          sendUserTurn(hi ? hi.value : state.draftHome, state.lensQuestion?.id);
+        } else if (kind === 'ask-thread') {
+          const ti = document.getElementById('thread-input');
+          sendUserTurn(ti ? ti.value : state.draftThread);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        const active = document.activeElement;
+
+        // Enter sends in composers
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          if (active && (active.id === 'home-input' || active.id === 'thread-input')) {
+            e.preventDefault();
+            sendUserTurn(active.value, active.id === 'home-input' ? state.lensQuestion?.id : undefined);
+            return;
+          }
+        }
+
+        // Arrow keys on Layout A category tabs
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && active && active.classList && active.classList.contains('a-tab')) {
+          e.preventDefault();
+          const idx = CATEGORIES.findIndex(function (c) { return c.key === state.catA; });
+          const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + CATEGORIES.length) % CATEGORIES.length;
+          state.catA = CATEGORIES[nextIdx].key;
+          state.peekIdA = null;
+          render();
+          const nextTab = document.querySelector('.a-tab[data-cat="' + state.catA + '"]');
+          if (nextTab) nextTab.focus({ preventScroll: true });
+          return;
+        }
+
+        // Arrow keys on Layout C spotlight deck
+        if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && state.view === 'home' && state.layout === 'c' && !state.overviewC) {
+          const deckEl = document.getElementById('c-spotlight-deck');
+          if (deckEl && active && deckEl.contains(active) && active.tagName !== 'TEXTAREA' && active.tagName !== 'INPUT') {
+            e.preventDefault();
+            const deck = filterPerspectivesByCat(state.catC);
+            if (deck.length) {
+              state.pageC = (state.pageC + (e.key === 'ArrowRight' ? 1 : -1) + deck.length) % deck.length;
+              announce('已切到第 ' + (state.pageC + 1) + ' 页：' + deck[state.pageC].name);
+              render();
+              const refreshed = document.getElementById('c-spotlight-deck');
+              if (refreshed) refreshed.focus({ preventScroll: true });
+            }
+            return;
+          }
+        }
+
+        if (e.key === 'Escape') {
+          if (state.openSource) {
+            closeSource();
+            return;
+          }
+          if (state.showScope) {
+            state.showScope = false;
+            render();
+            const toggle = document.querySelector('[data-action="toggle-scope"]');
+            if (toggle) toggle.focus({ preventScroll: true });
+            return;
+          }
+          if (state.layout === 'c' && state.overviewC) {
+            state.overviewC = false;
+            render();
+            const ovBtn = document.querySelector('[data-action="toggle-overview-c"]');
+            if (ovBtn) ovBtn.focus({ preventScroll: true });
+          }
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        const next = parseHashLayout();
+        if (next && next !== state.layout) {
+          setLayout(next, false);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

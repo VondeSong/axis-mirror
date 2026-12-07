@@ -1,0 +1,2151 @@
+/* Axis Mobile Review — Refined Design System
+   Apple macOS/iOS HIG: neutral materials, 0.5px hairlines, Inset Grouped lists, vibrancy dock
+   Craft Docs: pure white/warm paper breathing room & clean elevation
+   Notion: interface subtraction, single-row charcoal primary action, quiet ghost controls
+   Claude Desktop: comfortable reading typography, balanced line-height & 62ch measure
+   Codex: tabular-nums precision, transparent state cues & traceable inline undo */
+
+.rv-work, .rv-dialog {
+  --rv-hairline: var(--m-hairline);
+  --rv-border: var(--m-hairline-strong);
+  --rv-muted: var(--m-ink-2);
+  --rv-subtle: var(--m-ink-3);
+  --rv-surface: var(--m-surface);
+  --rv-subtle-bg: var(--m-surface-subtle);
+  --rv-radius-lg: 16px;
+  --rv-radius-md: 11px;
+  --rv-radius-sm: 8px;
+  --rv-mono: var(--m-font-mono);
+  color: var(--m-ink);
+  font-family: var(--m-font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rv-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 2px 0 16px;
+}
+
+.rv-work > *, .rv-dialog-body > *, .rv-paper > * { min-width: 0; }
+
+/* Harmonized Type Scale */
+.rv-work h2, .rv-work h3, .rv-work h4, .rv-work p,
+.rv-dialog h2, .rv-dialog h3, .rv-dialog h4, .rv-dialog p { margin: 0; }
+
+.rv-work h2 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+  color: var(--m-ink);
+}
+
+.rv-work h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--m-ink);
+}
+
+.rv-dialog h2 { font-size: 15.5px; font-weight: 650; letter-spacing: -0.014em; }
+.rv-dialog h3 { font-size: 14px; font-weight: 600; line-height: 1.45; }
+
+.rv-mono {
+  font-family: var(--rv-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rv-num {
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.rv-section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rv-muted);
+  letter-spacing: 0.01em;
+}
+
+/* Craft Paper Surface */
+.rv-work .rv-paper, .rv-dialog .rv-paper {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--rv-radius-lg);
+  border: 0.5px solid var(--rv-hairline);
+  background: var(--rv-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+}
+
+.rv-work .rv-group, .rv-dialog .rv-group {
+  display: grid;
+  gap: 10px;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+/* Claude Desktop Comfortable Reading Copy */
+.rv-note, .rv-empty {
+  color: var(--rv-muted);
+  font-size: 13px;
+  line-height: 1.62;
+  max-width: 62ch;
+}
+
+.rv-empty {
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.rv-prose {
+  white-space: pre-wrap;
+  font-size: 14.5px;
+  line-height: 1.72;
+  max-width: 62ch;
+  color: var(--m-ink);
+}
+
+.rv-error, .rv-danger { color: var(--m-red) !important; }
+
+/* Apple HIG Segmented Control */
+.rv-work .rv-local-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--m-surface-active);
+  border: 0.5px solid var(--rv-hairline);
+}
+
+.rv-work .rv-local-tabs .rv-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 6px;
+  gap: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rv-muted);
+  font-size: 13px;
+  font-weight: 550;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+.rv-work .rv-local-tabs .rv-btn:hover {
+  background: transparent;
+  color: var(--m-ink);
+}
+
+.rv-work .rv-local-tabs .rv-btn[aria-pressed="true"] {
+  background: var(--rv-surface);
+  color: var(--m-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 0.5px var(--rv-hairline);
+  outline: none;
+}
+
+.rv-work .rv-local-tabs small {
+  font-family: var(--rv-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--rv-subtle);
+}
+
+.rv-work .rv-local-tabs .rv-btn[aria-pressed="true"] small {
+  color: var(--rv-muted);
+}
+
+/* Notion Subtraction: Buttons & Single-Row Toolbars */
+.rv-actions, .rv-segment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.rv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.rv-toolbar-spacer { flex: 1 1 auto; min-width: 4px; }
+
+.rv-work .rv-btn, .rv-dialog .rv-btn, .rv-work .rv-ratings button, .rv-work .rv-deck-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 36px;
+  border: 0.5px solid var(--rv-border);
+  border-radius: 9px;
+  padding: 6px 12px;
+  background: var(--rv-surface);
+  color: var(--m-ink);
+  font: inherit;
+  font-weight: 550;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, transform 0.1s ease;
+}
+
+.rv-work .rv-btn:hover, .rv-dialog .rv-btn:hover { background: var(--rv-subtle-bg); }
+.rv-work .rv-btn:active, .rv-dialog .rv-btn:active, .rv-work .rv-ratings button:active { transform: scale(0.98); }
+.rv-work .rv-btn:disabled, .rv-dialog .rv-btn:disabled, .rv-work .rv-ratings button:disabled { opacity: 0.38; cursor: default; transform: none; }
+
+/* Notion Charcoal Primary CTA */
+.rv-work .rv-btn.rv-primary, .rv-dialog .rv-btn.rv-primary {
+  color: var(--m-surface);
+  background: var(--m-ink);
+  border: 0.5px solid transparent;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.rv-work .rv-btn.rv-primary:hover, .rv-dialog .rv-btn.rv-primary:hover {
+  background: var(--m-ink);
+  opacity: 0.9;
+}
+
+/* Quiet Ghost Action */
+.rv-work .rv-btn.rv-ghost, .rv-dialog .rv-btn.rv-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rv-muted);
+  padding: 5px 8px;
+  min-height: 32px;
+  font-weight: 500;
+}
+.rv-work .rv-btn.rv-ghost:hover, .rv-dialog .rv-btn.rv-ghost:hover {
+  background: var(--m-surface-hover);
+  color: var(--m-ink);
+}
+
+.rv-work .rv-btn.rv-sm, .rv-dialog .rv-btn.rv-sm {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+.rv-work .rv-btn.rv-pill, .rv-dialog .rv-btn.rv-pill {
+  border-radius: 999px;
+}
+
+.rv-work .rv-segment .rv-btn[aria-pressed="true"] {
+  background: var(--m-ink);
+  border-color: transparent;
+  color: var(--m-surface);
+  outline: none;
+}
+
+.rv-btn:focus-visible,
+.rv-work summary:focus-visible, .rv-dialog summary:focus-visible,
+.rv-inbox-peek-btn:focus-visible, button.rv-inbox-source-link:focus-visible,
+.rv-inset-row-btn:focus-visible, .rv-tree-btn:focus-visible,
+.rv-tree-toggle:focus-visible, .rv-demo-link:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}
+
+/* Quiet Utility Footer Links */
+.rv-utility-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 0 2px;
+}
+
+.rv-utility-links .rv-btn.rv-ghost {
+  font-size: 12px;
+  color: var(--rv-subtle);
+  padding: 4px 6px;
+  min-height: 30px;
+}
+.rv-utility-links .rv-btn.rv-ghost:hover { color: var(--m-ink); }
+
+/* Header Rows */
+.rv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.rv-head > h2, .rv-head > h3, .rv-head > span { flex: 1 1 auto; min-width: 0; }
+.rv-head > small { flex: 0 0 auto; white-space: nowrap; color: var(--rv-muted); font-size: 12px; }
+
+/* Apple HIG Inset Grouped List */
+.rv-inset-list {
+  display: grid;
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: var(--rv-radius-lg);
+  background: var(--rv-surface);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025), 0 4px 12px -4px rgba(15, 23, 42, 0.035);
+}
+
+.rv-inset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  text-align: start;
+  color: var(--m-ink);
+  font: inherit;
+  transition: background-color 0.12s ease;
+}
+
+.rv-inset-row + .rv-inset-row,
+.rv-inset-list > details + details,
+.rv-inset-list > .rv-inset-row + details,
+.rv-inset-list > details + .rv-inset-row {
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-inset-row-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0 !important;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.rv-inset-row-title {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--m-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-inset-row-sub {
+  font-size: 12px;
+  color: var(--rv-muted);
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.rv-inset-row.is-active-round {
+  background: var(--m-accent-soft);
+}
+
+.rv-inset-row > .rv-btn {
+  min-height: 38px;
+  min-width: 56px;
+  border-radius: 10px;
+}
+
+/* Disclosures inside Inset List vs Standalone */
+.rv-work .rv-disclosure, .rv-dialog .rv-disclosure {
+  min-width: 0;
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: var(--rv-radius-md);
+  padding: 0 12px;
+  margin: 0;
+  background: var(--rv-subtle-bg);
+}
+
+.rv-work .rv-inset-list > .rv-disclosure {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 14px;
+}
+
+.rv-work .rv-paper .rv-disclosure {
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-work fieldset, .rv-dialog fieldset {
+  min-width: 0;
+  border: 0.5px solid var(--rv-border);
+  border-radius: var(--rv-radius-md);
+  padding: 10px 12px;
+  margin: 0;
+  background: var(--rv-subtle-bg);
+}
+
+.rv-disclosure[open] > :last-child { margin-bottom: 12px; }
+
+.rv-work summary, .rv-dialog summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--m-ink);
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 550;
+  list-style: none;
+}
+.rv-work summary::-webkit-details-marker, .rv-dialog summary::-webkit-details-marker { display: none; }
+.rv-work summary::after, .rv-dialog summary::after {
+  content: "›";
+  font-size: 16px;
+  line-height: 1;
+  color: var(--rv-subtle);
+  transition: transform 0.16s ease;
+  flex: none;
+}
+.rv-work details[open] > summary::after, .rv-dialog details[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+/* Native-Feel Search & Form Controls */
+.rv-field, .rv-form, .rv-form-grid, .rv-typed { display: grid; gap: 6px; }
+.rv-form { gap: 12px; }
+.rv-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rv-field > span, .rv-dialog legend { color: var(--rv-muted); font-weight: 550; font-size: 12px; }
+
+.rv-work :is(select, textarea, input:not([type=checkbox],[type=radio])),
+.rv-dialog :is(select, textarea, input:not([type=checkbox],[type=radio])) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 0.5px solid var(--rv-border);
+  border-radius: 10px;
+  background: var(--rv-surface);
+  color: var(--m-ink);
+  font: inherit;
+  font-size: 14px;
+}
+
+.rv-search-input {
+  background: var(--m-surface-active) !important;
+  border-color: transparent !important;
+  border-radius: 10px !important;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  font-size: 13.5px !important;
+}
+.rv-search-input:focus {
+  background: var(--rv-surface) !important;
+  border-color: var(--rv-border) !important;
+}
+
+.rv-work :is(input, textarea, select):focus,
+.rv-dialog :is(input, textarea, select):focus {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 0;
+}
+
+.rv-work textarea, .rv-dialog textarea { resize: vertical; line-height: 1.62; }
+.rv-dialog :is([type=radio], [type=checkbox]), .rv-work :is([type=radio], [type=checkbox]) {
+  accent-color: var(--m-ink);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.rv-check {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m-ink);
+  font-size: 13px;
+}
+
+/* Native Dialog / Modal Sheet */
+.rv-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  inline-size: min(400px, calc(100% - 24px));
+  max-inline-size: none;
+  max-block-size: min(740px, calc(100dvh - 32px));
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: 18px;
+  background: var(--m-canvas);
+  box-shadow: var(--m-shadow-sheet);
+}
+.rv-dialog[open] { display: flex; flex-direction: column; }
+.rv-dialog::backdrop { background: var(--m-scrim); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+.rv-dialog-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 0.5px solid var(--rv-hairline);
+  background: var(--rv-surface);
+}
+.rv-dialog-head h2 { flex: 1 1 auto; min-width: 0; }
+.rv-dialog-head .rv-btn { min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
+
+.rv-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+}
+
+.rv-dialog-editor {
+  inline-size: min(430px, 100vw);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  border-radius: 0;
+  border: 0;
+  background: var(--rv-surface);
+}
+@media (min-width: 520px) {
+  .rv-dialog-editor {
+    block-size: min(760px, calc(100dvh - 36px));
+    border-radius: 18px;
+    border: 0.5px solid var(--rv-hairline);
+  }
+}
+.rv-dialog-editor .rv-dialog-head {
+  padding: 10px 14px;
+  min-height: 48px;
+  justify-content: space-between;
+}
+.rv-dialog-editor .rv-dialog-head h2 {
+  text-align: center;
+  font-size: 15px;
+}
+.rv-dialog-editor .rv-dialog-body {
+  flex: 1;
+  align-content: start;
+  padding: 14px 16px 28px;
+  background: var(--rv-surface);
+}
+.rv-editor-props {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid var(--rv-hairline);
+}
+.rv-editor-canvas {
+  display: grid;
+  gap: 12px;
+}
+.rv-editor-canvas textarea {
+  background: var(--rv-subtle-bg);
+  border-color: transparent;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+.rv-editor-canvas textarea:focus {
+  background: var(--rv-surface);
+  border-color: var(--rv-border);
+}
+
+/* 7-Day Rhythm Sparkline Area Chart (Apple Health / Codex sleek line) */
+.rv-week-card {
+  gap: 8px !important;
+  padding: 14px 16px 12px !important;
+}
+.rv-week-spark {
+  display: grid;
+  gap: 4px;
+}
+.rv-week-plot {
+  position: relative;
+  height: 54px;
+}
+.rv-week-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rv-week-pts {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  pointer-events: none;
+}
+.rv-week-pt {
+  position: relative;
+  height: 100%;
+}
+.rv-week-pt-dot {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--m-accent);
+  box-shadow: 0 0 0 2px var(--rv-surface);
+}
+.rv-week-pt.is-zero .rv-week-pt-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--rv-surface);
+  border: 1.5px solid var(--rv-border);
+  box-shadow: none;
+}
+.rv-week-pt-val {
+  position: absolute;
+  left: 50%;
+  top: var(--y);
+  transform: translate(-50%, calc(-100% - 5px));
+  font-family: var(--rv-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--m-ink);
+}
+.rv-week-pt.is-zero .rv-week-pt-val {
+  font-weight: 400;
+  color: var(--rv-subtle);
+}
+.rv-week-axis {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.rv-week-axis span {
+  font-size: 11px;
+  color: var(--rv-subtle);
+}
+.rv-week-axis span.is-today {
+  color: var(--m-accent-ink);
+  font-weight: 600;
+}
+
+/* Segmented Pill Options inside Preferences Modal */
+.rv-pref-group { display: grid; gap: 6px; }
+.rv-pref-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rv-pref-pills .rv-btn {
+  flex: 1 1 0;
+  min-width: 50px;
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+}
+.rv-pref-pills .rv-btn[aria-pressed="true"] {
+  background: var(--m-ink);
+  color: var(--m-surface);
+  border-color: transparent;
+}
+
+/* Clean Deck Browser Header & Notion Single-Row Filter Strip */
+.rv-deck-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rv-deck-summary-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.rv-deck-summary-meta h2 {
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rv-deck-summary-sub {
+  font-size: 12px;
+  color: var(--rv-muted);
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.rv-browser-bar {
+  display: grid;
+  gap: 8px;
+}
+.rv-browser-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rv-browser-search-row .rv-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rv-browser-search-row .rv-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.rv-filter-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  margin-left: 3px;
+  vertical-align: middle;
+}
+.rv-browser-panel {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 0.5px solid var(--rv-hairline);
+}
+.rv-dialog-body :is(details, fieldset) > :is(.rv-field, .rv-edit-row) { margin-bottom: 8px; }
+
+.rv-edit-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-block: 6px; font-size: 13px; }
+.rv-edit-row :is(input:not([type=radio]), select) { flex: 1 1 100px; width: auto !important; }
+.rv-edit-row .rv-btn { flex: 0 0 auto; }
+.rv-work [hidden], .rv-dialog [hidden] { display: none !important; }
+
+/* ==========================================================================
+   1. Today Plan (今日复习) — Craft Paper Hero + Hairline Stat Strip
+   ========================================================================== */
+.rv-today-hero {
+  gap: 12px !important;
+  padding: 18px 16px !important;
+}
+
+.rv-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rv-eyebrow {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--rv-muted);
+}
+
+.rv-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--rv-muted);
+}
+
+.rv-status-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rv-subtle);
+}
+
+.rv-status-dot.is-active { color: var(--m-accent-ink); }
+.rv-status-dot.is-active::before { background: var(--m-accent); }
+
+.rv-today-count {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.rv-today-count strong {
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.rv-today-count span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--rv-muted);
+}
+
+.rv-today-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rv-today-cta > .rv-primary {
+  flex: 1 1 150px;
+  min-height: 44px;
+  border-radius: 11px;
+  font-size: 14.5px;
+}
+
+.rv-today-cta > .rv-btn:not(.rv-primary) {
+  min-height: 44px;
+  border-radius: 11px;
+  padding-inline: 14px;
+}
+
+.rv-today-empty,
+.rv-complete-card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 6px 0 2px;
+}
+
+.rv-complete-card {
+  padding: 24px 18px 20px !important;
+  margin-top: 12px;
+}
+
+.rv-empty-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--rv-subtle-bg);
+  color: var(--rv-muted);
+  border: 0.5px solid var(--rv-hairline);
+}
+
+.rv-empty-badge.is-done {
+  background: var(--m-green-soft);
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="dark"] .rv-empty-badge.is-done {
+  color: #34D399;
+}
+
+.rv-today-empty .rv-today-cta {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.rv-complete-card .rv-stat-strip {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.rv-stat-strip-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rv-complete-actions {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rv-complete-actions .rv-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 14.5px;
+}
+
+/* Codex Hairline Stat Strip (No noisy boxed cards inside a card) */
+.rv-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 12px;
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-stat-cell {
+  display: grid;
+  gap: 2px;
+  padding: 0 8px;
+}
+.rv-stat-cell:first-child { padding-left: 0; }
+.rv-stat-cell + .rv-stat-cell { border-left: 0.5px solid var(--rv-hairline); }
+
+.rv-stat-cell strong {
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--m-ink);
+  overflow-wrap: anywhere;
+}
+
+.rv-stat-cell small {
+  font-size: 11px;
+  color: var(--rv-muted);
+}
+
+/* Codex Traceable Inline Undo Bar */
+.rv-undo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--rv-subtle-bg);
+  border: 0.5px solid var(--rv-hairline);
+  font-size: 12px;
+}
+
+.rv-undo-bar span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--rv-muted);
+}
+
+/* ==========================================================================
+   2. Focus Study (专注复习) — Full-Viewport Pure Paper + Thumb-Zone FSRS Dock
+   ========================================================================== */
+.phone-screen:has(.rv-screen-study) #m-header,
+.phone-screen:has(.rv-screen-study) .m-tabbar-wrap {
+  display: none !important;
+}
+
+#m-main:has(.rv-screen-study) {
+  margin-bottom: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rv-work.rv-screen-study {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rv-study-header {
+  flex: 0 0 auto;
+  background: var(--m-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  z-index: 6;
+}
+
+.rv-study-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 8px;
+}
+
+.rv-study-topbar .rv-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+}
+
+.rv-study-topbar-slot {
+  width: 44px;
+  flex: 0 0 auto;
+}
+
+.rv-study-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.rv-study-progress-meta span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rv-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-study-progress-meta strong {
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--m-ink);
+  white-space: nowrap;
+}
+
+.rv-progress-track {
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--m-surface-active);
+  overflow: hidden;
+}
+
+.rv-study-header .rv-progress-track {
+  border-radius: 0;
+  height: 2.5px;
+}
+
+.rv-progress-fill {
+  height: 100%;
+  background: var(--m-accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.rv-study-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rv-study-stage::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.rv-work #flashcard-surface.rv-study-card,
+.rv-work .rv-study-card {
+  min-height: min(40vh, 260px);
+  align-content: start;
+  gap: 16px;
+  padding: 20px 18px;
+  background: var(--rv-surface);
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: var(--rv-radius-lg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+}
+
+.rv-study-card[data-rv-flip] { cursor: pointer; }
+
+.rv-work .rv-study-stage > .rv-study-card {
+  flex-shrink: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.rv-study-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--rv-subtle);
+}
+
+.rv-study-question {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.58;
+  letter-spacing: -0.014em;
+  max-width: 62ch;
+  color: var(--m-ink);
+}
+
+.rv-cloze-blank {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--m-accent-soft);
+  color: var(--m-accent-ink);
+  font-weight: 600;
+}
+
+.rv-cloze-reveal {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--m-green-soft);
+  color: var(--m-ink);
+  font-weight: 650;
+}
+
+.rv-flip-hint {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--rv-subtle);
+}
+
+.rv-study-card > .rv-primary { justify-self: start; }
+
+.rv-choices { display: grid; gap: 8px; }
+.rv-choices .rv-btn {
+  justify-content: start;
+  text-align: start;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  line-height: 1.48;
+  font-weight: 500;
+}
+
+.rv-order {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rv-order;
+}
+
+.rv-order li {
+  counter-increment: rv-order;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 11px;
+  border-radius: 10px;
+  border: 0.5px solid var(--rv-hairline);
+  background: var(--rv-subtle-bg);
+}
+
+.rv-order li::before {
+  content: counter(rv-order);
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--rv-subtle);
+  min-width: 16px;
+}
+
+.rv-order li span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.rv-order li .rv-btn {
+  flex: 0 0 auto;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.rv-answer {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rv-answer h3 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--rv-subtle);
+}
+
+.rv-answer-head .rv-btn {
+  min-height: 32px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--rv-muted);
+}
+
+.rv-answer blockquote {
+  border-left: 2px solid var(--rv-border);
+  padding: 2px 0 2px 11px;
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--rv-muted);
+}
+
+.rv-objective {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.rv-objective .is-correct, .rv-choices button.is-correct, .rv-result.is-correct {
+  background: var(--m-green-soft);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--m-ink);
+}
+.rv-choices button.is-wrong, .rv-result.is-wrong {
+  background: var(--m-red-soft);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--m-ink);
+}
+.rv-choices button:is(.is-correct, .is-wrong):disabled { opacity: 1; }
+.rv-result { padding: 8px 11px; border-radius: 9px; font-size: 13px; font-weight: 550; }
+
+/* Apple HIG Vibrancy Thumb-Zone Study & FSRS Rating Dock */
+.rv-study-dock,
+.rv-rating-dock {
+  flex: 0 0 auto;
+  z-index: 5;
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px max(14px, env(safe-area-inset-bottom, 0px));
+  background: var(--m-glass-heavy);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-study-dock .rv-dock-primary {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.rv-rating-dock > .rv-note {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.rv-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.rv-work .rv-ratings button {
+  flex-direction: column;
+  gap: 3px;
+  min-height: 56px;
+  padding: 7px 2px;
+  border-radius: 12px;
+  border: 0.5px solid var(--rv-border);
+  background: var(--rv-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.rv-work .rv-ratings button strong { font-size: 13.5px; font-weight: 650; }
+.rv-work .rv-ratings button.rating-1 strong { color: var(--m-red); }
+.rv-work .rv-ratings button.rating-2 strong { color: #B45309; }
+.rv-work .rv-ratings button.rating-3 strong { color: var(--m-accent-ink); }
+.rv-work .rv-ratings button.rating-4 strong { color: #047857; }
+[data-theme="dark"] .rv-work .rv-ratings button.rating-2 strong { color: #FBBF24; }
+[data-theme="dark"] .rv-work .rv-ratings button.rating-4 strong { color: #34D399; }
+
+.rv-work .rv-ratings button small {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 11px;
+  font-family: var(--m-font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-muted);
+}
+
+.rv-work .rv-ratings button.recommended {
+  background: var(--m-ink);
+  border-color: transparent;
+  color: var(--m-surface);
+}
+.rv-work .rv-ratings button.recommended strong { color: var(--m-surface); }
+.rv-work .rv-ratings button.recommended small { color: rgba(255, 255, 255, 0.76); }
+[data-theme="dark"] .rv-work .rv-ratings button.recommended small { color: rgba(15, 23, 42, 0.76); }
+
+.rv-source {
+  justify-self: start;
+  text-align: start;
+  max-width: 100%;
+  min-height: 36px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-tools { display: grid; gap: 8px; }
+.rv-tools .rv-disclosure > summary { min-height: 44px; }
+.rv-tools .rv-actions .rv-btn { min-height: 38px; }
+
+.rv-subdeck-toggle {
+  padding-top: 8px;
+  border-top: 0.5px solid var(--rv-hairline);
+  color: var(--rv-muted);
+}
+
+/* Media & Image Occlusion */
+.rv-media { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rv-media :is(img, video, audio) { display: block; max-width: 100%; }
+.rv-media img, .rv-media video {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+  max-height: 300px;
+  background: var(--rv-subtle-bg);
+  border: 0.5px solid var(--rv-hairline);
+}
+.rv-media audio { width: 100%; height: 42px; }
+.rv-occlusion { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 10px; border: 0.5px solid var(--rv-hairline); }
+.rv-occlusion img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; pointer-events: none; }
+.rv-mask {
+  position: absolute; display: grid; place-items: center; overflow: hidden; background: rgba(30, 41, 59, 0.92); color: white;
+  font-size: 13px; font-weight: 700; border: 1.5px solid rgba(148, 163, 184, 0.8); border-radius: 4px; pointer-events: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+.rv-occlusion.is-revealed .rv-mask {
+  background: rgba(37, 99, 235, 0.14);
+  color: #FFFFFF;
+  border: 1.5px dashed rgba(37, 99, 235, 0.9);
+  text-shadow: 0 1px 3px rgba(15, 23, 42, 0.92);
+}
+.rv-mask-preview { background: #2563eb66; border: 2px solid #2563eb; }
+
+.rv-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.rv-tags span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--rv-subtle-bg);
+  border: 0.5px solid var(--rv-hairline);
+  color: var(--rv-muted);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   3. AI Inbox (AI 收件箱) — Ultra-Clean Subtraction + Inline Tap-to-Expand
+   ========================================================================== */
+.rv-inbox-card {
+  gap: 10px !important;
+  padding: 15px 16px !important;
+}
+
+.rv-inbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--rv-subtle);
+}
+
+.rv-inbox-type {
+  flex: 0 0 auto;
+  font-weight: 550;
+  color: var(--rv-muted);
+}
+
+.rv-inbox-source-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0 !important;
+  text-align: start;
+  font: inherit;
+  font-size: 12px;
+  color: var(--rv-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rv-inbox-source-link:hover { color: var(--m-ink); text-decoration: underline; }
+
+.rv-inbox-question {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--m-ink);
+  max-width: 62ch;
+}
+
+/* Tap directly on answer preview to toggle full answer — zero extra buttons */
+.rv-inbox-peek-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10px;
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--rv-hairline);
+  padding: 2px 0 2px 10px;
+  text-align: start;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--rv-muted);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.rv-inbox-peek-btn:hover {
+  border-left-color: var(--rv-border);
+  color: var(--m-ink);
+}
+
+.rv-inbox-peek-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.rv-inbox-peek-btn::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.rv-inbox-peek-btn[aria-expanded="true"]::after {
+  margin-top: 9px;
+  transform: rotate(225deg);
+}
+
+.rv-inbox-peek-btn[aria-expanded="true"] {
+  border-left-color: var(--m-ink);
+  color: var(--m-ink);
+}
+
+.rv-inbox-peek-btn[aria-expanded="true"] .rv-inbox-peek-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  white-space: pre-wrap;
+}
+
+.rv-inbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--rv-hairline);
+  flex-wrap: nowrap;
+}
+.rv-inbox-bar .rv-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.rv-work .rv-inbox-bar .rv-deck-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Progressive Deck Picker Sheet */
+.rv-deck-picker-list {
+  display: grid;
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: 12px;
+  background: var(--rv-surface);
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.rv-deck-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: background-color 0.12s ease;
+}
+
+.rv-deck-picker-item + .rv-deck-picker-item {
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-deck-picker-item:hover { background: var(--rv-subtle-bg); }
+.rv-deck-picker-item:has(input:checked) { background: var(--m-accent-soft); }
+
+.rv-deck-picker-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rv-deck-picker-count {
+  font-family: var(--rv-mono);
+  font-size: 11.5px;
+  color: var(--rv-subtle);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. Library & Card Browser (牌库) — Apple HIG Inset Grouped Hierarchy
+   ========================================================================== */
+.rv-deck-branch > details {
+  border-top: 0.5px solid var(--rv-hairline);
+  padding: 0 14px;
+}
+
+.rv-deck-branch > details > summary {
+  min-height: 36px;
+  font-size: 12px;
+  color: var(--rv-muted);
+}
+
+.rv-tree {
+  display: grid;
+  margin-inline-start: 6px;
+  padding-inline-start: 10px;
+  border-left: 1px solid var(--rv-hairline);
+  margin-bottom: 8px;
+}
+
+.rv-deck-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 48px;
+}
+
+.rv-tree .rv-deck-row {
+  padding: 8px 4px;
+  min-height: 42px;
+}
+
+.rv-deck-branch + .rv-deck-branch,
+.rv-deck-row + .rv-deck-row,
+.rv-deck-branch + .rv-deck-row,
+.rv-deck-row + .rv-deck-branch {
+  border-top: 0.5px solid var(--rv-hairline);
+}
+
+.rv-deck-folder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 2px;
+}
+
+.rv-view-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+.rv-view-bar .rv-field { flex: 1 1 110px; }
+
+.rv-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rv-gallery .rv-library-card .rv-btn, .rv-board .rv-library-card .rv-btn { justify-content: start; text-align: start; }
+.rv-cover { max-width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 8px; }
+.rv-cover-fit { object-fit: contain; }
+
+.rv-board { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.rv-board > section {
+  flex: 0 0 74%;
+  min-width: 0;
+  padding: 10px;
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: 12px;
+  background: var(--rv-subtle-bg);
+}
+.rv-board .rv-library-card { margin: 7px 0; }
+
+.rv-library-card > summary { line-height: 1.48; min-height: 36px; }
+.rv-library-card[open] > :not(summary) { margin-top: 6px; }
+.rv-library-list.rv-density-compact .rv-library-card { padding: 10px 12px; }
+.rv-library-list.rv-density-spacious .rv-library-card { padding: 20px; }
+
+.rv-color-blue { background: color-mix(in srgb, #2563eb 10%, var(--m-surface)) !important; }
+.rv-color-green { background: color-mix(in srgb, #059669 10%, var(--m-surface)) !important; }
+.rv-color-amber { background: color-mix(in srgb, #d97706 10%, var(--m-surface)) !important; }
+.rv-color-rose { background: color-mix(in srgb, #e11d48 10%, var(--m-surface)) !important; }
+.rv-color-violet { background: color-mix(in srgb, #7c3aed 10%, var(--m-surface)) !important; }
+
+.rv-table-scroll, .rv-day-table { overflow: auto; border-radius: 10px; border: 0.5px solid var(--rv-hairline); }
+.rv-day-table { max-height: 300px; }
+.rv-table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--rv-surface); }
+.rv-table :is(td, th) { border-bottom: 0.5px solid var(--rv-hairline); border-right: 0.5px solid var(--rv-hairline); text-align: start; padding: 8px; min-width: 90px; }
+.rv-table th { background: var(--rv-subtle-bg); font-weight: 550; font-size: 12px; color: var(--rv-muted); }
+.rv-table td:first-child { min-width: 145px; }
+
+/* Metrics, Trends, Curve & Heatmap */
+.rv-metrics, .rv-card-parameters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.rv-metrics > div, .rv-card-parameters > div {
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--rv-subtle-bg);
+  border: 0.5px solid var(--rv-hairline);
+}
+
+.rv-metrics strong {
+  display: block;
+  font-family: var(--rv-mono);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.rv-metrics small, .rv-card-parameters dt {
+  display: block;
+  color: var(--rv-muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.rv-card-parameters dd {
+  margin: 3px 0 0;
+  font-size: 13px;
+  font-family: var(--rv-mono);
+  font-weight: 600;
+}
+
+.rv-trend { height: 76px; display: flex; align-items: end; gap: 2px; }
+.rv-trend span { min-width: 1px; flex: 1 1 0; height: var(--rv-level); background: var(--m-accent); border-radius: 2px 2px 0 0; }
+.rv-bar-row, .rv-load { display: grid; grid-template-columns: minmax(52px, auto) minmax(40px, 1fr) max-content; align-items: center; gap: 8px; }
+.rv-bar-row > span { font-size: 13px; }
+.rv-bar { height: 5px; display: block; background: var(--m-accent-soft); border-radius: 999px; overflow: hidden; }
+.rv-bar > i { display: block; height: 100%; background: var(--m-accent); border-radius: 999px; }
+.rv-curve { color: var(--m-accent-ink); }
+.rv-curve svg { display: block; width: 100%; max-height: 150px; }
+.rv-heatmap { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 9px); grid-auto-columns: 9px; gap: 2px; overflow-x: auto; }
+.rv-heatmap i { background: var(--m-surface-active); border-radius: 2px; }
+.rv-heatmap i[data-level="1"] { background: color-mix(in srgb, var(--m-accent) 30%, var(--m-surface)); }
+.rv-heatmap i[data-level="2"] { background: color-mix(in srgb, var(--m-accent) 50%, var(--m-surface)); }
+.rv-heatmap i[data-level="3"] { background: color-mix(in srgb, var(--m-accent) 75%, var(--m-surface)); }
+.rv-heatmap i[data-level="4"] { background: var(--m-accent); }
+.rv-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.rv-document { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; font-family: var(--rv-mono); line-height: 1.55; }
+
+.rv-gallery-props { display: grid; gap: 4px; color: var(--rv-muted); min-width: 0; font-size: 12px; }
+.rv-gallery-props > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rv-gallery-props.is-wrapped > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-gallery-props.is-compact { display: flex; flex-wrap: wrap; }
+.rv-limit-title > [data-rv="detail"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* 320px Ultra-Narrow Viewport Refinements */
+@media (max-width: 355px) {
+  .rv-work .rv-paper, .rv-dialog .rv-paper { padding: 14px; }
+  .rv-work .rv-local-tabs .rv-btn { font-size: 12px; padding-inline: 4px; gap: 3px; }
+  .rv-work .rv-btn { padding-inline: 10px; font-size: 12.5px; }
+  .rv-ratings { gap: 4px; }
+  .rv-work .rv-ratings button strong { font-size: 12px; }
+  .rv-study-question { font-size: 16px; }
+}
+
+/* Reserve the prototype's overlaid tab bar so the last row remains tappable. */
+#m-main:has(.rv-work:not(.rv-screen-study)) { margin-bottom: 68px; padding-bottom: 16px; }
+.rv-choices button.is-selected { background: var(--m-accent-soft); border-color: var(--m-accent-border); }
+.phone-screen:has(.rv-screen-study) .m-toast { top: 56px; bottom: auto; pointer-events: none; }
+.phone-screen:has(.rv-screen-study) #m-toast-action { pointer-events: auto; }
+
+/* Conditional AI Inbox Banner on Today View (invisible when 0 drafts) */
+.rv-work .rv-inbox-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  min-height: 44px;
+  border-radius: 13px;
+  border: 0.5px solid var(--rv-hairline);
+  background: var(--rv-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  color: var(--m-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+.rv-work .rv-inbox-banner:hover { background: var(--rv-subtle-bg); }
+.rv-work .rv-inbox-banner:active { transform: scale(0.99); }
+
+.rv-inbox-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.rv-inbox-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m-accent);
+  flex: none;
+}
+
+.rv-inbox-banner-cta {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--rv-muted);
+  white-space: nowrap;
+}
+
+/* Pre-selected Target Deck Chip inside Inbox Card */
+.rv-work .rv-deck-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 155px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 0.5px solid var(--rv-hairline);
+  background: var(--rv-subtle-bg);
+  color: var(--rv-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.rv-work .rv-deck-chip:hover {
+  background: var(--m-surface-active);
+  color: var(--m-ink);
+}
+.rv-deck-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 355px) {
+  .rv-work .rv-deck-chip { max-width: 112px; font-size: 11.5px; }
+}
+
+/* ==========================================================================
+   Notion Database Views (List & Gallery Only) + Clean Folder Grouping + Editor Chips
+   ========================================================================== */
+
+/* Notion-style inline view switcher */
+.rv-db-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rv-db-tabs::-webkit-scrollbar { display: none; }
+
+.rv-work .rv-db-tab {
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--rv-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.rv-work .rv-db-tab:hover { background: var(--m-surface-hover); color: var(--m-ink); }
+.rv-work .rv-db-tab[aria-pressed="true"] {
+  background: var(--m-surface-active);
+  color: var(--m-ink);
+  font-weight: 600;
+}
+
+/* Notion Light List Row inside Inset List */
+.rv-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  min-height: 52px;
+  background: transparent;
+  transition: background-color 0.12s ease;
+}
+.rv-list-row + .rv-list-row { border-top: 0.5px solid var(--rv-hairline); }
+.rv-list-row:hover { background: var(--rv-subtle-bg); }
+.rv-library-list.rv-density-compact .rv-list-row { padding: 8px 12px; min-height: 44px; }
+.rv-library-list.rv-density-spacious .rv-list-row { padding: 15px 16px; }
+
+.rv-list-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0 !important;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.rv-list-row-title {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.45;
+  color: var(--m-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.rv-list-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--rv-subtle);
+}
+
+/* Notion Light Gallery Card */
+.rv-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.rv-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 0.5px solid var(--rv-hairline);
+  background: var(--rv-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  overflow: hidden;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.rv-gallery-card:hover {
+  border-color: var(--rv-border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.rv-library-list.rv-density-compact .rv-gallery-card { padding: 10px; gap: 6px; }
+.rv-library-list.rv-density-spacious .rv-gallery-card { padding: 15px; gap: 10px; }
+
+.rv-gallery-cover-wrap {
+  margin: -12px -12px 2px;
+  border-bottom: 0.5px solid var(--rv-hairline);
+  overflow: hidden;
+  background: var(--rv-subtle-bg);
+}
+.rv-gallery-cover-wrap .rv-cover {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  aspect-ratio: 1.65;
+}
+
+.rv-gallery-title {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0 !important;
+  text-align: start;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--m-ink);
+  cursor: pointer;
+}
+.rv-limit-title .rv-gallery-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.rv-gallery-excerpt {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--rv-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.rv-gallery-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.rv-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--m-surface-active);
+  color: var(--rv-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rv-tag-pill.is-due { background: var(--m-accent-soft); color: var(--m-accent-ink); }
+.rv-tag-pill.is-mastered { background: var(--m-green-soft); color: #047857; }
+.rv-tag-pill.is-suspended { background: var(--m-surface-active); color: var(--rv-subtle); }
+[data-theme="dark"] .rv-tag-pill.is-mastered { color: #34D399; }
+
+/* Desktop-Parity Library Tree (Clean Outline Folder & Stacked-Card Icons) */
+.rv-lib-tree {
+  min-width: 0;
+  overflow: hidden;
+  border: 0.5px solid var(--rv-hairline);
+  border-radius: var(--rv-radius-lg);
+  background: var(--rv-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025), 0 4px 12px -4px rgba(15, 23, 42, 0.035);
+  padding: 6px;
+  display: grid;
+  gap: 2px;
+}
+.rv-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 2px 4px 2px 6px;
+  border-radius: 10px;
+  transition: background-color 0.12s ease;
+}
+.rv-tree-row:hover {
+  background: var(--rv-subtle-bg);
+}
+.rv-work .rv-tree-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px !important;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--m-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.rv-tree-chevron {
+  width: 14px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--rv-subtle);
+  flex: none;
+  transition: transform 0.14s ease;
+}
+.rv-tree-btn[aria-expanded="true"] .rv-tree-chevron,
+.rv-tree-toggle[aria-expanded="true"] {
+  transform: rotate(90deg);
+}
+.rv-tree-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rv-tree-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--rv-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.rv-tree-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--m-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rv-tree-label.is-folder {
+  font-weight: 550;
+}
+.rv-tree-count {
+  font-family: var(--rv-mono);
+  font-size: 12px;
+  color: var(--rv-subtle);
+  flex: none;
+  padding-inline: 2px;
+}
+.rv-tree-due {
+  font-family: var(--rv-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--m-accent-soft);
+  color: var(--m-accent-ink);
+  flex: none;
+}
+.rv-tree-children {
+  min-width: 0;
+  margin-left: 13px;
+  padding-left: 10px;
+  border-left: 1px solid var(--rv-hairline);
+  display: grid;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.rv-tree-root-indent {
+  padding-left: 18px;
+}
+
+/* Fixed-Height Preview Dialog (zero layout jump on reveal/hide answer) */
+.rv-dialog-fixed {
+  block-size: min(560px, calc(100dvh - 48px));
+}
+.rv-dialog-fixed .rv-dialog-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.rv-preview-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.rv-preview-dock {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 0.5px solid var(--rv-hairline);
+  background: var(--rv-surface);
+}
+.rv-preview-dock .rv-btn {
+  flex: 1 1 0;
+}
+
+/* Notion-style Editor Optional Property Add Chips & Clean Inline Blocks */
+.rv-editor-prop-block {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--rv-hairline);
+}
+.rv-editor-prop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rv-muted);
+}
+.rv-editor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--rv-hairline);
+}
+.rv-dialog .rv-editor-chip {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 0.5px dashed var(--rv-border);
+  background: transparent;
+  color: var(--rv-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.rv-dialog .rv-editor-chip:hover {
+  background: var(--rv-subtle-bg);
+  color: var(--m-ink);
+  border-style: solid;
+}
+
+.rv-demo-link {
+  color: inherit;
+  text-decoration: none;
+}

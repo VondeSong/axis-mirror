@@ -1,0 +1,91 @@
+.ha-panel .ha-memory-trigger{flex:0 0 auto;width:auto;gap:5px;padding-inline:5px;position:relative}
+.ha-memory-trigger>span{font-size:12px;white-space:nowrap}
+.ha-memory-trigger .ha-memory-trigger-full{display:none}
+.ha-memory-trigger[data-memory-enabled=true]::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);top:4px;left:20px}
+.ha-panel .ha-memory-permissions{width:min(350px,calc(100cqw - 32px));right:auto;max-height:min(560px,calc(100cqh - 160px));padding:10px 12px}
+.ha-memory-permissions .ha-menu-heading{padding-bottom:10px}
+.ha-memory-settings-section{padding:0 4px 10px}
+.ha-memory-settings-section h3,.ha-memory-saving h3{margin:0 0 5px;font-size:11px;font-weight:500;color:var(--muted)}
+.ha-memory-settings-section p,.ha-memory-saving p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.ha-memory-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;font-size:13px}
+.ha-memory-switch>span{min-width:0;overflow-wrap:anywhere}
+.ha-memory-switch>input{appearance:none;position:relative;flex:none;width:34px;height:21px;margin:0;border:1px solid var(--line);border-radius:20px;background:var(--surface-2);cursor:pointer}
+.ha-memory-switch>input::before{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--muted)}
+.ha-memory-switch>input:checked{background:var(--accent);border-color:var(--accent)}
+.ha-memory-switch>input:checked::before{left:15px;background:var(--on-accent,#fff)}
+.ha-memory-switch>input:disabled{cursor:not-allowed;opacity:.5}
+.ha-memory-scope-setting{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:9px;margin-top:5px;font-size:12px;color:var(--muted)}
+.ha-memory-scope-setting>select,.ha-memory-manager-controls>select{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;text-overflow:ellipsis}
+.ha-memory-scope-setting>select:disabled{opacity:.55}
+.ha-memory-saving{border-top:1px solid var(--line);padding:10px 4px}
+.ha-memory-save-status{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.ha-memory-save-status>svg{flex:none;color:var(--muted)}
+.ha-memory-permissions .ha-memory-saving>.ha-menu-choice{padding:7px 0;min-height:38px}
+.ha-memory-auto-confirm{margin-top:7px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text);font-size:12px}
+.ha-memory-permissions .ha-memory-save-note{margin:7px 4px 2px;color:var(--muted);font-size:10px;line-height:1.5}
+.ha-memory-manage-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 4px 4px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text);font:inherit;text-align:left}
+.ha-memory-manage-link>span{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0;font-size:12px}
+.ha-memory-manage-link small{color:var(--muted);font-size:10px}
+.ha-memory-manage-link>svg{flex:none;color:var(--muted)}
+.ha-panel .ha-memory-manager{inset:7px;z-index:30;width:auto;max-height:none;display:flex;flex-direction:column;overflow:hidden;padding:14px;border-radius:13px;box-shadow:0 8px 28px color-mix(in srgb,var(--text) 10%,transparent)}
+.ha-memory-manager>.ha-menu-heading{padding:0 0 5px}
+.ha-memory-manager .ha-memory-demo-note{margin:0 0 14px;font-size:11px;color:var(--muted)}
+.ha-memory-manager-controls{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:12px;font-size:12px}
+.ha-memory-manager-controls>label{color:var(--muted)}
+.ha-memory-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);flex:none}
+.ha-memory-tabs>button{display:flex;align-items:center;gap:6px;min-height:36px;padding:7px 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font:inherit;font-size:12px}
+.ha-memory-tabs>button[aria-pressed=true]{border-bottom-color:var(--text);color:var(--text)}
+.ha-memory-tabs small{font-size:10px;color:var(--muted)}
+.ha-memory-list{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 2px}
+.ha-memory-empty{margin:0;padding:28px 0;color:var(--muted);text-align:center;font-size:12px}
+.ha-memory-manager .ha-memory-entry{border-bottom:1px solid var(--line)}
+.ha-memory-entry>summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:10px 3px;list-style:none;cursor:pointer}
+.ha-memory-entry>summary::-webkit-details-marker{display:none}
+.ha-memory-entry>summary>span{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.ha-memory-entry>summary>small{font-size:10px;color:var(--muted)}
+.ha-memory-entry>summary>svg{flex:none;color:var(--muted)}
+.ha-memory-entry[open]>summary>svg{transform:rotate(180deg)}
+.ha-memory-entry-body{padding:0 3px 12px}
+.ha-memory-history{margin-top:10px;color:var(--muted);font-size:11px}
+.ha-memory-history>summary{cursor:pointer;width:fit-content;padding:3px 0}
+.ha-memory-history>ol{list-style:none;margin:6px 0 0;padding:0}
+.ha-memory-history li{padding:9px 0;border-bottom:1px solid var(--line)}
+.ha-memory-history time{display:block;margin-bottom:7px;font-size:10px}
+.ha-memory-history li>div{padding:6px 8px;margin:4px 0;border-left:2px solid var(--line);color:var(--text)}
+.ha-memory-history :is(small,strong){display:block;overflow-wrap:anywhere;font-size:11px}
+.ha-memory-history small{color:var(--muted);margin-bottom:4px}
+.ha-memory-history strong{font-weight:500}
+.ha-memory-history li p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;color:var(--text)}
+.ha-memory-manager>.ha-memory-edit-notice{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.ha-memory-content{margin:0;color:var(--text);font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.ha-memory-meta,.ha-memory-source{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.ha-memory-entry[data-memory-state=inactive]>.ha-memory-entry-body>.ha-memory-content{color:var(--muted)}
+.ha-memory-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:9px}
+.ha-memory-actions>button,.ha-memory-feedback>button{min-height:30px;padding:5px 9px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--text);font:inherit;font-size:12px}
+.ha-memory-actions>button:hover:not(:disabled),.ha-memory-feedback>button:hover{background:var(--surface-2)}
+.ha-memory-actions>.ha-memory-primary{background:var(--text);color:var(--surface);border-color:var(--text)}
+.ha-memory-actions>.ha-memory-primary:hover:not(:disabled){background:var(--text);filter:brightness(.94)}
+.ha-memory-actions>.ha-memory-danger{border-color:var(--line);background:var(--surface-2)}
+.ha-memory-proposal{padding:12px 13px;margin:16px 0;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.ha-memory-eyebrow{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:11px;margin-bottom:7px}
+.ha-memory-eyebrow>small{margin-left:auto;font-size:10px}
+.ha-memory-origin{margin-top:7px}
+.ha-memory-origin>summary{width:fit-content;cursor:pointer;color:var(--muted);font-size:11px}
+.ha-memory-origin>p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.ha-memory-list>.ha-memory-proposal{margin:8px 0 12px}
+.ha-memory-editor{display:flex;flex-direction:column;gap:9px;padding:5px 0}
+.ha-memory-editor>label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:11px}
+.ha-memory-editor :is(input,textarea,select){width:100%;min-width:0;max-width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;font-size:13px}
+.ha-memory-editor>label>textarea{resize:vertical;min-height:82px;max-height:220px;line-height:1.6}
+.ha-memory-editor>p{margin:0;color:var(--muted);font-size:11px}
+.ha-memory-editor .ha-memory-actions{margin-top:0}
+.ha-memory-forget{margin-top:10px;padding:10px;border-radius:8px;background:var(--surface-2)}
+.ha-memory-forget>p{margin:0;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.ha-memory-feedback{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px;color:var(--muted);font-size:11px;line-height:1.5;flex:none}
+.ha-memory-feedback>span{min-width:0;overflow-wrap:anywhere}
+.ha-memory-feedback>button{flex:none}
+.ha-memory-manager-footer{display:flex;flex-direction:column;gap:4px;flex:none;padding:12px 1px 0;margin-top:5px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.ha-memory-manager-footer>small{font-size:10px}
+@container hub-assistant (min-width:600px){.ha-memory-trigger .ha-memory-trigger-full{display:inline}.ha-memory-trigger .ha-memory-trigger-short{display:none}}
+@container hub-assistant (max-width:420px){.ha-memory-trigger>span{display:none}.ha-panel .ha-memory-trigger{width:30px;flex-basis:30px;padding:0}.ha-panel .ha-memory-manager{inset:4px;padding:12px}.ha-memory-manager-controls{grid-template-columns:50px minmax(0,1fr)}}
+@media(pointer:coarse){.ha-memory-switch{min-height:44px}.ha-memory-actions>button,.ha-memory-tabs>button,.ha-memory-manage-link,.ha-memory-feedback>button{min-height:44px}.ha-memory-editor :is(input,textarea,select),.ha-memory-scope-setting>select,.ha-memory-manager-controls>select{font-size:16px;min-height:44px}}

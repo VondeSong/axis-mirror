@@ -1,0 +1,3449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axis 助手</title>
+  <style>
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-well: #F7F8FA;
+      --bg-soft: rgba(15, 23, 42, 0.04);
+      --bg-hover: rgba(15, 23, 42, 0.065);
+
+      --ink-primary: #18181B;
+      --ink-body: #27272A;
+      --ink-secondary: #52525B;
+      --ink-tertiary: #71717A;
+
+      --stage-ink: var(--foreground, #18181B);
+      --stage-muted: var(--muted-foreground, #71717A);
+
+      --accent: #0A66D6;
+      --accent-hover: #0854B3;
+      --accent-soft: #F2F7FF;
+      --accent-border: rgba(10, 102, 214, 0.24);
+
+      --green: #156E44;
+      --green-soft: #F1FAF5;
+      --green-border: rgba(21, 110, 68, 0.24);
+
+      --amber: #9A5506;
+      --amber-soft: #FEF8EE;
+      --amber-border: rgba(180, 108, 12, 0.26);
+
+      --hairline: rgba(15, 23, 42, 0.085);
+      --hairline-strong: rgba(15, 23, 42, 0.15);
+
+      --shadow-paper: 0 1px 2px rgba(15, 23, 42, 0.035), 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+      --shadow-capsule: 0 1px 2px rgba(15, 23, 42, 0.045), 0 6px 16px -6px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-capsule-hover: 0 2px 5px rgba(15, 23, 42, 0.06), 0 10px 22px -8px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-sheet: 0 12px 30px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(10, 102, 214, 0.20);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       STAGE: Transparent Outer, Natural Height, Responsive Fluid Column
+       ========================================================================= */
+    .stage {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 6px 4px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: transparent;
+    }
+
+    .paper {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-paper);
+    }
+
+    /* =========================================================================
+       QUIET TOP BAR
+       ========================================================================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      padding: 2px 2px 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--stage-ink);
+    }
+
+    .demo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .demo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       BUTTONS & BADGES
+       ========================================================================= */
+    .btn {
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-well);
+      border-color: rgba(15, 23, 42, 0.24);
+      color: var(--ink-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #2D2D32;
+      border-color: #2D2D32;
+      color: #FFFFFF;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #E5EFFF;
+      border-color: rgba(10, 102, 214, 0.36);
+      color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-soft);
+      color: var(--ink-primary);
+    }
+
+    .btn-sm {
+      min-height: 28px;
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .badge-neutral {
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      border: 1px solid rgba(15, 23, 42, 0.055);
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(10, 102, 214, 0.16);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(21, 110, 68, 0.16);
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(180, 108, 12, 0.16);
+    }
+
+    /* =========================================================================
+       HOME VIEW: ENTRY COMPOSER + 4 LIGHT CAPSULES + LIGHTWEIGHT RECENT LIST
+       ========================================================================= */
+    .ask-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opening {
+      padding: clamp(16px, 4vw, 32px) 3px 7px;
+      max-width: 75ch;
+      color: var(--stage-ink);
+    }
+
+    .opening button {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: clamp(21px, 3.8vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      text-align: left;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .opening p {
+      margin: 8px 0 0;
+      color: var(--stage-muted);
+      font-size: 14px;
+    }
+
+    .more-findings > summary, .reply-ideas > summary {
+      cursor: pointer;
+      color: var(--stage-muted);
+      padding: 6px 2px;
+      font-size: 13px;
+    }
+
+    .more-findings[open] > summary { margin-bottom: 5px; }
+    .reply-ideas > summary { color: var(--ink-secondary); font-size: 12px; }
+    .reply-ideas .suggest-row { margin-top: 4px; }
+
+    .ask-card {
+      padding: 10px 10px 10px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-paper);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .ask-card:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 2px 10px -4px rgba(10, 102, 214, 0.14), 0 0 0 3px rgba(10, 102, 214, 0.08);
+    }
+
+    .ask-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .ask-textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 26px;
+      max-height: 120px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      line-height: 1.55;
+      padding: 4px 0;
+      color: var(--ink-primary);
+      resize: none;
+      outline: none;
+    }
+
+    .ask-textarea::placeholder {
+      color: var(--ink-tertiary);
+    }
+
+    .capsule-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 1px 2px;
+    }
+
+    .capsule {
+      min-height: 36px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow-capsule);
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+    }
+
+    .capsule:hover {
+      border-color: rgba(15, 23, 42, 0.22);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-capsule-hover);
+      transform: translateY(-1px);
+    }
+
+    .capsule:active {
+      transform: translateY(0);
+    }
+
+    .capsule-pip {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .pip-change { background: #C47A16; }
+    .pip-experience { background: #2D7A56; }
+    .pip-pattern { background: #4B63A6; }
+    .pip-tradeoff { background: #0A66D6; }
+
+    /* Resume banner when user leaves a conversation and returns to home */
+    .resume-strip {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #094A9B;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .resume-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .resume-strip-preview {
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Lightweight recent findings section on home */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 2px 2px 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--stage-ink);
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--stage-muted);
+    }
+
+    .recent-list {
+      overflow: hidden;
+    }
+
+    .recent-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 120ms ease;
+    }
+
+    .recent-row:last-child {
+      border-bottom: none;
+    }
+
+    .recent-row:hover {
+      background: var(--bg-well);
+    }
+
+    .recent-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .recent-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--ink-primary);
+    }
+
+    .recent-row:hover .recent-title {
+      color: var(--accent);
+    }
+
+    .recent-summary {
+      font-size: 13px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+
+    .recent-meta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      padding-top: 2px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .recent-go {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* Local delegations strip (only visible if user explicitly delegated one) */
+    .delegation-bar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delegation-bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .delegation-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-body);
+    }
+
+    /* =========================================================================
+       SAMPLE CORPUS DRAWER (Docs + Revision Toggles)
+       ========================================================================= */
+    .scope-drawer {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scope-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scope-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .scope-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scope-item {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-well);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scope-doc-open {
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .scope-doc-open:hover .scope-doc-name {
+      color: var(--accent);
+    }
+
+    .scope-doc-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .scope-doc-meta {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .scope-rev-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .rev-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .rev-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .rev-pill.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       INLINE ON-DEMAND SOURCE SHEET
+       ========================================================================= */
+    .source-sheet {
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+    }
+
+    .source-sheet-head {
+      padding: 10px 15px;
+      background: #F8FAFF;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .source-sheet-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .source-sheet-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .source-sheet-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .source-text {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--ink-body);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .source-mark {
+      background: rgba(10, 102, 214, 0.14);
+      color: var(--ink-primary);
+      padding: 1px 3px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* =========================================================================
+       THREAD VIEW: SINGLE CONTINUOUS CONVERSATION + SINGLE COMPOSER
+       ========================================================================= */
+    .thread-shell {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-stream {
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-user {
+      align-items: flex-end;
+    }
+
+    .msg-user-bubble {
+      max-width: 86%;
+      padding: 9px 14px;
+      border-radius: 14px 14px 4px 14px;
+      background: #F3F4F6;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      color: var(--ink-primary);
+      font-size: 14px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-assistant {
+      align-items: stretch;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.055);
+    }
+
+    .msg-assistant:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .msg-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .msg-speaker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ink-primary);
+    }
+
+    .msg-provenance {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      line-height: 1.5;
+    }
+
+    .msg-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .msg-prose p {
+      margin: 0;
+    }
+
+    .msg-prose strong {
+      color: var(--ink-primary);
+      font-weight: 620;
+    }
+
+    .msg-bullets {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .msg-bullets li {
+      color: var(--ink-body);
+    }
+
+    /* Dynamic visual blocks inside assistant messages */
+    .draft-box {
+      margin-top: 4px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #FAFBFD;
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .draft-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .draft-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .draft-content {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      font-size: 14px;
+      line-height: 1.66;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .draft-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Grounded Comparison Table */
+    .compare-box {
+      margin-top: 4px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-paper);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.56;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      overflow-wrap: anywhere;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table thead th {
+      background: var(--bg-well);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .compare-table tbody th {
+      width: 96px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: #FCFDFE;
+    }
+
+    .compare-col-rec {
+      background: #F6FBF8;
+    }
+
+    /* 6-Session Pattern Matrix */
+    .pattern-box {
+      margin-top: 4px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .session-cell {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .session-cell.is-ontime {
+      border-color: rgba(21, 110, 68, 0.24);
+    }
+
+    .session-cell.is-delayed {
+      border-color: rgba(180, 108, 12, 0.28);
+    }
+
+    .session-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .session-tag-ok {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .session-tag-late {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .session-desc {
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .session-note {
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 6px;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    .pattern-foot {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* Interactive Checklist */
+    .checklist-box {
+      margin-top: 4px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.is-done {
+      color: var(--ink-tertiary);
+      text-decoration: line-through;
+    }
+
+    /* Honest Boundary / Delegation Receipt Box */
+    .callout-box {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .callout-box.is-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: #135A37;
+    }
+
+    /* On-demand Citation Chips */
+    .cite-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .cite-chip {
+      min-height: 27px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .cite-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cite-chip-sub {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    /* Single Unified Composer at bottom of Thread */
+    .composer-dock {
+      padding: 12px 16px 14px;
+      background: #FAFBFD;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .suggest-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .suggest-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+
+    .suggest-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .thread-input-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 7px 8px 7px 12px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline-strong);
+      transition: border-color 130ms ease, box-shadow 130ms ease;
+    }
+
+    .thread-input-wrap:focus-within {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px rgba(10, 102, 214, 0.08);
+    }
+
+    .composer-hint {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       RESPONSIVE: MOBILE (~360px) & COMPACT WIDTHS
+       ========================================================================= */
+    @media (max-width: 640px) {
+      .scope-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pattern-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stage {
+        padding: 4px 2px 18px;
+        gap: 11px;
+      }
+
+      .ask-card {
+        padding: 9px 10px;
+      }
+
+      .ask-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ask-form .btn {
+        width: 100%;
+      }
+
+      .capsule-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .capsule {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .recent-row {
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 13px;
+      }
+
+      .recent-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .chat-stream {
+        padding: 14px 13px 12px;
+        gap: 15px;
+      }
+
+      .msg-user-bubble {
+        max-width: 94%;
+      }
+
+      .pattern-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .compare-table thead {
+        display: none;
+      }
+
+      .compare-table,
+      .compare-table tbody,
+      .compare-table tr,
+      .compare-table th,
+      .compare-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .compare-table tbody th {
+        width: 100%;
+        background: var(--bg-well);
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .compare-table td {
+        padding: 7px 10px;
+      }
+
+      .compare-table td::before {
+        content: attr(data-col) "：";
+        font-weight: 600;
+        color: var(--ink-secondary);
+      }
+
+      .composer-dock {
+        padding: 10px 12px 12px;
+      }
+
+      .thread-input-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 10px;
+      }
+
+      .thread-input-wrap .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="stage"></div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         4 LIGHT PERSPECTIVE CAPSULES (Conversation Starters, NOT List Filters)
+         ======================================================================= */
+      const PERSPECTIVES = [
+        {
+          key: 'change',
+          label: '有什么变化',
+          pipClass: 'pip-change'
+        },
+        {
+          key: 'experience',
+          label: '以前怎么做的',
+          pipClass: 'pip-experience'
+        },
+        {
+          key: 'pattern',
+          label: '有没有规律',
+          pipClass: 'pip-pattern'
+        },
+        {
+          key: 'tradeoff',
+          label: '该怎么选',
+          pipClass: 'pip-tradeoff'
+        }
+      ];
+
+      /* =======================================================================
+         OFFLINE TRACEABLE SAMPLE CORPUS (8 Docs + Multi-Revision + Exact Passages)
+         ======================================================================= */
+      const SOURCES = {
+        'lib-notice': {
+          id: 'lib-notice',
+          channel: 'Craft · 社区信息库',
+          title: '《周末开放调整》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 3 日公告',
+              date: '12 月 3 日',
+              updatedAt: '2026-12-03 09:10',
+              status: '馆方公告',
+              passages: {
+                closed: '12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。',
+                west: '请计划周六到东馆借还图书的读者提前改期，或前往西馆服务台办理。'
+              },
+              body:
+                '【小桥社区图书馆开放通知】\n' +
+                '发布日期：2026-12-03 09:10\n\n' +
+                '因东馆配电室年度检修，12 月 5 日（周六），小桥图书馆东馆闭馆一天，西馆正常开放。自助还书箱当日暂停使用。\n\n' +
+                '请计划周六到东馆借还图书的读者提前改期，或前往西馆服务台办理。'
+            },
+            v2: {
+              label: '12 月 4 日补充公告',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 08:30',
+              status: '补充公告',
+              passages: {
+                sunday: '东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。',
+                box: '自助还书箱于 12 月 5 日仍暂停使用，12 月 6 日早 9 点起恢复。'
+              },
+              body:
+                '【小桥社区图书馆开放通知 · 修订版】\n' +
+                '更新日期：2026-12-04 08:30\n\n' +
+                '因东馆配电室年度检修，东馆 12 月 5 日闭馆安排不变，但增设 12 月 6 日（周日）09:00–17:00 临时加开窗口，并免除原定周六到期图书 2 天逾期费。\n\n' +
+                '自助还书箱于 12 月 5 日仍暂停使用，12 月 6 日早 9 点起恢复。'
+            }
+          }
+        },
+        'lib-todo': {
+          id: 'lib-todo',
+          channel: '滴答清单 · 个人待办',
+          title: '《周六还书计划》',
+          defaultRev: 'active',
+          revisions: {
+            active: {
+              label: '原定待办',
+              date: '12 月 1 日',
+              updatedAt: '2026-12-01 20:15',
+              status: '进行中',
+              passages: {
+                plan: '12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。'
+              },
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）上午\n' +
+                '当前状态：进行中\n\n' +
+                '备注：12 月 5 日去小桥图书馆东馆还书（《设计心理学》《系统之美》，借阅到期日 12 月 5 日）。顺便带借书证。'
+            },
+            cancelled: {
+              label: '续借后取消',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 10:06',
+              status: '已取消',
+              passages: {
+                cancelled: '已改线上续借，取消 12 月 5 日东馆还书行程。'
+              },
+              body:
+                '待办标题：周六还书计划\n' +
+                '计划日期：2026-12-05（周六）\n' +
+                '当前状态：已取消（2026-12-04 10:06）\n\n' +
+                '备注：已改线上续借，取消 12 月 5 日东馆还书行程。'
+            }
+          }
+        },
+        'lib-renew': {
+          id: 'lib-renew',
+          channel: 'Obsidian · 日常记录',
+          title: '《12 月借阅处理记录》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 4 日记录',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 10:05',
+              status: '借阅记录',
+              passages: {
+                renewed: '《设计心理学》《系统之美》已在线上完成续借至 12 月 19 日，周六不用去东馆了。'
+              },
+              body:
+                '# 12 月借阅处理记录\n' +
+                '记录时间：2026-12-04 10:05\n\n' +
+                '- 《设计心理学》《系统之美》已在线上完成续借至 12 月 19 日，周六不用去东馆了。\n' +
+                '- 下下周末顺路再去归还。'
+            }
+          }
+        },
+        'lib-old-note': {
+          id: 'lib-old-note',
+          channel: 'Obsidian · 随记',
+          title: '《去年借书游记》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '去年 11 月记录',
+              date: '2025 年 11 月',
+              updatedAt: '2025-11-18 16:40',
+              status: '旧游记',
+              passages: {
+                westOld: '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。'
+              },
+              body:
+                '# 去年借书游记\n' +
+                '日期：2025-11-18\n\n' +
+                '上次在小桥图书馆西馆借了两本建筑画册，窗边座位很安静。'
+            }
+          }
+        },
+        'craft-schedule': {
+          id: 'craft-schedule',
+          channel: 'Craft & 滴答 · 活动筹备',
+          title: '《本周手工课排期与物料》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 2 日排期',
+              date: '12 月 2 日',
+              updatedAt: '2026-12-02 16:10',
+              status: '筹备中',
+              passages: {
+                schedule: '周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。',
+                families: '预计人数：目前已报名 12 组家庭。'
+              },
+              body:
+                '# 本周手工课排期备忘\n' +
+                '更新时间：2026-12-02 16:10\n\n' +
+                '- 场地：周日（12/6）14:00–16:00 二楼活动室已确认；周六场地申请仍待回复；彩纸物流预计周五（12/4）送达。\n' +
+                '- 预计人数：目前已报名 12 组家庭。\n' +
+                '- 备注：若周六场地获批且彩纸提前签收，再看要不要提前一天。'
+            },
+            v2: {
+              label: '12 月 4 日更新',
+              date: '12 月 4 日',
+              updatedAt: '2026-12-04 11:20',
+              status: '场地与物流已更新',
+              passages: {
+                schedule: '物业刚回信确认周六（12/5）14:00–16:00 二楼活动室也可使用；彩纸已于今早 10:40 在门卫室签收。',
+                sundayKeep: '周日（12/6）的原预约仍保留，可最晚在周五下午前取消其中一天。',
+                families: '预计人数：目前已报名 12 组家庭。'
+              },
+              body:
+                '# 本周手工课排期备忘\n' +
+                '更新时间：2026-12-04 11:20\n\n' +
+                '- 场地与物料：物业刚回信确认周六（12/5）14:00–16:00 二楼活动室也可使用；彩纸已于今早 10:40 在门卫室签收。\n' +
+                '- 周日（12/6）的原预约仍保留，可最晚在周五下午前取消其中一天。\n' +
+                '- 预计人数：目前已报名 12 组家庭。'
+            }
+          }
+        },
+        'craft-reviews': {
+          id: 'craft-reviews',
+          channel: 'Obsidian · 活动复盘',
+          title: '《手工课复盘合集（6 次完整记录）》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '11 月 28 日整理',
+              date: '11 月 28 日',
+              updatedAt: '2026-11-28 21:10',
+              status: '活动复盘',
+              passages: {
+                door: '第 3 次复盘（二楼活动室）：有三位家长按旧习惯走到了旧楼；当时记下的改法是，报名通知里加上「从东门进，上二楼」。',
+                materials: '第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。第 5 次临时换了两位义工，因材料包提前摆好仍按点开始。',
+                reschedule: '第 4 次复盘（临时改周六）：那次把周日的课提前到周六，因提前两天才发通知，14 组家庭里有 4 组临时来不了；当时记着「以后要改周六，最好周四晚前敲定」。',
+                incomplete: '完整记录次数：6 次（另有 2 次只记了签到人数，没记开场经过，未纳入比较）'
+              },
+              body:
+                '# 社区手工课复盘摘要（2026-09 至 2026-11）\n' +
+                '完整记录次数：6 次（另有 2 次只记了签到人数，没记开场经过，未纳入比较）\n\n' +
+                '- 开场情况：第 2、4、6 次在签到时才开始分材料，开场均推迟 10–15 分钟；第 1、3、5 次提前分好材料，均准时开场。第 5 次临时换了两位义工，因材料包提前摆好仍按点开始。\n' +
+                '- 第 3 次复盘（二楼活动室）：有三位家长按旧习惯走到了旧楼；当时记下的改法是，报名通知里加上「从东门进，上二楼」。\n' +
+                '- 第 4 次复盘（临时改周六）：那次把周日的课提前到周六，因提前两天才发通知，14 组家庭里有 4 组临时来不了；当时记着「以后要改周六，最好周四晚前敲定」。'
+            }
+          }
+        },
+        'craft-notice-draft': {
+          id: 'craft-notice-draft',
+          channel: 'Craft · 活动草稿',
+          title: '《本周手工课报名通知（草稿）》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '12 月 3 日草稿',
+              date: '12 月 3 日',
+              updatedAt: '2026-12-03 14:20',
+              status: '草稿',
+              passages: {
+                location: '地点：社区中心二楼活动室。剪刀由现场统一准备，家长带孩子按时签到即可。',
+                time: '时间：暂定 12 月 6 日（周日）14:00–16:00'
+              },
+              body:
+                '# 本周社区手工课报名通知（草稿）\n' +
+                '编辑时间：2026-12-03 14:20\n\n' +
+                '时间：暂定 12 月 6 日（周日）14:00–16:00\n' +
+                '地点：社区中心二楼活动室。剪刀由现场统一准备，家长带孩子按时签到即可。\n\n' +
+                '（待确认时间后发到家长群）'
+            }
+          }
+        },
+        'craft-supplies': {
+          id: 'craft-supplies',
+          channel: 'Obsidian · 活动备品',
+          title: '《手工课备品清单》',
+          defaultRev: 'v1',
+          revisions: {
+            v1: {
+              label: '11 月 29 日盘点',
+              date: '11 月 29 日',
+              updatedAt: '2026-11-29 19:05',
+              status: '备品记录',
+              passages: {
+                scissors: '儿童安全剪刀：完好 9 把，另有 3 把在第 6 次课后卡顿待换。',
+                glue: '固体胶：18 支，充足。',
+                paper: '彩色卡纸：余量较少，已网购新一批，预计 12 月 4 日送达。'
+              },
+              body:
+                '# 手工课备品清单\n' +
+                '盘点时间：2026-11-29 19:05\n\n' +
+                '- 儿童安全剪刀：完好 9 把，另有 3 把在第 6 次课后卡顿待换。\n' +
+                '- 固体胶：18 支，充足。\n' +
+                '- 彩色卡纸：余量较少，已网购新一批，预计 12 月 4 日送达。'
+            }
+          }
+        }
+      };
+
+      /* =======================================================================
+         HOME RECENT FINDINGS (Lightweight Entry Points — No Watch, No Forms)
+         ======================================================================= */
+      function getRecentFindings(corpusRevs, userNotes) {
+        const libNoticeRev = corpusRevs['lib-notice'] || 'v1';
+        const libTodoRev = corpusRevs['lib-todo'] || 'active';
+        const craftSchedRev = corpusRevs['craft-schedule'] || 'v1';
+
+        let libTitle = '周六去东馆还书可能会扑空';
+        let libSummary = '你打算那天去还的两本书正好到期。东馆的还书箱也停用，西馆服务台照常开放。';
+        let libDate = '12 月 3 日';
+        if (libTodoRev === 'cancelled') {
+          libTitle = '两本书已续借到 12 月 19 日，周六不用跑东馆';
+          libSummary = '原定周六的还书待办已取消，东馆闭馆不再影响行程。';
+          libDate = '12 月 4 日';
+        } else if (libNoticeRev === 'v2') {
+          libTitle = '东馆周日临时加开，晚一天还书免 2 天逾期费';
+          libSummary = '12 月 4 日补充公告新增周日 09:00–17:00 窗口，不用赶在周五前跑一趟。';
+          libDate = '12 月 4 日';
+        }
+
+        const craftTradeoffTitle = craftSchedRev === 'v2'
+          ? '周六场地和彩纸都已确认，改期前先看家长时间'
+          : '这周的手工课，先按周日定下来更稳';
+        const craftTradeoffSummary = craftSchedRev === 'v2'
+          ? '周六活动室获批且彩纸在门卫室签收；周日预约仍保留，但距周六窗口偏紧。'
+          : '周日的活动室已经订好。周六还在等场地回信，彩纸也在路上。';
+
+        const extraScissors = userNotes.extraScissors || 0;
+        const totalScissors = 9 + extraScissors;
+        const scissorsTitle = userNotes.bringOwnScissors
+          ? '通知准备改为请家长自带剪刀'
+          : totalScissors >= 12
+            ? '算上新补的剪刀，本周 12 组家庭够用了'
+            : '通知里写现场备剪刀，但顺手的儿童剪刀还差 ' + (12 - totalScissors) + ' 把';
+        const scissorsSummary = userNotes.bringOwnScissors
+          ? '你刚才补充决定让家长自带剪刀，发通知前记得把草稿里「现场统一准备」换掉。'
+          : totalScissors >= 12
+            ? '原清单 9 把加上你新补的 ' + extraScissors + ' 把，共 ' + totalScissors + ' 把。'
+            : '草稿写着现场统一准备；本周预计 12 组家庭，上次盘点完好儿童剪刀 9 把。';
+
+        return [
+          {
+            id: 'lib',
+            title: libTitle,
+            summary: libSummary,
+            date: libDate,
+            docCount: 2,
+            prompt: '查一下小桥图书馆周六还书的情况'
+          },
+          {
+            id: 'craft-tradeoff',
+            title: craftTradeoffTitle,
+            summary: craftTradeoffSummary,
+            date: craftSchedRev === 'v2' ? '12 月 4 日' : '12 月 2 日',
+            docCount: 2,
+            prompt: '比较一下周六和周日'
+          },
+          {
+            id: 'craft-door',
+            title: userNotes.noticeAddedDoor ? '报名通知里已经写上了东门入口' : '发报名通知前，可以加一句「从东门进」',
+            summary: userNotes.noticeAddedDoor ? '你刚才补充说，已经把入口加进草稿了。' : '上回有三位家长走到了旧楼，这周的草稿也只写了「二楼活动室」。',
+            date: '12 月 3 日',
+            docCount: 2,
+            prompt: '以前怎么做的？这次报名通知草稿有什么要补的？'
+          },
+          {
+            id: 'craft-pattern',
+            title: '晚开场的三堂手工课，都是签到时才开始分材料',
+            summary: '有完整记录的六堂课里，另外三堂都提前分好了材料，准时开场。',
+            date: '11 月 29 日',
+            docCount: 1,
+            prompt: '查一下 6 次手工课复盘的规律'
+          },
+          {
+            id: 'craft-scissors',
+            title: scissorsTitle,
+            summary: scissorsSummary,
+            date: '12 月 3 日',
+            docCount: 2,
+            prompt: '查一下这周手工课的剪刀和备品够不够'
+          }
+        ];
+      }
+
+      /* =======================================================================
+         STATE & PERSISTENCE (No Default Subscriptions, Single Continuous Thread)
+         ======================================================================= */
+      const STORAGE_KEY = 'axis-insight-home.conversational-demo.v2';
+
+      function createInitialState() {
+        return {
+          view: 'home', // 'home' | 'thread'
+          draftHome: '',
+          draftThread: '',
+          showScope: false,
+          openSource: null, // { docId, rev, passageId }
+          corpusRevs: {
+            'lib-notice': 'v1',
+            'lib-todo': 'active',
+            'craft-schedule': 'v1'
+          },
+          userNotes: {
+            extraScissors: 0,
+            bringOwnScissors: false,
+            noticeAddedDoor: false
+          },
+          delegations: [], // Empty by default! Only populated on explicit user delegation
+          messages: [], // Single continuous conversation preserved across topic changes & home visits
+          lastTopic: null,
+          lastFormat: 'prose',
+          checkedItems: {} // Local checklist state
+        };
+      }
+
+      function loadState() {
+        const fresh = createInitialState();
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fresh;
+          const saved = JSON.parse(raw);
+          if (saved && Array.isArray(saved.messages)) {
+            return Object.assign(fresh, saved, {
+              openSource: null,
+              corpusRevs: Object.assign({}, fresh.corpusRevs, saved.corpusRevs || {}),
+              userNotes: Object.assign({}, fresh.userNotes, saved.userNotes || {})
+            });
+          }
+        } catch (_) {}
+        return fresh;
+      }
+
+      function saveState() {
+        try {
+          const payload = JSON.stringify(state);
+          sessionStorage.setItem(STORAGE_KEY, payload);
+          localStorage.setItem(STORAGE_KEY, payload);
+        } catch (_) {}
+      }
+
+      function clearSavedState() {
+        try {
+          sessionStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      let state = loadState();
+      let msgSeq = [...state.messages, ...state.delegations].reduce(function (latest, item) {
+        return Math.max(latest, Number(String(item.id).split('-').pop()) || 0);
+      }, 0);
+      let lastSourceTrigger = null;
+
+      /* =======================================================================
+         UTILITIES
+         ======================================================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBold(text) {
+        return esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      }
+
+      function nowLabel() {
+        return '刚刚';
+      }
+
+      function announce(msg) {
+        const el = document.getElementById('sr-live');
+        if (el) el.textContent = msg;
+      }
+
+      function nextId(prefix) {
+        msgSeq += 1;
+        return prefix + '-' + msgSeq;
+      }
+
+      function getDocRev(docId) {
+        const doc = SOURCES[docId];
+        if (!doc) return 'v1';
+        return state.corpusRevs[docId] || doc.defaultRev || Object.keys(doc.revisions)[0];
+      }
+
+      function getPassageText(docId, rev, passageId) {
+        const doc = SOURCES[docId];
+        if (!doc) return '';
+        const r = doc.revisions[rev] || Object.values(doc.revisions)[0];
+        if (!r || !r.passages) return '';
+        if (passageId && r.passages[passageId]) return r.passages[passageId];
+        const firstKey = Object.keys(r.passages)[0];
+        return firstKey ? r.passages[firstKey] : '';
+      }
+
+      function cite(docId, passageId, subLabel, explicitRev) {
+        const rev = explicitRev || getDocRev(docId);
+        return { docId: docId, rev: rev, passageId: passageId || '', subLabel: subLabel || '' };
+      }
+
+      /* =======================================================================
+         EXPLICIT DELEGATION & STATEMENT GUARDS
+         ======================================================================= */
+      function isQuestionOrHypothetical(text) {
+        return /[?？]|吗|么|呢|是不是|是否|有没有|能否|能不能|可不可以|要不要|行不行|行吗|会不会|可否|怎么|怎样|什么|哪天|为何|为什么|如果我想|假如|假设|要是我想|如果我让你|如果让你|比如我让你/.test(text);
+      }
+
+      function isExplicitDelegation(text) {
+        const request = text.replace(/[。！!\s]+$/u, '');
+        if (/[?？「」“”]|(?:吗|呢|行不行|会怎样)$|不用|不必|别再|不要|不需要|不是让|会怎么样/u.test(request)) return false;
+        const directRequest = /^(?:(?:请你?|麻烦你?)(?:帮我|替我|给我)?|帮我|替我|给我)(?:留意|盯着|看着点|盯一下|跟进|关注|提醒|通知)|^(?:留意一下|盯一下|关注一下|提醒我|通知我)/u;
+        if (directRequest.test(request)) return !/(?:意味着|是指|是什么意思|会不会自动)/u.test(request);
+
+        const notifyAtEnd = /(?:再|就|请|记得)?(?:提醒我|通知我|告诉我|叫我)(?:一下|一声)?(?:吧|就好|就行)?$/u;
+        if (!notifyAtEnd.test(request) || /我说|我想|我让你|我要求|之前|上次|说过|你说|打比方|举例|假设|觉得|值得/u.test(request)) return false;
+        const condition = request.replace(notifyAtEnd, '').replace(/[，,\s]+$/u, '');
+        return /^(?:等|一旦|以后|下次|到时)/u.test(condition) ||
+          /(?:有(?:了)?(?:新)?(?:消息|变化|进展|回音)|获批|批了|签收|到货|加开)(?:时|了|后)?$/u.test(condition);
+      }
+
+      function cancelDelegation(text) {
+        if (isQuestionOrHypothetical(text) || /如果|要是|万一|打比方|「|“/u.test(text)) return null;
+        const command = text.trim().replace(/[。！!\s]+$/u, '');
+        const cancelVerb = /^(?:请你?|麻烦你?)?(?:帮我)?(?:取消|停止|撤销)/u;
+        const stopWatch = /^(?:以后|以后就|先)?(?:不用|别|不再|不要|不必)(?:再)?(?:帮我)?(?:留意|盯着|关注|提醒|通知)/u;
+        const latest = /^(?:刚才|刚刚|最近|上一个|上一条|最后一项)(?:的|那条|那一条)?$/u;
+        if (!(/(?:委托|提醒|通知我|留意|盯着|关注)/u.test(command) || latest.test(command.replace(cancelVerb, ''))) ||
+            !(cancelVerb.test(command) || stopWatch.test(command))) return null;
+
+        const requests = state.delegations;
+        if (!requests.length) return '这里还没有记下提醒。';
+        const scope = command.replace(cancelVerb, '').replace(stopWatch, '')
+          .replace(/(?:再)?帮我|我|这项|那项|这条|那条|关于|(?:的)?(?:委托|提醒|通知|留意|盯着|关注)|的$/gu, '').trim();
+        if (/^(?:全部|所有|一切)(?:的)?$/u.test(scope)) {
+          state.delegations = [];
+          return '已取消这里的全部提醒。';
+        }
+
+        let matches;
+        if (latest.test(scope)) {
+          matches = requests.slice(-1);
+        } else if (scope) {
+          const topicGroups = [/场地|活动室/u, /彩纸|卡纸/u, /图书馆|[东西]馆|还书/u, /剪刀/u];
+          const namedTopics = topicGroups.filter(group => group.test(scope));
+          matches = requests.filter(item => {
+            const wording = item.raw || item.label;
+            return wording.includes(scope) || (namedTopics.length > 0 && namedTopics.every(group => group.test(wording)));
+          });
+        } else {
+          matches = [];
+        }
+        if (matches.length === 1) {
+          state.delegations = requests.filter(item => item.id !== matches[0].id);
+          return '已取消「' + matches[0].label + '」。';
+        }
+        if (!scope && stopWatch.test(command)) return '好，这次就聊到这里。';
+        return matches.length > 1 || !scope ? '你想取消哪一条提醒？' : '这里没有找到对应的提醒。';
+      }
+
+      function isExplicitFactUpdate(text) {
+        return !isQuestionOrHypothetical(text) && !/如果|假如|假设|要是|万一|可能|听说|还没|没有|未|并非|不是|不确定|不打算|不想/.test(text);
+      }
+
+      /* =======================================================================
+         CONVERSATIONAL RESPONSE ENGINE (Grounded, Multi-Format, Honest)
+         ======================================================================= */
+      function buildDoorExperienceReply() {
+        state.lastTopic = 'craft-door';
+        state.lastFormat = 'prose';
+        return {
+          provenance: '对照了《本周手工课报名通知（草稿）》与《手工课复盘合集》第 3 次记录',
+          paragraphs: [state.userNotes.noticeAddedDoor
+            ? '第 3 次手工课有三位家长按老习惯走到了旧楼。你说这次已经补上了东门提示，那就照这个版本发。'
+            : '这周的报名通知可以加一句「**从东门进，上二楼**」。上次在同一个活动室办课，有三位家长走到了旧楼。这次草稿也只写了「二楼活动室」。'],
+          citations: [
+            cite('craft-notice-draft', 'location', '12 月 3 日草稿'),
+            cite('craft-reviews', 'door', '第 3 次复盘')
+          ],
+          suggestions: [
+            '帮我写一句可复制的家长通知',
+            '比较一下周六和周日',
+            '查一下 6 次复盘的规律',
+            '看看第 3 次复盘原文'
+          ]
+        };
+      }
+
+      function buildParentNoticeDraftReply(opts) {
+        opts = opts || {};
+        state.lastTopic = 'craft-door';
+        state.lastFormat = 'draft';
+        const schedRev = getDocRev('craft-schedule');
+        const useSaturday = !!opts.saturday;
+        const shortMode = !!opts.short;
+        const includeScissors = !!opts.includeScissors;
+        const scissorsText = state.userNotes.bringOwnScissors || opts.requestBringOwn
+          ? '请自带一把儿童安全剪刀'
+          : '剪刀由现场准备';
+        const timeStr = useSaturday ? '12 月 5 日（周六）14:00–16:00' : '12 月 6 日（周日）14:00–16:00';
+        const lead = '各位家长好，本周手工课' + (useSaturday && schedRev === 'v1' ? '暂拟在' : '安排在');
+        const draftText = shortMode
+          ? '来上手工课的家长请从社区中心东门进，上二楼活动室签到' + (includeScissors ? '，' + scissorsText : '') + '。'
+          : lead + timeStr + '，请从社区中心东门进，上二楼活动室签到。' + scissorsText + '。';
+        const cits = [
+          cite('craft-notice-draft', 'location', '12 月 3 日草稿'),
+          cite('craft-reviews', 'door', '第 3 次复盘')
+        ];
+        if (!shortMode) cits.push(cite('craft-schedule', 'schedule', '场地与时间'));
+
+        return {
+          provenance: '基于《本周手工课报名通知（草稿）》与《手工课复盘合集》第 3 次记录拟稿',
+          paragraphs: [],
+          block: {
+            type: 'draft',
+            label: '给家长的通知',
+            text: draftText,
+            note: !shortMode && useSaturday && schedRev === 'v1' ? '周六场地还在等回复，确定后再发。' : ''
+          },
+          citations: cits,
+          suggestions: [
+            '比较一下周六和周日',
+            shortMode ? '加上剪刀提醒再写一版' : '改成更短的一句话',
+            '查一下 6 次复盘的规律',
+            '看看第 3 次复盘原文'
+          ]
+        };
+      }
+
+      function buildSatSunComparisonReply(opts) {
+        opts = opts || {};
+        state.lastTopic = 'craft-tradeoff';
+        state.lastFormat = 'comparison';
+        const effectiveRev = opts.previewRev || getDocRev('craft-schedule');
+        const isV2 = effectiveRev === 'v2';
+
+        const rows = [
+          {
+            dim: '二楼活动室',
+            sat: isV2 ? '物业已回信确认可用（12/5 14:00–16:00）' : '申请仍在等回复，尚未确认',
+            sun: '已确认预约（12/6 14:00–16:00）'
+          },
+          {
+            dim: '彩纸物料',
+            sat: isV2 ? '12 月 4 日 10:40 已在门卫室签收' : '物流预计周五（12/4）送达，未签收',
+            sun: isV2 ? '已签收，准备时间更充裕' : '预计周五送达，周日开课前有缓冲'
+          },
+          {
+            dim: '家长通知窗口',
+            sat: '改到周六只剩 1–2 天，临时通知窗口偏紧',
+            sun: '与草稿暂定一致，不用催家长临时改时间'
+          },
+          {
+            dim: '往期复盘参考',
+            sat: '第 4 次提前两天改周六，14 组家庭里有 4 组没来成',
+            sun: '第 4 次复盘记着：以后要改周六，最好周四晚前敲定'
+          }
+        ];
+
+        const intro = opts.hypothetical
+          ? '假设周六场地获批、彩纸也签收了（对应 12 月 4 日更新里的情况），硬件条件就都齐了，差别主要落在**通知窗口和家长出勤**上：'
+          : isV2
+            ? '按 12 月 4 日更新后的排期记录对照：**周六的场地和彩纸都已经落实**，现在主要权衡的是临时改期会不会影响家长到场：'
+            : '结合手头的排期记录和第 4 次复盘，把 **周六（12/5）** 和 **周日（12/6）** 放在一起看，目前先按周日定下来更稳：';
+
+        const conclusion = isV2
+          ? '周日预约目前还保留着（最晚周五下午前取消其中一天即可）。如果更想少打乱 12 组家庭的安排，留在周日更稳；如果确定想提前到周六，建议先在群里确认一下大家的出勤。'
+          : '现在周六有两个前置条件还没落定，加上时间窗口偏紧，暂时没必要催家长改期。等场地确认、彩纸签收，再看是否还来得及通知也不迟。';
+
+        return {
+          provenance: '对照了《本周手工课排期与物料》（' + (isV2 ? '12 月 4 日更新' : '12 月 2 日排期') + '）与《手工课复盘合集》第 4 次记录',
+          paragraphs: [intro],
+          block: {
+            type: 'comparison',
+            colSat: '周六 12 月 5 日',
+            colSun: '周日 12 月 6 日',
+            recommendCol: 'sun',
+            rows: rows
+          },
+          afterParagraphs: [conclusion],
+          citations: [
+            cite('craft-schedule', 'schedule', isV2 ? '12 月 4 日更新' : '12 月 2 日排期', effectiveRev),
+            cite('craft-reviews', 'reschedule', '第 4 次复盘')
+          ],
+          suggestions: isV2
+            ? [
+                '查一下 6 次复盘的规律',
+                '查一下小桥图书馆周六还书',
+                '帮我写一句可复制的家长通知',
+                '看看排期记录原文'
+              ]
+            : [
+                '如果周六场地批了、彩纸也到了呢？',
+                '查一下 6 次复盘的规律',
+                '查一下小桥图书馆周六还书',
+                '看看第 4 次复盘原文'
+              ]
+        };
+      }
+
+      function buildPatternReply(subMode) {
+        state.lastTopic = 'craft-pattern';
+        state.lastFormat = 'pattern';
+
+        if (subMode === 'volunteer') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》开场情况',
+            paragraphs: [
+              '**第 5 次**虽然临时换了两位义工，但因为**材料包在签到前已经提前摆好**，最后还是按点开了场。',
+              '不过单凭这一次例外，还不能断定换人对所有活动都没影响，只能说明提前分好材料包能把开场前的手忙脚乱降下来。'
+            ],
+            citations: [cite('craft-reviews', 'materials', '开场情况')],
+            suggestions: [
+              '另外两次课为什么没算进来？',
+              '列一份开课前准备清单',
+              '查一下小桥图书馆周六还书',
+              '看看复盘原文'
+            ]
+          };
+        }
+
+        if (subMode === 'incomplete') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》记录范围说明',
+            paragraphs: [
+              '9 到 11 月一共办了 8 次课，其中 **有 2 次只记了签到人数，没记什么时候分材料、什么时候开场**，所以没有放进这次比较里。',
+              '因此现在看到的规律只覆盖有完整经过的那 6 次，不能直接推演到所有场次。'
+            ],
+            citations: [cite('craft-reviews', 'incomplete', '记录范围')],
+            suggestions: [
+              '把 6 次复盘的对照展开看看',
+              '第 5 次临时换义工怎么没迟到？',
+              '比较一下周六和周日',
+              '查一下剪刀够不够'
+            ]
+          };
+        }
+
+        if (subMode === 'lastTwo') {
+          return {
+            provenance: '查阅了《手工课复盘合集（6 次完整记录）》',
+            paragraphs: [
+              '有完整记录的最后两次里：**第 5 次准时开场**（提前摆好了材料包，哪怕临时换了两位义工也没耽误）；**第 6 次推迟了 10–15 分钟**（到签到时才开始分材料）。',
+              '另外还有 2 次课只记了签到人数，没写开场经过，所以没法判断那两次有没有晚开场。'
+            ],
+            citations: [
+              cite('craft-reviews', 'materials', '开场情况'),
+              cite('craft-reviews', 'incomplete', '记录范围')
+            ],
+            suggestions: [
+              '把 6 次复盘放一起看',
+              '列一份开课前准备清单',
+              '比较一下周六和周日',
+              '查一下小桥图书馆周六还书'
+            ]
+          };
+        }
+
+        const sessions = [
+          { num: '第 1 次', onTime: true, prep: '提前分好材料', result: '准时开场' },
+          { num: '第 2 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟' },
+          { num: '第 3 次', onTime: true, prep: '提前分好材料', result: '准时开场', extra: '同场记有东门走错提醒' },
+          { num: '第 4 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟', extra: '同场记有临时改周六少 4 组' },
+          { num: '第 5 次', onTime: true, prep: '提前摆好材料包', result: '准时开场', extra: '例外对照：临时换了两位义工仍准点' },
+          { num: '第 6 次', onTime: false, prep: '签到时才分材料', result: '推迟 10–15 分钟' }
+        ];
+
+        return {
+          provenance: '整理了《手工课复盘合集（6 次完整记录）》9–11 月开场经过',
+          paragraphs: [
+            '把有完整过程的 **6 次手工课** 排开对照，**晚开场的 3 次（第 2、4、6 次）全都是在签到时才开始分材料**，而提前分好材料的 3 次（第 1、3、5 次）全都准时开场：'
+          ],
+          block: {
+            type: 'pattern',
+            sessions: sessions,
+            foot: '边界说明：另有 2 次课只记了签到人数，没有记录开场经过，未纳入本次比较；单看这 6 次还不能断定晚开场全由分材料引起，但把分材料挪到签到前是眼下最直接可做的调整。'
+          },
+          citations: [
+            cite('craft-reviews', 'materials', '开场情况'),
+            cite('craft-reviews', 'incomplete', '记录范围')
+          ],
+          suggestions: [
+            '列一份这周开课前准备清单',
+            '查一下小桥图书馆周六还书',
+            '查一下剪刀和备品够不够',
+            '看看 6 次复盘原文'
+          ]
+        };
+      }
+
+      function buildChecklistReply() {
+        state.lastTopic = 'craft-checklist';
+        state.lastFormat = 'checklist';
+        const schedRev = getDocRev('craft-schedule');
+        const totalScissors = 9 + (state.userNotes.extraScissors || 0);
+        const items = [
+          {
+            id: 'chk-time',
+            text: schedRev === 'v2'
+              ? '确认最终上课日期：周六与周日场地均已确认，最晚周五下午前取消其中一天。'
+              : '先按周日（12/6）准备，周六场地与彩纸落实前暂不催家长改期。'
+          },
+          {
+            id: 'chk-door',
+            text: state.userNotes.noticeAddedDoor
+              ? '报名通知已补上「从东门进，上二楼」指引。'
+              : '报名通知草稿补上一句「从东门进，上二楼」（第 3 次复盘曾有三位家长走到旧楼）。'
+          },
+          {
+            id: 'chk-materials',
+            text: '签到前提前分好并摆好材料包（6 次完整复盘里，提前分材料的 3 次均准时开场）。'
+          },
+          {
+            id: 'chk-scissors',
+            text: state.userNotes.bringOwnScissors
+              ? '通知里把「现场统一准备剪刀」改为请家长自带儿童安全剪刀。'
+              : totalScissors >= 12
+                ? '儿童安全剪刀已有 ' + totalScissors + ' 把，够 12 组家庭使用；固体胶 18 支充足。'
+                : '补齐儿童安全剪刀（现有 9 把完好，12 组家庭还差 ' + (12 - totalScissors) + ' 把），或改请家长自带。'
+          },
+          {
+            id: 'chk-paper',
+            text: schedRev === 'v2'
+              ? '去门卫室取已签收的彩色卡纸（12 月 4 日 10:40 签收）。'
+              : '留意周五（12/4）送达的彩色卡纸物流，到货后一并分装。'
+          }
+        ];
+
+        return {
+          provenance: '汇总了排期备忘、报名通知草稿、6 次复盘与备品清单 4 份记录',
+          paragraphs: [
+            '把这周手工课眼下散在 4 份记录里的待办整理成一份核对清单，可以直接在下面勾选（本地临时记录）：'
+          ],
+          block: {
+            type: 'checklist',
+            items: items
+          },
+          citations: [
+            cite('craft-schedule', 'schedule', schedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期'),
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('craft-reviews', 'door', '第 3 次复盘'),
+            cite('craft-supplies', 'scissors', '备品清单')
+          ],
+          suggestions: [
+            '帮我写一句可复制的家长通知',
+            '查一下小桥图书馆周六还书',
+            '比较一下周六和周日'
+          ]
+        };
+      }
+
+      function buildLibraryReply(subMode) {
+        state.lastTopic = 'lib';
+        state.lastFormat = 'prose';
+        const noticeRev = getDocRev('lib-notice');
+        const todoRev = getDocRev('lib-todo');
+
+        if (subMode === 'comparison') {
+          state.lastFormat = 'comparison';
+          const updated = noticeRev === 'v2';
+          const refs = [cite('lib-notice', 'closed', '周六安排', 'v1')];
+          if (updated) refs.push(cite('lib-notice', 'sunday', '周日加开', 'v2'));
+          return {
+            paragraphs: ['周六想还书，可以去西馆服务台。' + (updated ? '如果更方便去东馆，周日也有窗口。' : '目前的公告只确认了周六的安排。')],
+            block: {
+              type: 'comparison',
+              colSat: '周六 12 月 5 日',
+              colSun: '周日 12 月 6 日',
+              rows: [
+                { dim: '东馆', sat: '闭馆，自助还书箱停用', sun: updated ? '09:00–17:00 加开窗口，早 9 点起恢复还书箱' : '这份公告未提及' },
+                { dim: '西馆', sat: '正常开放，可到服务台还书', sun: '这份公告未提及' }
+              ]
+            },
+            citations: refs,
+            suggestions: ['看看馆方公告原文', '我的两本书到期了吗？']
+          };
+        }
+
+        if (subMode === 'hours') {
+          return {
+            paragraphs: ['周六东馆闭馆，自助还书箱也停用。西馆照常开放，可以到服务台还书。'],
+            citations: [cite('lib-notice', 'closed', '周六的开放安排', 'v1')],
+            suggestions: ['那周日呢？', '看看馆方公告原文']
+          };
+        }
+
+        if (subMode === 'west-sunday') {
+          return {
+            paragraphs: ['这份公告确认了西馆周六照常开放。西馆周日几点开门，手头的记录里没写。'],
+            citations: [cite('lib-notice', 'closed', '西馆周六正常开放', 'v1')],
+            suggestions: ['东馆周日开吗？']
+          };
+        }
+
+        if (subMode === 'old-note') {
+          return {
+            provenance: '查阅了《去年借书游记》',
+            paragraphs: [
+              '那篇是 **2025 年 11 月 18 日** 写的随记，只提了在 **西馆** 借过两本建筑画册、窗边座位安静，和今年 12 月去东馆还书没有关系。'
+            ],
+            citations: [cite('lib-old-note', 'westOld', '去年 11 月记录')],
+            suggestions: [
+              '那周六去东馆还书现在什么情况？',
+              '改去西馆还书行吗？',
+              '比较一下手工课周六和周日'
+            ]
+          };
+        }
+
+        if (subMode === 'west') {
+          return {
+            provenance: '查阅了《周末开放调整》（12 月 3 日公告）',
+            paragraphs: [
+              '可以。12 月 3 日馆方公告明确写着 **12 月 5 日（周六）西馆正常开放**，原计划去东馆借还书的读者可以前往西馆服务台办理。',
+              '注意东馆门口的自助还书箱周六也暂停使用，不能顺路投箱。'
+            ],
+            citations: [
+              cite('lib-notice', 'closed', '12 月 3 日公告', 'v1'),
+              cite('lib-notice', 'west', '西馆服务台', 'v1')
+            ],
+            suggestions: [
+              '馆方有没有说周日加开？',
+              '我已在线上续借，周六不用去了',
+              '看看《周末开放调整》原文',
+              '比较一下手工课周六和周日'
+            ]
+          };
+        }
+
+        if (subMode === 'sunday') {
+          if (noticeRev === 'v2') {
+            return {
+              provenance: '查阅了《周末开放调整》（12 月 4 日补充公告）',
+              paragraphs: [
+                '是的，**12 月 4 日补充公告**写着：东馆 12 月 5 日仍闭馆，但增设 **12 月 6 日（周日）09:00–17:00 临时加开窗口**，并**免除原定周六到期图书 2 天逾期费**。',
+                '自助还书箱也从 12 月 6 日早 9 点起恢复。'
+              ],
+              citations: [cite('lib-notice', 'sunday', '12 月 4 日补充公告', 'v2')],
+              suggestions: [
+                '看看补充公告原文',
+                '我已在线上续借，周六不用去了',
+                '比较一下手工课周六和周日'
+              ]
+            };
+          }
+          return {
+            provenance: '查阅了《周末开放调整》（当前为 12 月 3 日公告）',
+            paragraphs: [
+              '按当前看到的 **12 月 3 日公告**，里面只写了周六东馆闭馆、西馆正常开放，还没有提到周日是否加开。',
+              '本示例内置了后续的 **12 月 4 日补充公告** 版本，你可以点顶部「示例资料」切换版本，或者直接让我「按 12 月 4 日补充公告再看一遍」。'
+            ],
+            citations: [cite('lib-notice', 'closed', '12 月 3 日公告', 'v1')],
+            suggestions: [
+              '按 12 月 4 日补充公告再看一遍',
+              '改去西馆还书行吗？',
+              '我已在线上续借，周六不用去了',
+              '看看《周末开放调整》原文'
+            ]
+          };
+        }
+
+        if (subMode === 'renew-question') {
+          if (todoRev === 'cancelled') {
+            return {
+              provenance: '查阅了《12 月借阅处理记录》与《周六还书计划》',
+              paragraphs: [
+                '记录里已经写着《设计心理学》和《系统之美》**在线上续借到了 12 月 19 日**，周六的还书待办也已取消，这周六不用去东馆了。'
+              ],
+              citations: [
+                cite('lib-renew', 'renewed', '12 月 4 日记录'),
+                cite('lib-todo', 'cancelled', '已取消待办', 'cancelled')
+              ],
+              suggestions: [
+                '看看续借记录原文',
+                '比较一下手工课周六和周日',
+                '查一下 6 次复盘的规律'
+              ]
+            };
+          }
+          return {
+            provenance: '查阅了《周六还书计划》（当前原定待办）',
+            paragraphs: [
+              '目前能看到的待办仍是 **12 月 5 日去东馆还书**，还没有这两本书续借成功的记录。',
+              '本地示例资料里没有收录馆方的借阅/续借规则，所以我不能替你断定这两本书是否满足线上续借条件。如果你已经自己办好续借，直接告诉我一声就行。'
+            ],
+            citations: [cite('lib-todo', 'plan', '原定待办', 'active')],
+            suggestions: [
+              '我已在线上续借，周六不用去了',
+              '改去西馆还书行吗？',
+              '按 12 月 4 日补充公告再看一遍'
+            ]
+          };
+        }
+
+        // Default library overview based on current corpus revisions
+        if (todoRev === 'cancelled') {
+          return {
+            provenance: '查阅了《12 月借阅处理记录》与《周六还书计划》',
+            paragraphs: [
+              '《设计心理学》和《系统之美》已经在线上续借到 **12 月 19 日**，滴答清单里原来的周六还书待办也已取消。',
+              '所以东馆 12 月 5 日检修闭馆这件事，眼下已经不再影响你的周末安排。'
+            ],
+            citations: [
+              cite('lib-renew', 'renewed', '12 月 4 日记录'),
+              cite('lib-todo', 'cancelled', '已取消待办', 'cancelled')
+            ],
+            suggestions: [
+              '看看续借记录原文',
+              '比较一下手工课周六和周日',
+              '查一下 6 次复盘的规律'
+            ]
+          };
+        }
+
+        if (noticeRev === 'v2') {
+          return {
+            provenance: '对照了《周末开放调整》（12 月 4 日补充公告）与《周六还书计划》',
+            paragraphs: [
+              '东馆 **12 月 5 日（周六）仍然闭馆**、还书箱暂停使用；不过 12 月 4 日补充公告增设了 **12 月 6 日（周日）09:00–17:00 临时加开窗口**，原定周六到期的书免 2 天逾期费。',
+              '你的《设计心理学》《系统之美》正好 12 月 5 日到期，现在可以改在周日去东馆还，也可以周六去西馆服务台办理。'
+            ],
+            citations: [
+              cite('lib-notice', 'sunday', '12 月 4 日补充公告', 'v2'),
+              cite('lib-todo', 'plan', '原定待办', 'active')
+            ],
+            suggestions: [
+              '看看补充公告原文',
+              '我已在线上续借，周六不用去了',
+              '比较一下手工课周六和周日'
+            ]
+          };
+        }
+
+        return {
+          provenance: '对照了《周末开放调整》（12 月 3 日公告）与《周六还书计划》',
+          paragraphs: [
+            '**12 月 5 日（周六）小桥图书馆东馆因配电室检修全天闭馆**，门口自助还书箱也暂停使用；**西馆当天照常开放**。',
+            '你原打算去东馆还的两本书周六到期。最省事的是当天改去西馆服务台。'
+          ],
+          citations: [
+            cite('lib-notice', 'closed', '12 月 3 日公告', 'v1'),
+            cite('lib-todo', 'plan', '原定待办', 'active'),
+            cite('lib-notice', 'west', '西馆服务台', 'v1')
+          ],
+          suggestions: [
+            '改去西馆还书行吗？',
+            '按 12 月 4 日补充公告再看一遍',
+            '我已在线上续借，周六不用去了',
+            '看看《周末开放调整》原文'
+          ]
+        };
+      }
+
+      function buildScissorsReply(subMode) {
+        state.lastTopic = 'craft-scissors';
+        state.lastFormat = 'prose';
+        if (subMode === 'glue') {
+          return {
+            provenance: '查阅了《手工课备品清单》（11 月 29 日盘点）',
+            paragraphs: [
+              '11 月 29 日盘点记着 **固体胶有 18 支，充足**。彩色卡纸当时余量较少，已网购新一批。'
+            ],
+            citations: [cite('craft-supplies', 'glue', '备品清单')],
+            suggestions: [
+              '那儿童剪刀够不够？',
+              '列一份开课前准备清单',
+              '比较一下周六和周日'
+            ]
+          };
+        }
+
+        const total = 9 + (state.userNotes.extraScissors || 0);
+        if (state.userNotes.bringOwnScissors) {
+          return {
+            provenance: '结合你刚才的补充与《本周手工课报名通知（草稿）》',
+            paragraphs: [
+              '按你刚才定的安排，这次改请家长自带剪刀。别忘了把报名通知草稿里的「剪刀由现场统一准备」换掉。'
+            ],
+            citations: [cite('craft-notice-draft', 'location', '通知草稿')],
+            suggestions: [
+              '加上剪刀提醒重新写一句家长通知',
+              '比较一下周六和周日',
+              '看看备品清单原文'
+            ]
+          };
+        }
+
+        if (total >= 12) {
+          return {
+            provenance: '结合《手工课备品清单》与你刚才补充的数量',
+            paragraphs: [
+              '原清单里完好儿童剪刀有 9 把，算上你补充新买的 ' + state.userNotes.extraScissors + ' 把，现在一共有 **' + total + ' 把**，本周 12 组家庭每组都能分到一把。'
+            ],
+            citations: [
+              cite('craft-supplies', 'scissors', '备品清单'),
+              cite('craft-schedule', 'families', '已报名人数')
+            ],
+            suggestions: [
+              '列一份开课前准备清单',
+              '帮我写一句可复制的家长通知',
+              '比较一下周六和周日'
+            ]
+          };
+        }
+
+        return {
+          provenance: '对照了《本周手工课报名通知（草稿）》《手工课备品清单》与排期人数',
+          paragraphs: [
+            '报名通知草稿写着「**剪刀由现场统一准备**」，本周目前已报名 **12 组家庭**。',
+            '但 11 月 29 日的备品清单记着：儿童安全剪刀**完好只有 9 把**（另有 3 把在第 6 次课后卡顿待换），按每组一把还差 **' + (12 - total) + ' 把**。',
+            '如果你这两天已经补买，或者打算这次改请家长自带，直接告诉我一声，我可以顺手把通知文案也改好。'
+          ],
+          citations: [
+            cite('craft-supplies', 'scissors', '备品清单'),
+            cite('craft-notice-draft', 'location', '通知草稿'),
+            cite('craft-schedule', 'families', '已报名人数')
+          ],
+          suggestions: [
+            '昨天已经补买了 4 把新剪刀',
+            '这次改让家长自带剪刀',
+            '加上剪刀提醒写一句家长通知',
+            '看看备品清单原文'
+          ]
+        };
+      }
+
+      function buildChangeOverviewReply() {
+        state.lastTopic = 'overview';
+        state.lastFormat = 'prose';
+        const libNoticeRev = getDocRev('lib-notice');
+        const libTodoRev = getDocRev('lib-todo');
+        const craftSchedRev = getDocRev('craft-schedule');
+
+        const bullets = [];
+        if (libTodoRev === 'cancelled') {
+          bullets.push('**图书馆还书**：两本书已在线续借到 12 月 19 日，原周六还书待办已取消，东馆闭馆不再影响行程。');
+        } else if (libNoticeRev === 'v2') {
+          bullets.push('**图书馆还书**：东馆周六仍闭馆，但 12 月 4 日补充公告新增 **周日 09:00–17:00 临时加开**，并免周六到期图书 2 天逾期费。');
+        } else {
+          bullets.push('**图书馆还书（可能扑空）**：12 月 5 日（周六）小桥图书馆东馆检修闭馆、还书箱停用，正好撞上你周六还《设计心理学》《系统之美》（当天到期）的待办。');
+        }
+
+        if (craftSchedRev === 'v2') {
+          bullets.push('**手工课排期**：12 月 4 日已更新——周六场地获批、彩纸已在门卫室签收，周日原预约仍保留，可最晚周五下午前取消其中一天。');
+        } else {
+          bullets.push('**手工课排期**：周日二楼活动室已确认；周六场地还在等回复，彩纸预计周五送达。');
+        }
+
+        if (!state.userNotes.noticeAddedDoor) {
+          bullets.push('**报名通知**里还可以补一句「从东门进，上二楼」。上次有三位家长走到了旧楼。');
+        }
+        const shortage = 12 - (9 + state.userNotes.extraScissors);
+        if (shortage > 0 && !state.userNotes.bringOwnScissors) {
+          bullets.push('按每组一把算，现场的儿童剪刀还差 ' + shortage + ' 把。');
+        }
+
+        return {
+          provenance: '核对了近期有更新的馆方公告、个人待办、排期备忘与活动草稿（已排除去年西馆旧游记）',
+          paragraphs: [
+            '有几件事和你这周的安排有关。'
+          ],
+          bullets: bullets,
+          citations: [
+            cite('lib-notice', libNoticeRev === 'v2' ? 'sunday' : 'closed', libNoticeRev === 'v2' ? '12 月 4 日补充公告' : '12 月 3 日公告'),
+            cite('lib-todo', libTodoRev === 'cancelled' ? 'cancelled' : 'plan', libTodoRev === 'cancelled' ? '已取消待办' : '原定待办'),
+            cite('craft-schedule', 'schedule', craftSchedRev === 'v2' ? '12 月 4 日更新' : '12 月 2 日排期')
+          ],
+          suggestions: [
+            '以前怎么做的？通知草稿要注意什么？',
+            '比较一下周六和周日',
+            '查一下图书馆周六还能去西馆吗？',
+            '查一下 6 次复盘的规律'
+          ]
+        };
+      }
+
+      function resolveSourceRequest(text) {
+        if (/第\s*3\s*次|东门|旧楼/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'door', desc: '《手工课复盘合集》第 3 次复盘（东门与三位家长）' };
+        if (/第\s*4\s*次|临时改周六/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'reschedule', desc: '《手工课复盘合集》第 4 次复盘' };
+        if (/复盘|6\s*次|六次|开场|分材料/.test(text)) return { docId: 'craft-reviews', rev: 'v1', passageId: 'materials', desc: '《手工课复盘合集》开场情况' };
+        if (/补充公告/.test(text)) return { docId: 'lib-notice', rev: 'v2', passageId: 'sunday', desc: '《周末开放调整》12 月 4 日补充公告' };
+        if (/图书馆|公告|东馆|西馆|开放调整/.test(text)) {
+          const r = getDocRev('lib-notice');
+          return { docId: 'lib-notice', rev: r, passageId: r === 'v2' ? 'sunday' : 'closed', desc: '《周末开放调整》' };
+        }
+        if (/续借/.test(text)) return { docId: 'lib-renew', rev: 'v1', passageId: 'renewed', desc: '《12 月借阅处理记录》' };
+        if (/待办|还书计划/.test(text)) {
+          const r = getDocRev('lib-todo');
+          return { docId: 'lib-todo', rev: r, passageId: r === 'cancelled' ? 'cancelled' : 'plan', desc: '《周六还书计划》' };
+        }
+        if (/游记/.test(text)) return { docId: 'lib-old-note', rev: 'v1', passageId: 'westOld', desc: '《去年借书游记》' };
+        if (/排期|物料|场地|彩纸/.test(text)) {
+          const r = getDocRev('craft-schedule');
+          return { docId: 'craft-schedule', rev: r, passageId: 'schedule', desc: '《本周手工课排期与物料》' };
+        }
+        if (/通知|草稿/.test(text)) return { docId: 'craft-notice-draft', rev: 'v1', passageId: 'location', desc: '《本周手工课报名通知（草稿）》' };
+        if (/备品|剪刀|固体胶/.test(text)) return { docId: 'craft-supplies', rev: 'v1', passageId: 'scissors', desc: '《手工课备品清单》' };
+
+        // Fall back to last topic
+        if (state.lastTopic === 'craft-door') return { docId: 'craft-reviews', rev: 'v1', passageId: 'door', desc: '《手工课复盘合集》第 3 次复盘' };
+        if (state.lastTopic === 'craft-tradeoff') return { docId: 'craft-schedule', rev: getDocRev('craft-schedule'), passageId: 'schedule', desc: '《本周手工课排期与物料》' };
+        if (state.lastTopic === 'craft-pattern') return { docId: 'craft-reviews', rev: 'v1', passageId: 'materials', desc: '《手工课复盘合集》开场情况' };
+        if (state.lastTopic === 'craft-scissors') return { docId: 'craft-supplies', rev: 'v1', passageId: 'scissors', desc: '《手工课备品清单》' };
+        if (state.lastTopic === 'lib') {
+          const r = getDocRev('lib-notice');
+          return { docId: 'lib-notice', rev: r, passageId: r === 'v2' ? 'sunday' : 'closed', desc: '《周末开放调整》' };
+        }
+        return null;
+      }
+
+      function generateReply(rawText, forcedPerspective) {
+        const text = (rawText || '').trim();
+        if (/^(?:好[的啊]?|行|明白了|知道了|收到|谢谢[你啦]?|先这样[吧啦]?|就先聊到这[里儿]?|回头再聊)[。！!\s]*$/u.test(text)) {
+          return { paragraphs: ['好。'] };
+        }
+
+        // 0. Perspective capsule direct starts
+        if (forcedPerspective === 'experience') return buildDoorExperienceReply();
+        if (forcedPerspective === 'change') return buildChangeOverviewReply();
+        if (forcedPerspective === 'pattern') return buildPatternReply('full');
+        if (forcedPerspective === 'tradeoff') return buildSatSunComparisonReply();
+
+        const cancellation = cancelDelegation(text);
+        if (cancellation) return { paragraphs: [cancellation] };
+
+        if (isExplicitDelegation(text)) {
+          const existing = state.delegations.find(function (d) { return d.raw === text; });
+          const delId = existing ? existing.id : nextId('del');
+          if (!existing) {
+            state.delegations.push({ id: delId, label: text, raw: text, time: nowLabel() });
+          }
+          return {
+            paragraphs: [existing ? '这件事已经记下了。' : '记下了。这份离线示例只在这里保存你的交代。'],
+            block: {
+              type: 'delegation',
+              delegationId: delId,
+              label: text
+            }
+          };
+        }
+
+        if (/必须.*(?:留意|关注|按.*流程)|非得.*留意|要不要.*留意|如果.*(?:留意|提醒我).*(?:怎样|如何|怎么样)/u.test(text)) {
+          return { paragraphs: ['看完就可以走，也可以接着聊。只有你交代以后要提醒，我才会把这件事记下来。'] };
+        }
+
+        // 4. Explicit request to open original source text
+        if (/(?:看看|打开|查看|给我看|展示|调出).*(?:原文|原句|出处|草稿|公告|清单|复盘记录)|^(?:看|查)?原文/.test(text)) {
+          const target = resolveSourceRequest(text);
+          if (target) {
+            state.openSource = { docId: target.docId, rev: target.rev, passageId: target.passageId };
+            return {
+              provenance: '已为你展开 ' + target.desc + ' 并标出对应原句',
+              paragraphs: [
+                '已经在下方展开 **' + target.desc + '**，相关支持句子用蓝底标出来了。看完可以点右上角关闭或按 Esc 收起。'
+              ],
+              citations: [cite(target.docId, target.passageId, '再次定位原句', target.rev)],
+              suggestions: [
+                '比较一下周六和周日',
+                '帮我写一句可复制的家长通知',
+                '查一下 6 次复盘的规律',
+                '查一下小桥图书馆周六还书'
+              ]
+            };
+          }
+        }
+
+        // 5. Explicit corpus version switch via chat
+        if (/按\s*12\s*月\s*4\s*日.*(?:补充公告|公告)|切到.*补充公告/.test(text)) {
+          state.corpusRevs['lib-notice'] = 'v2';
+          return buildLibraryReply('sunday');
+        }
+        if (/按\s*12\s*月\s*4\s*日.*(?:排期|更新)|切到.*12\s*月\s*4\s*日/.test(text)) {
+          state.corpusRevs['craft-schedule'] = 'v2';
+          return buildSatSunComparisonReply({ previewRev: 'v2' });
+        }
+
+        // 6. Explicit factual updates from user
+        if (isExplicitFactUpdate(text)) {
+          if (/(?:已(?:经)?|刚刚?|办好)(?:在)?(?:网上|在线上|线上|在线)?(?:成功)?续借|续借(?:好了|成功了|办好了)/.test(text)) {
+            state.corpusRevs['lib-todo'] = 'cancelled';
+            return buildLibraryReply('overview');
+          }
+          if (/场地.{0,6}(?:批了|获批|通过了|已批|确认了)/.test(text) && /彩纸.{0,7}(?:签收了|到了|已签收)/.test(text)) {
+            state.corpusRevs['craft-schedule'] = 'v2';
+            return buildSatSunComparisonReply({ previewRev: 'v2' });
+          }
+          const bought = text.match(/(?:补买了|新买了|买到了|买了)\s*(\d{1,2})\s*把(?:新)?剪刀/);
+          if (bought && Number(bought[1]) > 0) {
+            state.userNotes.extraScissors = (state.userNotes.extraScissors || 0) + Number(bought[1]);
+            return buildScissorsReply('overview');
+          }
+          if (/(?:改让|改由|决定让|让)家长自带.*剪刀|剪刀.*家长自带/.test(text)) {
+            state.userNotes.bringOwnScissors = true;
+            return buildScissorsReply('overview');
+          }
+          if (/(?:已经|刚)?(?:加上|补上|加了|补了|写好).*(?:东门|入口)/.test(text)) {
+            state.userNotes.noticeAddedDoor = true;
+            state.lastTopic = 'craft-door';
+            return {
+              provenance: '已记下你对《本周手工课报名通知（草稿）》的补充',
+              paragraphs: [
+                '好，记下你已经在草稿里补上东门提示了。之后拟通知或列清单时都会按已补好处理。'
+              ],
+              citations: [cite('craft-notice-draft', 'location', '通知草稿')],
+              suggestions: [
+                '比较一下周六和周日',
+                '查一下剪刀够不够',
+                '列一份开课前准备清单'
+              ]
+            };
+          }
+        }
+
+        const libraryNamed = /图书馆|东馆|西馆|还书|借书|借阅|续借|闭馆|馆方|两本书|补充公告|周日加开|设计心理学|系统之美|借书游记/.test(text);
+        const craftNamed = /手工课|开课|报名|家长|剪刀|备品|复盘|义工|分材料|场地|彩纸|活动室|排期/.test(text);
+        const bare = text.replace(/[，。！？、,\s?！]/g, '');
+        const justFormat = /^(?:那|请|帮我|能不能|可以|把它|把这两天|再)*(?:(?:用|列成|做成|换成|改成|整理成|给我)?(?:一张|个)?(?:表格?|要点)(?:展示|对比|看看|看)?|换个方式|换一种展示)(?:吧|吗|呢)?$/.test(bare);
+        const relativeDays = /^(?:那|我们|现在|这周|再|可以|请|帮我|把|比较一下|比较|对比一下|对比)*(?:改到|改成|提前到|选|去)?(?:周六|周日)(?:(?:和|还是|与|或|跟|、)?(?:周六|周日))?(?:比较一下|怎么选|哪个好|哪个合适|合适|行|可以|开|开门|开放|怎么样|呢|吗|吧|啊|呀)*$/.test(bare);
+        const libraryContext = libraryNamed || (state.lastTopic === 'lib' && !craftNamed);
+        const bothDays = /周六.*周日|周日.*周六/.test(text);
+
+        if (libraryContext) {
+          if ((justFormat && !/要点/.test(bare)) || (bothDays && (libraryNamed || relativeDays))) return buildLibraryReply('comparison');
+          if (justFormat) {
+            const answer = buildLibraryReply('comparison');
+            return {
+              bullets: [
+                '周六东馆闭馆，可以去西馆服务台还书。',
+                getDocRev('lib-notice') === 'v2' ? '周日东馆加开 09:00–17:00 的窗口，早 9 点起还书箱也能用。' : '这份公告没写周日的开放安排。'
+              ],
+              citations: answer.citations,
+              suggestions: answer.suggestions
+            };
+          }
+          if (/游记/.test(text)) return buildLibraryReply('old-note');
+          if (/续借/.test(text)) return buildLibraryReply('renew-question');
+          if (/西馆/.test(text)) return buildLibraryReply(/周日/.test(text) ? 'west-sunday' : 'west');
+          if (/加开|补充公告/.test(text) || (/周日/.test(text) && (libraryNamed || relativeDays))) return buildLibraryReply('sunday');
+          if (/开吗|开门|开放|开不开|几点开|闭馆/.test(text) || (relativeDays && /周六/.test(text))) return buildLibraryReply('hours');
+          if (/还书|两本书|到期|逾期|设计心理学|系统之美/.test(text) || /^(?:那|现在|我)*(?:怎么办|该怎么办|怎么还|东馆呢|西馆呢)$/.test(bare)) return buildLibraryReply('overview');
+        }
+
+        // A request to draft can refer to the just-discussed notice without repeating its title.
+        const wantsDraft = /(?:家长|报名|群).{0,4}通知.*(?:写|给|拟|生成|改|复制|一句|一段|一版|发|怎么写)|(?:写|给|拟|生成|来|改).*(?:家长|报名|家长群).*?(?:通知|文案)|(?:写|拟|给).*?(?:报名通知|家长通知)|可复制.*(?:家长|报名|群)/.test(text);
+        const wantsDraftRefine = state.lastTopic === 'craft-door' &&
+          /^(?:那|请|帮我|替我|给我|再|可以|把它|把这句|把这句话)*(?:写(?:成)?一句(?:话)?|来一句|给一句|拟一句|更短|精简|短一点|改成更短的一句话|加上剪刀(?:提醒)?(?:再写一版)?|把剪刀.*写.*|按周六(?:写|拟)(?:一版)?|改成周六的通知|再写一版|能复制的)(?:(?:发)?给家长(?:看|的话|的)?|的通知|的报名通知|吗|吧|呢)*$/.test(bare);
+
+        if (wantsDraft || wantsDraftRefine) {
+          return buildParentNoticeDraftReply({
+            short: /更短|精简|短一点|一句/.test(text) && !/周六|周日/.test(text),
+            includeScissors: /剪刀/.test(text) || state.userNotes.bringOwnScissors,
+            requestBringOwn: /自带.{0,4}剪刀/.test(text),
+            saturday: /周六/.test(text)
+          });
+        }
+
+        if (justFormat && state.lastTopic) {
+          if (state.lastTopic === 'craft-tradeoff' && /要点|文字/.test(text)) {
+            const isV2 = getDocRev('craft-schedule') === 'v2';
+            return {
+              provenance: '将周六与周日对照改写为简明要点',
+              paragraphs: ['换回要点形式，核心差异三条：'],
+              bullets: [
+                isV2 ? '**场地与彩纸**：周六场地已批、彩纸已在门卫室签收，周日预约仍保留。' : '**场地与彩纸**：周日活动室已订好；周六场地还在等回复，彩纸预计周五到。',
+                '**家长通知窗口**：临时改到周六只剩 1–2 天，窗口偏紧。',
+                '**历史复盘**：第 4 次提前两天改周六时，14 组家庭里有 4 组没来成，当时记着改周六最好周四晚前敲定。'
+              ],
+              citations: [
+                cite('craft-schedule', 'schedule', isV2 ? '12 月 4 日更新' : '12 月 2 日排期'),
+                cite('craft-reviews', 'reschedule', '第 4 次复盘')
+              ],
+              suggestions: ['帮我写一句可复制的家长通知', '查一下 6 次复盘的规律', '列一份开课前准备清单']
+            };
+          }
+          if (state.lastTopic === 'craft-door' || state.lastTopic === 'craft-scissors') {
+            return buildChecklistReply();
+          }
+        }
+
+        // 8. Saturday vs Sunday Comparison (and hypothetical v2 preview)
+        const priorCraft = (state.lastTopic || '').startsWith('craft-');
+        if (!libraryNamed && ((craftNamed && /对比|比较|怎么选|改到周六|提前到周六|周六.*周日|周日.*周六|稳不稳/.test(text)) ||
+            (relativeDays && (priorCraft || bothDays)))) {
+          const isHypoV2 = /如果|假如|假设|要是/.test(text) && /场地/.test(text) && /彩纸/.test(text);
+          return buildSatSunComparisonReply({
+            hypothetical: isHypoV2,
+            previewRev: isHypoV2 ? 'v2' : undefined
+          });
+        }
+        if (/如果|假如|假设|要是/.test(text) && /场地.*(?:批|确认)/.test(text) && /彩纸.*(?:到|签收)/.test(text)) {
+          return buildSatSunComparisonReply({ hypothetical: true, previewRev: 'v2' });
+        }
+
+        // 9. Checklist / Action items / Format changes
+        if ((craftNamed || (priorCraft && /^(?:那|请|再|帮我|列|给我|一份|个)*(?:清单|checklist|还要准备什么|整理成待办|核对项)$/.test(bare))) && /清单|checklist|开课前.*准备|还要准备什么|整理成待办|核对项/.test(text)) {
+          return buildChecklistReply();
+        }
+        if (/(?:一句话总结|用一句话|太长了|精简一下)/.test(text) && state.lastTopic) {
+          if (state.lastTopic === 'craft-tradeoff') {
+            return {
+              paragraphs: [
+                getDocRev('craft-schedule') === 'v2'
+                  ? '一句话：周六场地和彩纸都齐了，但临时改期只剩一天，想稳妥就留周日，想改周六先问家长。'
+                  : '一句话：周日活动室已订好，周六场地和彩纸还没落定，先按周日走最稳。'
+              ],
+              citations: [cite('craft-schedule', 'schedule', '排期记录')],
+              suggestions: ['帮我写一句可复制的家长通知', '查一下 6 次复盘的规律', '查一下小桥图书馆周六还书']
+            };
+          }
+          if (state.lastTopic === 'craft-pattern') {
+            return {
+              paragraphs: ['一句话：有完整记录的 6 次课里，提前分好材料的 3 次全准时，签到时才分材料的 3 次全晚 10–15 分钟。'],
+              citations: [cite('craft-reviews', 'materials', '开场情况')],
+              suggestions: ['列一份开课前准备清单', '比较一下周六和周日', '查一下小桥图书馆周六还书']
+            };
+          }
+          if (state.lastTopic === 'lib') {
+            return {
+              paragraphs: [
+                getDocRev('lib-todo') === 'cancelled'
+                  ? '一句话：两本书已续借到 12 月 19 日，周六不用跑东馆了。'
+                  : getDocRev('lib-notice') === 'v2'
+                    ? '一句话：东馆周六闭馆，但周日 09:00–17:00 加开且免 2 天逾期费。'
+                    : '一句话：东馆周六闭馆且还书箱停用，当天到期的两本书得改期或去西馆还。'
+              ],
+              citations: [cite('lib-notice', getDocRev('lib-notice') === 'v2' ? 'sunday' : 'closed', '馆方公告')],
+              suggestions: ['比较一下手工课周六和周日', '以前怎么做的？通知草稿有什么要补的？']
+            };
+          }
+        }
+
+        // 10. 3rd review / East Gate / "以前怎么做的"
+        if (/以前怎么做|第\s*3\s*次|东门|旧楼|走错|报名通知.*(?:漏|补|注意|坑)|通知草稿.*(?:漏|补|注意)/.test(text)) {
+          return buildDoorExperienceReply();
+        }
+
+        // 11. 6-Session Review Pattern & sub-questions
+        if (craftNamed || state.lastTopic === 'craft-pattern' || /^(?:有没有规律|上次为什么晚开场)$/.test(bare)) {
+          if (/最近两次|最后两次/.test(text)) return buildPatternReply('lastTwo');
+          if (/义工|第\s*5\s*次|例外/.test(text)) return buildPatternReply('volunteer');
+          if (/没算|另外两|记录不全|哪两次/.test(text)) return buildPatternReply('incomplete');
+          if (/6\s*次|六次|规律|晚开场|准时|迟到|分材料|复盘/.test(text)) return buildPatternReply('full');
+        }
+
+        // 13. Scissors & Supplies
+        if (/固体胶/.test(text)) return buildScissorsReply('glue');
+        if (/剪刀|备品|卡纸/.test(text)) return buildScissorsReply('overview');
+
+        // 14. General "有什么变化 / 最近有什么事"
+        if (/有什么变化|最近.*(?:变化|更新|发现|安排|记录)|发生了什么/.test(text)) {
+          return buildChangeOverviewReply();
+        }
+
+        // Leave a new, unsupported subject open instead of carrying over an unrelated one.
+        state.lastTopic = '';
+        state.lastFormat = '';
+        return {
+          paragraphs: ['这句我在离线示例里还答不了。这里可以接着聊手工课筹备，或小桥图书馆的周末安排。'],
+          suggestions: []
+        };
+      }
+
+      /* =======================================================================
+         SEND TURN INTO THE SINGLE CONTINUOUS CONVERSATION
+         ======================================================================= */
+      function sendUserTurn(rawText, forcedPerspective, fromComposer) {
+        const text = (rawText || '').trim();
+        if (!text) return;
+
+        if (fromComposer && state.view === 'home' && !state.messages.length) {
+          const opening = homeOpening(getRecentFindings(state.corpusRevs, state.userNotes));
+          state.lastTopic = opening.id;
+          state.messages.push({
+            id: nextId('a'), role: 'assistant', time: opening.date,
+            paragraphs: [opening.title + '。' + opening.summary],
+            citations: opening.id === 'lib'
+              ? [cite('lib-notice', getDocRev('lib-notice') === 'v2' ? 'sunday' : 'closed', '馆方公告'), cite('lib-todo', 'plan', '还书待办')]
+              : [cite('craft-schedule', 'schedule', '本周排期')]
+          });
+        }
+        state.view = 'thread';
+        state.draftHome = '';
+        state.draftThread = '';
+        state.openSource = null;
+
+        state.messages.push({
+          id: nextId('u'),
+          role: 'user',
+          text: text,
+          time: nowLabel()
+        });
+
+        const reply = generateReply(text, forcedPerspective);
+        state.messages.push(Object.assign({
+          id: nextId('a'),
+          role: 'assistant',
+          time: nowLabel()
+        }, reply));
+
+        announce('已回复');
+        render();
+
+        // Scroll smoothly to opened source sheet or latest message
+        const targetEl = state.openSource
+          ? document.getElementById('source-sheet')
+          : (document.getElementById('chat-stream') && document.getElementById('chat-stream').lastElementChild);
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        const threadInput = document.getElementById('thread-input');
+        if (threadInput && !state.openSource) threadInput.focus({ preventScroll: true });
+      }
+
+      /* =======================================================================
+         RENDER COMPONENTS
+         ======================================================================= */
+      const ARROW_LEFT_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9.8 3.6L5.4 8l4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ARROW_RIGHT_SVG = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.2 3.6L10.6 8l-4.4 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function renderCiteChip(ref) {
+        const doc = SOURCES[ref.docId];
+        if (!doc) return '';
+        const revObj = doc.revisions[ref.rev] || Object.values(doc.revisions)[0];
+        const sub = ref.subLabel || revObj.date;
+        return (
+          '<button type="button" class="cite-chip" data-action="open-source" data-doc="' +
+          esc(ref.docId) + '" data-rev="' + esc(ref.rev) + '" data-passage="' + esc(ref.passageId || '') + '">' +
+          '<span>' + esc(doc.title) + '</span>' +
+          '<span class="cite-chip-sub">' + esc(sub) + '</span>' +
+          '</button>'
+        );
+      }
+
+      function renderScopeDrawer() {
+        if (!state.showScope) return '';
+        const itemsHtml = Object.keys(SOURCES).map(function (docId) {
+          const doc = SOURCES[docId];
+          const revKeys = Object.keys(doc.revisions);
+          const activeRev = getDocRev(docId);
+          const revObj = doc.revisions[activeRev] || Object.values(doc.revisions)[0];
+          const firstPassage = revObj.passages ? Object.keys(revObj.passages)[0] : '';
+
+          const revSwitcher = revKeys.length > 1
+            ? '<div class="scope-rev-row">' +
+              revKeys.map(function (rk) {
+                const r = doc.revisions[rk];
+                const isAct = rk === activeRev;
+                return (
+                  '<button type="button" class="rev-pill ' + (isAct ? 'is-active' : '') +
+                  '" data-action="set-corpus-rev" data-doc="' + esc(docId) +
+                  '" data-rev="' + esc(rk) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '">' +
+                  esc(r.label) + '</button>'
+                );
+              }).join('') +
+              '</div>'
+            : '';
+
+          return (
+            '<div class="scope-item">' +
+            '  <button type="button" class="scope-doc-open" data-action="open-source" data-doc="' +
+            esc(docId) + '" data-rev="' + esc(activeRev) + '" data-passage="' + esc(firstPassage) + '">' +
+            '    <span class="scope-doc-name">' + esc(doc.title) + '</span>' +
+            '    <span class="scope-doc-meta">' + esc(doc.channel) + ' · ' + esc(revObj.date) + '</span>' +
+            '  </button>' +
+               revSwitcher +
+            '</div>'
+          );
+        }).join('');
+
+        return (
+          '<section class="paper scope-drawer" aria-label="离线示例资料范围">' +
+          '  <div class="scope-head">' +
+          '    <div>' +
+          '      <div class="scope-title">本页内置的 8 份示例资料</div>' +
+          '      <div class="scope-desc">点任意资料查看原文；带双版本的资料可切换版本，后续提问会自动按当前版本核对。</div>' +
+          '    </div>' +
+          '    <button type="button" class="btn btn-sm btn-ghost" data-action="toggle-scope">收起</button>' +
+          '  </div>' +
+          '  <div class="scope-grid">' + itemsHtml + '</div>' +
+          '</section>'
+        );
+      }
+
+      function renderSourceSheet() {
+        if (!state.openSource) return '';
+        const doc = SOURCES[state.openSource.docId];
+        if (!doc) return '';
+        const revKeys = Object.keys(doc.revisions);
+        const curKey = doc.revisions[state.openSource.rev] ? state.openSource.rev : getDocRev(doc.id);
+        const revObj = doc.revisions[curKey];
+
+        const passageText = getPassageText(doc.id, curKey, state.openSource.passageId);
+        const escapedBody = esc(revObj.body);
+        const escapedQuote = esc(passageText);
+        const bodyHtml = escapedQuote && escapedBody.indexOf(escapedQuote) !== -1
+          ? escapedBody.replace(escapedQuote, '<mark class="source-mark">' + escapedQuote + '</mark>')
+          : escapedBody;
+
+        const switcherHtml = revKeys.length > 1
+          ? revKeys.map(function (rk) {
+              const r = doc.revisions[rk];
+              const cls = rk === curKey ? 'btn-accent' : '';
+              return (
+                '<button type="button" class="btn btn-sm ' + cls +
+                '" data-action="switch-source-rev" data-doc="' + esc(doc.id) +
+                '" data-rev="' + esc(rk) + '">' + esc(r.label) + '</button>'
+              );
+            }).join('')
+          : '';
+
+        return (
+          '<section class="source-sheet" id="source-sheet" aria-label="原文查看">' +
+          '  <div class="source-sheet-head">' +
+          '    <div class="source-sheet-title">' +
+          '      <span>' + esc(doc.title) + '</span>' +
+          '      <span class="badge badge-neutral">' + esc(revObj.status) + '</span>' +
+          '    </div>' +
+          '    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                 switcherHtml +
+          '      <button type="button" class="btn btn-sm" data-action="close-source">关闭</button>' +
+          '    </div>' +
+          '  </div>' +
+          '  <div class="source-sheet-body">' +
+          '    <div class="source-sheet-meta">' +
+          '      <span>来源：' + esc(doc.channel) + '</span>' +
+          '      <span>更新时间：' + esc(revObj.updatedAt) + '</span>' +
+          '    </div>' +
+          '    <pre class="source-text">' + bodyHtml + '</pre>' +
+          '  </div>' +
+          '</section>'
+        );
+      }
+
+      function renderMessageBlock(msg) {
+        const b = msg.block;
+        if (!b) return '';
+
+        if (b.type === 'draft') {
+          return (
+            '<div class="draft-box">' +
+            '  <div class="draft-head">' +
+            '    <span class="draft-label">' + esc(b.label) + '</span>' +
+            '    <button type="button" class="btn btn-sm" data-action="copy-draft" data-msg-id="' + esc(msg.id) + '">复制这句话</button>' +
+            '  </div>' +
+            '  <p class="draft-content">' + esc(b.text) + '</p>' +
+               (b.note ? '<div class="draft-note">' + esc(b.note) + '</div>' : '') +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'comparison') {
+          const rowsHtml = b.rows.map(function (r) {
+            return (
+              '<tr>' +
+              '  <th scope="row">' + esc(r.dim) + '</th>' +
+              '  <td data-col="' + esc(b.colSat) + '">' + esc(r.sat) + '</td>' +
+              '  <td data-col="' + esc(b.colSun) + '" class="' + (b.recommendCol === 'sun' ? 'compare-col-rec' : '') + '">' + esc(r.sun) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+          return (
+            '<div class="compare-box">' +
+            '  <table class="compare-table">' +
+            '    <thead>' +
+            '      <tr>' +
+            '        <th scope="col">对比项</th>' +
+            '        <th scope="col">' + esc(b.colSat) + '</th>' +
+            '        <th scope="col" class="' + (b.recommendCol === 'sun' ? 'compare-col-rec' : '') + '">' + esc(b.colSun) + '</th>' +
+            '      </tr>' +
+            '    </thead>' +
+            '    <tbody>' + rowsHtml + '</tbody>' +
+            '  </table>' +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'pattern') {
+          const cellsHtml = b.sessions.map(function (s) {
+            return (
+              '<div class="session-cell ' + (s.onTime ? 'is-ontime' : 'is-delayed') + '">' +
+              '  <div class="session-top">' +
+              '    <span>' + esc(s.num) + '</span>' +
+              '    <span class="' + (s.onTime ? 'session-tag-ok' : 'session-tag-late') + '">' + esc(s.result) + '</span>' +
+              '  </div>' +
+              '  <div class="session-desc">' + esc(s.prep) + '</div>' +
+                 (s.extra ? '<div class="session-note">' + esc(s.extra) + '</div>' : '') +
+              '</div>'
+            );
+          }).join('');
+          return (
+            '<div class="pattern-box">' +
+            '  <div class="pattern-grid">' + cellsHtml + '</div>' +
+            '  <div class="pattern-foot">' + esc(b.foot) + '</div>' +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'checklist') {
+          const itemsHtml = b.items.map(function (item) {
+            const done = !!state.checkedItems[item.id];
+            return (
+              '<label class="check-row ' + (done ? 'is-done' : '') + '">' +
+              '  <input type="checkbox" data-check-id="' + esc(item.id) + '" ' + (done ? 'checked' : '') + ' />' +
+              '  <span>' + esc(item.text) + '</span>' +
+              '</label>'
+            );
+          }).join('');
+          return '<div class="checklist-box">' + itemsHtml + '</div>';
+        }
+
+        if (b.type === 'delegation') {
+          const stillActive = state.delegations.some(function (d) { return d.id === b.delegationId; });
+          return (
+            '<div class="callout-box ' + (stillActive ? 'is-green' : '') + '">' +
+            '  <span>' + (stillActive ? '已本地记下你的委托：' + esc(b.label) : '这项本地委托已取消：' + esc(b.label)) + '</span>' +
+               (stillActive
+                 ? '<button type="button" class="btn btn-sm" data-action="remove-delegation" data-id="' + esc(b.delegationId) + '">取消这项委托</button>'
+                 : '') +
+            '</div>'
+          );
+        }
+
+        if (b.type === 'boundary') {
+          return '<div class="callout-box"><span>' + esc(b.text) + '</span></div>';
+        }
+
+        return '';
+      }
+
+      function renderMessage(msg) {
+        if (msg.role === 'user') {
+          return (
+            '<div class="msg msg-user">' +
+            '  <div class="msg-user-bubble">' + esc(msg.text) + '</div>' +
+            '</div>'
+          );
+        }
+
+        const parasHtml = (msg.paragraphs || []).map(function (p) {
+          return '<p>' + formatBold(p) + '</p>';
+        }).join('');
+
+        const bulletsHtml = msg.bullets && msg.bullets.length
+          ? '<ul class="msg-bullets">' + msg.bullets.map(function (li) {
+              return '<li>' + formatBold(li) + '</li>';
+            }).join('') + '</ul>'
+          : '';
+
+        const afterHtml = (msg.afterParagraphs || []).map(function (p) {
+          return '<p>' + formatBold(p) + '</p>';
+        }).join('');
+
+        const citesHtml = msg.citations && msg.citations.length
+          ? '<div class="cite-strip" aria-label="查看出处" title="' + esc(msg.provenance || '查看原文') + '">' +
+            msg.citations.map(renderCiteChip).join('') +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="msg msg-assistant">' +
+          '  <div class="msg-head">' +
+          '    <span class="msg-speaker"><span class="msg-speaker-dot" aria-hidden="true"></span>Axis</span>' +
+          '    <span>' + esc(msg.time) + '</span>' +
+          '  </div>' +
+          '  <div class="msg-prose">' +
+               parasHtml +
+               bulletsHtml +
+               renderMessageBlock(msg) +
+               afterHtml +
+          '  </div>' +
+             citesHtml +
+          '</article>'
+        );
+      }
+
+      /* =======================================================================
+         MAIN RENDER (HOME vs SINGLE CONTINUOUS THREAD)
+         ======================================================================= */
+      function homeOpening(findings) {
+        return state.corpusRevs['lib-todo'] === 'cancelled'
+          ? findings.find(item => item.id === 'craft-tradeoff')
+          : findings.find(item => item.id === 'lib');
+      }
+
+      function renderHome() {
+        const recent = getRecentFindings(state.corpusRevs, state.userNotes);
+        const opening = state.messages.length ? null : homeOpening(recent);
+
+        const capsulesHtml = PERSPECTIVES.map(function (p) {
+          return (
+            '<button type="button" class="capsule" data-action="start-perspective" data-key="' + esc(p.key) + '">' +
+            '  <span class="capsule-pip ' + esc(p.pipClass) + '" aria-hidden="true"></span>' +
+            '  <span>' + esc(p.label) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const lastUserMsg = state.messages.slice().reverse().find(function (m) { return m.role === 'user'; });
+        const resumeHtml = state.messages.length
+          ? '<div class="resume-strip">' +
+            '  <div class="resume-strip-text">' +
+            '    <span class="resume-strip-preview">' + esc(lastUserMsg ? lastUserMsg.text : '') + '</span>' +
+            '  </div>' +
+            '  <button type="button" class="btn btn-sm btn-accent" data-action="resume-thread">继续这段对话</button>' +
+            '</div>'
+          : '';
+
+        const delegationHtml = state.delegations.length
+          ? '<section class="paper delegation-bar" aria-label="你明确委托的本地记录">' +
+            '  <div class="delegation-bar-head">' +
+            '    <span>你交代的事</span>' +
+            '  </div>' +
+            state.delegations.map(function (d) {
+              return (
+                '<div class="delegation-item">' +
+                '  <span>' + esc(d.label) + '</span>' +
+                '  <button type="button" class="btn btn-sm btn-ghost" data-action="remove-delegation" data-id="' + esc(d.id) + '">取消</button>' +
+                '</div>'
+              );
+            }).join('') +
+            '</section>'
+          : '';
+
+        const recentHtml = recent.filter(item => item !== opening).map(function (item) {
+          return (
+            '<button type="button" class="recent-row" data-action="open-recent" data-id="' + esc(item.id) + '">' +
+            '  <div class="recent-main">' +
+            '    <div class="recent-title">' + esc(item.title) + '</div>' +
+            '    <div class="recent-summary">' + esc(item.summary) + '</div>' +
+            '  </div>' +
+            '  <div class="recent-meta">' +
+            '    <span>' + esc(item.date) + '</span>' +
+            '    <span class="recent-go" aria-hidden="true">' + ARROW_RIGHT_SVG + '</span>' +
+            '  </div>' +
+            '</button>'
+          );
+        }).join('');
+
+        return (
+          '<header class="topbar">' +
+          '  <div class="topbar-left">' +
+          '    <span class="brand-mark" aria-hidden="true">A</span>' +
+          '    <h1 class="page-title">Axis 助手</h1>' +
+          '    <span class="demo-tag" title="离线交互原型，使用内置 8 份示例资料"><span class="demo-dot" aria-hidden="true"></span>离线示例</span>' +
+          '  </div>' +
+          '  <div class="topbar-actions">' +
+          '    <button type="button" class="btn btn-sm" data-action="toggle-scope">' + (state.showScope ? '收起示例资料' : '示例资料') + '</button>' +
+          '    <button type="button" class="btn btn-sm" data-action="reset-demo">重新体验</button>' +
+          '  </div>' +
+          '</header>' +
+
+             renderScopeDrawer() +
+             renderSourceSheet() +
+             resumeHtml +
+          '<section class="ask-zone" aria-label="直接提问或从视角开聊">' +
+             (opening ? '<div class="opening"><button type="button" data-action="open-recent" data-id="' + esc(opening.id) + '">' +
+                esc(opening.title) + '</button><p>' + esc(opening.summary) + '</p></div>' : '') +
+          '  <div class="ask-card">' +
+          '    <form class="ask-form" data-form="ask-home">' +
+          '      <textarea id="home-input" class="ask-textarea" rows="1" aria-label="给 Axis 发消息" placeholder="接着聊，或问点别的…">' + esc(state.draftHome) + '</textarea>' +
+          '      <button type="submit" class="btn btn-sm btn-primary">发送</button>' +
+          '    </form>' +
+          '  </div>' +
+          '  <div class="capsule-row" role="group" aria-label="从任一洞察视角开启对话">' + capsulesHtml + '</div>' +
+          '</section>' +
+
+             delegationHtml +
+
+          '<details class="more-findings"><summary>' + (opening ? '看看其他发现' : '最近的发现') + '</summary>' +
+          '<div class="paper recent-list">' +
+             recentHtml +
+          '</div></details>'
+        );
+      }
+
+      function renderThread() {
+        const lastAssistant = state.messages.slice().reverse().find(function (m) { return m.role === 'assistant'; });
+        const suggestions = lastAssistant && lastAssistant.suggestions || [];
+
+        const suggestHtml = suggestions.map(function (q) {
+          return '<button type="button" class="suggest-chip" data-action="send-suggest" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+        }).join('');
+
+        return (
+          '<header class="topbar">' +
+          '  <div class="topbar-left">' +
+          '    <button type="button" class="btn btn-sm" data-action="go-home">' + ARROW_LEFT_SVG + '<span>助手首页</span></button>' +
+          '    <span class="demo-tag"><span class="demo-dot" aria-hidden="true"></span>离线示例</span>' +
+          '  </div>' +
+          '  <div class="topbar-actions">' +
+          '    <button type="button" class="btn btn-sm" data-action="toggle-scope">' + (state.showScope ? '收起示例资料' : '示例资料') + '</button>' +
+          '    <button type="button" class="btn btn-sm" data-action="reset-demo">重新体验</button>' +
+          '  </div>' +
+          '</header>' +
+
+             renderScopeDrawer() +
+
+          '<main class="paper thread-shell" aria-label="连续对话">' +
+          '  <div class="chat-stream" id="chat-stream">' +
+               state.messages.map(renderMessage).join('') +
+          '  </div>' +
+             (state.openSource ? '<div style="padding:0 16px 14px;">' + renderSourceSheet() + '</div>' : '') +
+          '  <div class="composer-dock">' +
+          '    <form class="thread-input-wrap" data-form="ask-thread">' +
+          '      <textarea id="thread-input" class="ask-textarea" rows="1" aria-label="给 Axis 发消息" placeholder="接着聊…">' + esc(state.draftThread) + '</textarea>' +
+          '      <button type="submit" class="btn btn-sm btn-primary">发送</button>' +
+          '    </form>' +
+               (suggestHtml ? '<details class="reply-ideas"><summary>试试这样问</summary><div class="suggest-row">' + suggestHtml + '</div></details>' : '') +
+          '  </div>' +
+          '</main>'
+        );
+      }
+
+      function render() {
+        const app = document.getElementById('app');
+        app.innerHTML = state.view === 'thread' && state.messages.length ? renderThread() : renderHome();
+        autoSizeAllTextareas();
+        saveState();
+      }
+
+      function autoSizeAllTextareas() {
+        document.querySelectorAll('.ask-textarea').forEach(function (ta) {
+          ta.style.height = 'auto';
+          ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+        });
+      }
+
+      async function copyDraft(text, button) {
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          try {
+            ta.select();
+            copied = document.execCommand('copy');
+          } catch (_) {
+            copied = false;
+          } finally {
+            ta.remove();
+            button.focus({ preventScroll: true });
+          }
+        }
+        const note = copied ? '已复制' : '请选中文字复制';
+        button.textContent = note;
+        announce(note);
+        setTimeout(() => { button.textContent = '复制这句话'; }, 2200);
+      }
+
+      function closeSource() {
+        state.openSource = null;
+        render();
+        if (lastSourceTrigger) {
+          const el = document.querySelector(lastSourceTrigger);
+          if (el) el.focus({ preventScroll: true });
+        }
+      }
+
+      /* =======================================================================
+         EVENT DELEGATION
+         ======================================================================= */
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        if (!action) return;
+
+        if (action === 'start-perspective') {
+          const p = PERSPECTIVES.find(function (x) { return x.key === btn.dataset.key; });
+          if (p) sendUserTurn(p.label, p.key);
+          return;
+        }
+
+        if (action === 'open-recent') {
+          const recent = getRecentFindings(state.corpusRevs, state.userNotes);
+          const item = recent.find(function (r) { return r.id === btn.dataset.id; });
+          if (item) {
+            const forced = item.id === 'craft-door' ? 'experience'
+              : item.id === 'craft-pattern' ? 'pattern'
+              : item.id === 'craft-tradeoff' ? 'tradeoff'
+              : null;
+            sendUserTurn(item.prompt, forced);
+          }
+          return;
+        }
+
+        if (action === 'resume-thread') {
+          state.view = 'thread';
+          state.openSource = null;
+          render();
+          const ti = document.getElementById('thread-input');
+          if (ti) ti.focus({ preventScroll: true });
+          return;
+        }
+
+        if (action === 'go-home') {
+          state.view = 'home';
+          state.openSource = null;
+          render();
+          const hi = document.getElementById('home-input');
+          if (hi) hi.focus({ preventScroll: true });
+          return;
+        }
+
+        if (action === 'send-suggest') {
+          sendUserTurn(btn.dataset.q || '');
+          return;
+        }
+
+        if (action === 'copy-draft') {
+          const msg = state.messages.find(function (m) { return m.id === btn.dataset.msgId; });
+          if (msg && msg.block && msg.block.text) {
+            copyDraft(msg.block.text, btn);
+          }
+          return;
+        }
+
+        if (action === 'open-source') {
+          const docId = btn.dataset.doc;
+          const rev = btn.dataset.rev || getDocRev(docId);
+          const passage = btn.dataset.passage || '';
+          lastSourceTrigger = '[data-action="open-source"][data-doc="' + docId + '"][data-rev="' + rev + '"][data-passage="' + passage + '"]';
+          state.openSource = { docId: docId, rev: rev, passageId: passage };
+          render();
+          const sheet = document.getElementById('source-sheet');
+          if (sheet) {
+            if (typeof sheet.scrollIntoView === 'function') {
+              sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            const closeBtn = sheet.querySelector('[data-action="close-source"]');
+            if (closeBtn) closeBtn.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        if (action === 'switch-source-rev') {
+          if (state.openSource) {
+            const docId = btn.dataset.doc;
+            const rev = btn.dataset.rev;
+            state.openSource = { docId: docId, rev: rev, passageId: '' };
+            render();
+            const activeBtn = document.querySelector('[data-action="switch-source-rev"][data-rev="' + rev + '"]');
+            if (activeBtn) activeBtn.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        if (action === 'close-source') {
+          closeSource();
+          return;
+        }
+
+        if (action === 'toggle-scope') {
+          state.showScope = !state.showScope;
+          render();
+          return;
+        }
+
+        if (action === 'set-corpus-rev') {
+          const docId = btn.dataset.doc;
+          const rev = btn.dataset.rev;
+          if (SOURCES[docId] && SOURCES[docId].revisions[rev]) {
+            state.corpusRevs[docId] = rev;
+            if (state.openSource && state.openSource.docId === docId) {
+              state.openSource.rev = rev;
+              state.openSource.passageId = '';
+            }
+            announce('已切换资料版本为 ' + SOURCES[docId].revisions[rev].label);
+            render();
+          }
+          return;
+        }
+
+        if (action === 'remove-delegation') {
+          const id = btn.dataset.id;
+          state.delegations = state.delegations.filter(function (d) { return d.id !== id; });
+          announce('已取消该项本地委托');
+          render();
+          return;
+        }
+
+        if (action === 'reset-demo') {
+          clearSavedState();
+          state = createInitialState();
+          msgSeq = 1;
+          announce('已重置为初始离线示例状态');
+          render();
+          const hi = document.getElementById('home-input');
+          if (hi) hi.focus({ preventScroll: true });
+          return;
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        const el = e.target;
+        if (el && el.dataset && el.dataset.checkId) {
+          state.checkedItems[el.dataset.checkId] = !!el.checked;
+          render();
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        const el = e.target;
+        if (!el) return;
+        if (el.id === 'home-input') {
+          state.draftHome = el.value;
+          autoSizeAllTextareas();
+          saveState();
+        } else if (el.id === 'thread-input') {
+          state.draftThread = el.value;
+          autoSizeAllTextareas();
+          saveState();
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        const form = e.target;
+        const kind = form && form.dataset ? form.dataset.form : '';
+        if (!kind) return;
+        e.preventDefault();
+        if (kind === 'ask-home') {
+          const hi = document.getElementById('home-input');
+          sendUserTurn(hi ? hi.value : state.draftHome, null, true);
+        } else if (kind === 'ask-thread') {
+          const ti = document.getElementById('thread-input');
+          sendUserTurn(ti ? ti.value : state.draftThread);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          const active = document.activeElement;
+          if (active && (active.id === 'home-input' || active.id === 'thread-input')) {
+            e.preventDefault();
+            sendUserTurn(active.value, null, active.id === 'home-input');
+            return;
+          }
+        }
+        if (e.key === 'Escape') {
+          if (state.openSource) {
+            closeSource();
+            return;
+          }
+          if (state.showScope) {
+            state.showScope = false;
+            render();
+            const toggle = document.querySelector('[data-action="toggle-scope"]');
+            if (toggle) toggle.focus({ preventScroll: true });
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "site": "workspace",
+  "project_id": "appgprj_6aeffedbff408191858a4bbb6643e4f6",
+  "site_url": "https://hub-workspace-von11.song02211368537057.chatgpt.site",
+  "source_commit": "3aa3d5ccad45f270a7554360a1b4cbef7d2903c9",
+  "published_version": 174,
+  "deployment_id": "appgdep_6b11323fb5e4819199f469ebf7816b6d",
+  "files": {
+    ".gitignore": {
+      "sha256": "ca0e1575efb181d784f15bf6c86e3c012fd5c7ede4daa34b924d0d8b590d4e77",
+      "mode": "100644",
+      "bytes": 659
+    },
+    ".npmrc": {
+      "sha256": "a3909ac0447c469fda12c57374993be70f47ce73e49fd3124678c7c047f2214d",
+      "mode": "100644",
+      "bytes": 45
+    },
+    ".openai/hosting.json": {
+      "sha256": "a66d5015f25ac01a0fe4009a71a7b3a56a8a17c7655490aac06a704320a984f2",
+      "mode": "100644",
+      "bytes": 91
+    },
+    "README.md": {
+      "sha256": "3ef9dd504fb504b20a4629c3bf701790836c2178b895cb1197010edfe6164821",
+      "mode": "100644",
+      "bytes": 31055
+    },
+    "app/Assistant.tsx": {
+      "sha256": "5bf95b34623cd2167f7343d56adc39aebdd7c31927d7dff69569e6374be063de",
+      "mode": "100644",
+      "bytes": 117541
+    },
+    "app/AssistantAnswerActions.tsx": {
+      "sha256": "19ae05fd055850221cee8d4129aee7539921c573bd384dbc829bbc1c17c7e90a",
+      "mode": "100644",
+      "bytes": 5311
+    },
+    "app/AssistantAnswerContent.tsx": {
+      "sha256": "bafd79996d307dcff719ed4b10e563350a10fdc86e994c8e6f6fb155df11f69c",
+      "mode": "100644",
+      "bytes": 13776
+    },
+    "app/AssistantChrome.tsx": {
+      "sha256": "7c93a28064a553b6e8e2fc97a395712aa543d78347d99e094db7463024c7396d",
+      "mode": "100644",
+      "bytes": 11611
+    },
+    "app/AssistantCloudHandoff.tsx": {
+      "sha256": "7e25f2eed3a620ced94fe1e1cae5bca934d2004f78a13078e3d973e96dfaeaa2",
+      "mode": "100644",
+      "bytes": 2390
+    },
+    "app/AssistantDataMaterials.tsx": {
+      "sha256": "3ff960530e8952a5fb9a4f2421be68af7b30153328451f72ffb94286118033bf",
+      "mode": "100644",
+      "bytes": 2620
+    },
+    "app/AssistantDetails.tsx": {
+      "sha256": "26db2a8824c4257b4a9555dd4f484314d82af5c018ca65b3286a76ca73efe0aa",
+      "mode": "100644",
+      "bytes": 8099
+    },
+    "app/AssistantHistory.tsx": {
+      "sha256": "2e68eda6b2bf9feb7adaa5486df30ad714ccac0dda68fb95b194e9334d193f14",
+      "mode": "100644",
+      "bytes": 6663
+    },
+    "app/AssistantInsert.tsx": {
+      "sha256": "02678b08dd79d81eee5ee694b08714d63821860877a1089182777ee82f6d133f",
+      "mode": "100644",
+      "bytes": 5501
+    },
+    "app/AssistantMaterialScope.tsx": {
+      "sha256": "efb9a7c8e1fbdc6294af4253ae775977475f1522df54cb541d52f8c91fe27e75",
+      "mode": "100644",
+      "bytes": 17176
+    },
+    "app/AssistantMemory.tsx": {
+      "sha256": "b1b62c91e054807e108f3195c9a80ad51f173b8063eec903d17ade098ebcd10c",
+      "mode": "100644",
+      "bytes": 16319
+    },
+    "app/AssistantModels.tsx": {
+      "sha256": "cd6260eb60f8681c67680551a54848bf06c53822f705033714654021c93ca244",
+      "mode": "100644",
+      "bytes": 5700
+    },
+    "app/AssistantNativeConnections.tsx": {
+      "sha256": "3831b2873aa711a959458f5f683e339eb29c610f2ad9268acc4180fcecde4f39",
+      "mode": "100644",
+      "bytes": 2053
+    },
+    "app/AssistantOverlay.tsx": {
+      "sha256": "f35ff86c0841bd459d0e6d853ba2bede260ab20bab1213d1b5150b643e47aea4",
+      "mode": "100644",
+      "bytes": 6319
+    },
+    "app/AssistantProcess.tsx": {
+      "sha256": "396e63d03738c8a1464ac204984eb6c1756fb33ba7b3981caa7070640d2203d0",
+      "mode": "100644",
+      "bytes": 22314
+    },
+    "app/AssistantResearch.tsx": {
+      "sha256": "9a61c8c6420294175d6fcf8934d1e1b248870addf2a184768acd65c839b057ac",
+      "mode": "100644",
+      "bytes": 6440
+    },
+    "app/AssistantResources.tsx": {
+      "sha256": "bd1b5523829701fdbe58b4f7abbad37ec9faaf06105a67340dae890f05f7ce34",
+      "mode": "100644",
+      "bytes": 8824
+    },
+    "app/AssistantSelectionActions.tsx": {
+      "sha256": "0c56bea52b8332d42090892a837d7df4764de6018f70ad0c90dd8a9a6915edde",
+      "mode": "100644",
+      "bytes": 4136
+    },
+    "app/AssistantTaskModes.tsx": {
+      "sha256": "09a6fd111a9ebfffa099a71a3127377f719f045d9253b09c273707e2039be0d6",
+      "mode": "100644",
+      "bytes": 7525
+    },
+    "app/AssistantTokens.tsx": {
+      "sha256": "14bdb121b4552a415f331d415371881b8f98475d80af6e98eb8089f9fd94b66e",
+      "mode": "100644",
+      "bytes": 4374
+    },
+    "app/AssistantVisualMaterials.tsx": {
+      "sha256": "ca88175951783c2e3e695e647db608759d69af6851a6cac3df95646a186184b7",
+      "mode": "100644",
+      "bytes": 1942
+    },
+    "app/CloudDetailPanels.tsx": {
+      "sha256": "47a2a1938e629fe6e990d29501173dbe3e34f5d21c323d63cd9d128d8d775432",
+      "mode": "100644",
+      "bytes": 16262
+    },
+    "app/CloudSyncCenter.tsx": {
+      "sha256": "80544b1e9792c078726a1511dd398edfe3ddb7fe075dc166d361b0694bbc7871",
+      "mode": "100644",
+      "bytes": 30047
+    },
+    "app/CraftDemoText.tsx": {
+      "sha256": "1b8ebf9af6f1396db63dfee845e48fac5bdbc75c59364e71f4fcd349cfbae04f",
+      "mode": "100644",
+      "bytes": 1898
+    },
+    "app/CraftReadingExport.tsx": {
+      "sha256": "277573209db4f5d96c6c6c6f29503f32951b32c2abcc86b38db89496046c2ab6",
+      "mode": "100644",
+      "bytes": 28359
+    },
+    "app/CraftSharePackage.tsx": {
+      "sha256": "70d3657a289503b8e582138897006033c15234449e5f8a8c0d4474c8a9cc8981",
+      "mode": "100644",
+      "bytes": 3487
+    },
+    "app/DiscoveryHistoryDemo.tsx": {
+      "sha256": "dcfedf6e4f357fab9f557807beff09ef5c8434eb57c01f89fc8f4d7812ac60cf",
+      "mode": "100644",
+      "bytes": 2318
+    },
+    "app/FlashcardPrototypeExtras.tsx": {
+      "sha256": "f08b3895d585224b3e10254970afa8ff601aa14a6e95f8e612b7cdbe7f2a9d6e",
+      "mode": "100644",
+      "bytes": 5116
+    },
+    "app/FlashcardsSite.tsx": {
+      "sha256": "4ef0c5eb3016ff7b30eb77e7582f206f849dea31364a56c05e5b061e79b97a11",
+      "mode": "100644",
+      "bytes": 40354
+    },
+    "app/InsightDiscovery.tsx": {
+      "sha256": "581dcf2d9cce64515d93848db655af6df1a37d3bedc060113fe511afb29c0497",
+      "mode": "100644",
+      "bytes": 10249
+    },
+    "app/InsightNotebook.tsx": {
+      "sha256": "8ca7e94fab405c383b15d608ff05c918370db936e04d85288b3e1604b603fce1",
+      "mode": "100644",
+      "bytes": 17040
+    },
+    "app/InsightNotebookDemo.tsx": {
+      "sha256": "b8b00dc9c3dd68c06a1660c22a8ba377d5be22cb0c3abb6371f7b99147ead167",
+      "mode": "100644",
+      "bytes": 3626
+    },
+    "app/InsightPanel.tsx": {
+      "sha256": "e8e58bd88869da403a60fb4506685722878eeb1dcddb5e8d303ace73877e189b",
+      "mode": "100644",
+      "bytes": 96449
+    },
+    "app/InsightRecall.tsx": {
+      "sha256": "cbad40b7f053cf97e8b3981ec61ae6b84e526d3b6fbf79bf78794d346b88d632",
+      "mode": "100644",
+      "bytes": 3897
+    },
+    "app/Insights.tsx": {
+      "sha256": "8637523ff1c13ed23ab6213852d2532df414e6b6be03a9f5871d83d932b6023f",
+      "mode": "100644",
+      "bytes": 67883
+    },
+    "app/JournalSite.tsx": {
+      "sha256": "6670adb602aace72509978526e8effcd3c786e4f504bab974124ca8b01295a53",
+      "mode": "100644",
+      "bytes": 24776
+    },
+    "app/LibraryBrowser.tsx": {
+      "sha256": "74c36970666b4a7b089181e849f7592a04633fe8a7f788c159524f76cdf0d273",
+      "mode": "100644",
+      "bytes": 43848
+    },
+    "app/LocalFolderSource.tsx": {
+      "sha256": "1ae0bdf427803aa7f572b9e550ea7c00f48527d370371172e3c663602818e972",
+      "mode": "100644",
+      "bytes": 4532
+    },
+    "app/PdfPreviewDemo.tsx": {
+      "sha256": "44fc9e80c23290bd1303faf5f73ca3d56f8769c784f66291d05a3d6670870f98",
+      "mode": "100644",
+      "bytes": 5909
+    },
+    "app/PreviewBlockDemo.tsx": {
+      "sha256": "38406032466bfe29e84d13df93d3950b83223b88d929eed6f76b93384c26a269",
+      "mode": "100644",
+      "bytes": 2547
+    },
+    "app/PreviewTheme.tsx": {
+      "sha256": "bac617a8f1f00ad0f41e3405d4944f958967bd3e3aef4bd9f2d52cef8deab3af",
+      "mode": "100644",
+      "bytes": 5509
+    },
+    "app/QuickMemo.tsx": {
+      "sha256": "2e9c57cf7d14a014454d6dd4cb09d8839ffc5491d92c27fd504013d445c82742",
+      "mode": "100644",
+      "bytes": 11502
+    },
+    "app/RecentOpen.tsx": {
+      "sha256": "4e2c836608ac63e44638665f0bfb389322cc147c8481da7373e01430826f9d16",
+      "mode": "100644",
+      "bytes": 2868
+    },
+    "app/SidebarResize.tsx": {
+      "sha256": "72e4e8b5114221d36adb7fe96b5cae133b4d49f4cbc5706cf6b318ad816fcd37",
+      "mode": "100644",
+      "bytes": 2382
+    },
+    "app/StageReviewDemo.tsx": {
+      "sha256": "c1e1d8633e41a24cddeb5849e20491ddf5970fffa54e52b54fa6b0d829910971",
+      "mode": "100644",
+      "bytes": 3542
+    },
+    "app/StageReviewForm.tsx": {
+      "sha256": "ff529afc59c39906a8f41095bd112014bb0acd0092d6b4f1f86c07699c17ccf2",
+      "mode": "100644",
+      "bytes": 12725
+    },
+    "app/TagAssistant.tsx": {
+      "sha256": "db820fa2cc7b70876726b2aece589a4513260d62421719de77c5393a8542ac74",
+      "mode": "100644",
+      "bytes": 9441
+    },
+    "app/TagWorkspace.css": {
+      "sha256": "a7946c3c8e2155f1ecaf3327526f5240418d5e13dc6ac85cd2c873d0115e58d7",
+      "mode": "100644",
+      "bytes": 8366
+    },
+    "app/TagWorkspace.tsx": {
+      "sha256": "bbf8ff3c557bdcdf50d15624723f53957beb35101d7cdd06d7e28e69e0bb3402",
+      "mode": "100644",
+      "bytes": 26798
+    },
+    "app/TaskAnalysis.tsx": {
+      "sha256": "1d237f3cb923a6ccb335edd6e0340647a0c2acac239304f5844f0fc9c5226022",
+      "mode": "100644",
+      "bytes": 17233
+    },
+    "app/TaskHarvesterWritePreview.tsx": {
+      "sha256": "6f28a3ba5112a181c758a4e638e8140f32c1ed0d852c64c7c45039a1a3146482",
+      "mode": "100644",
+      "bytes": 10941
+    },
+    "app/TaskWorkspace.tsx": {
+      "sha256": "cd36f792d479b44b64c5b7a2decbf60fef8bca87283533ebf6cc75b53659c392",
+      "mode": "100644",
+      "bytes": 53861
+    },
+    "app/agents/AgentsDemos.d.ts": {
+      "sha256": "356ee22d29f24d91187c1a800faa3963ed6c7eaa25974525e888f87188186258",
+      "mode": "100644",
+      "bytes": 828
+    },
+    "app/agents/AgentsDemos.jsx": {
+      "sha256": "9a190d2155c6f19676ef0a4b7cedbc045ee9d711ac1983834dd674bf786d63d1",
+      "mode": "100644",
+      "bytes": 9941
+    },
+    "app/agents/ReferenceAgent.jsx": {
+      "sha256": "a1bc41aab54fc427bf47bd6cdbb5099d4803d8716f3a65f95580c732211b20ce",
+      "mode": "100644",
+      "bytes": 209806
+    },
+    "app/agents/ReferencePrototype.jsx": {
+      "sha256": "0dc87459f2dd4652a6ae5b72b9481f1e0d40219fbba9eeb1186b1ff55a300cd1",
+      "mode": "100644",
+      "bytes": 212442
+    },
+    "app/agents/ReferenceSurface.tsx": {
+      "sha256": "8ea934a2450c521688cd8be3091c9a534503fda7d87da640ec929d1d658b312e",
+      "mode": "100644",
+      "bytes": 2203
+    },
+    "app/agents/WorkspaceAgentsDialog.tsx": {
+      "sha256": "c1034243a01e4663140f2df2e18576d6c80ddae881031d6553fc1af7ef9692df",
+      "mode": "100644",
+      "bytes": 1965
+    },
+    "app/agents/citation-case.js": {
+      "sha256": "40c440e2e309d25cda1daa2fdba2f6dd5eaca7b61d6d8b6432f6da1b796caad4",
+      "mode": "100644",
+      "bytes": 2982
+    },
+    "app/agents/demo-answer.css": {
+      "sha256": "638d3382659b98e0e2be9a15fb0ef9637d88f1c063d32c7be03536c48ad17f7c",
+      "mode": "100644",
+      "bytes": 6177
+    },
+    "app/agents/demo-data.ts": {
+      "sha256": "b16548c549dcfa68620c2ad80d742f23eadaef5a6ab6af3277c11ab4f53678ee",
+      "mode": "100644",
+      "bytes": 2962
+    },
+    "app/agents/demo-process.css": {
+      "sha256": "5c02506a1159c4bb591025a0f5c642be0f6e76feaefb51a734f7d0c23e96c418",
+      "mode": "100644",
+      "bytes": 8574
+    },
+    "app/agents/demo-shell.css": {
+      "sha256": "33e40c14b59f3e8b6e0b6557fd2e0bed7ff7c3fe36ae4ac6c3de6cc0e4636b16",
+      "mode": "100644",
+      "bytes": 4715
+    },
+    "app/agents/page.tsx": {
+      "sha256": "3bff72f8cbced87871568672f5604e53f74dc40d275234835636683d80149510",
+      "mode": "100644",
+      "bytes": 333
+    },
+    "app/agents/reference.css": {
+      "sha256": "ec36daef08c39e6cb5d0c1550044d00e3e8fe32761af93ee00d5cfe1780e3cb1",
+      "mode": "100644",
+      "bytes": 3145
+    },
+    "app/agents/workspace-context.ts": {
+      "sha256": "483a95d35626397755afb6cc81b9fcb364e6138b48e3f692bebd169dac2e8dfb",
+      "mode": "100644",
+      "bytes": 4463
+    },
+    "app/assistant-insert.ts": {
+      "sha256": "d25ffd4aaf17fb7fcb2de8bd5ceca7c77c06ea17d23b7eeee0ffaa1ca110b403",
+      "mode": "100644",
+      "bytes": 1403
+    },
+    "app/assistant-library-drag.ts": {
+      "sha256": "1cbfcabf5a5e0ca2223a0fa378d083f236c48be031dbf1867108299aa5ca94a5",
+      "mode": "100644",
+      "bytes": 1644
+    },
+    "app/assistant-memory.css": {
+      "sha256": "a1d7dbdb2b533608b6dd4c790b1051fc2bf48a69961b3209c82c10b3381a0532",
+      "mode": "100644",
+      "bytes": 9521
+    },
+    "app/assistant-memory.ts": {
+      "sha256": "fa144f4c0c8379bc245a6e9ca0cfb8c94f77050e5c34f6c116d47a7c23c06c1c",
+      "mode": "100644",
+      "bytes": 7635
+    },
+    "app/assistant-ui.css": {
+      "sha256": "9b4c5a9dd468139c8cc98341d60b8caf908296edfeecec1ef7f4d8c3347ca18f",
+      "mode": "100644",
+      "bytes": 20869
+    },
+    "app/assistant.css": {
+      "sha256": "c4b4d49041e5a53e0c5f6da2eee5d6f76a1f2bbbc4abc81fa0ca76820987f447",
+      "mode": "100644",
+      "bytes": 64319
+    },
+    "app/calendar-period.ts": {
+      "sha256": "fb67e7bd1f4e04ccfd14ffb7ef8bb59fb448b0ed2080a698e9b331fe12b1224d",
+      "mode": "100644",
+      "bytes": 436
+    },
+    "app/chatgpt-auth.ts": {
+      "sha256": "4265a2e7c2dcb3a6f4b7026f762bf5b6e4caec76cc13c0a45987ee9a9f2e42cc",
+      "mode": "100644",
+      "bytes": 2550
+    },
+    "app/cloud-demo.ts": {
+      "sha256": "2e8cf7f131b08d7282f290d9930bdf7aa09cc451cf17e6e941f2f34e63830502",
+      "mode": "100644",
+      "bytes": 15595
+    },
+    "app/cloud-sync.css": {
+      "sha256": "d78ec60f936dfae7cde3b05cfd76df40e307939ded13ba517da1325471b096c8",
+      "mode": "100644",
+      "bytes": 22081
+    },
+    "app/craft-reading-export-model.ts": {
+      "sha256": "33060410ff9c159c226d8e1281363b9c59e709f73af74c21ce1b9460a7c288e4",
+      "mode": "100644",
+      "bytes": 21055
+    },
+    "app/craft-reading-export.css": {
+      "sha256": "85116853f8dd1b6553bcdd34b17658ff8f97fc20046e6314385c182140d01ae0",
+      "mode": "100644",
+      "bytes": 13367
+    },
+    "app/data.ts": {
+      "sha256": "d9887963ba2f6c737abb56e7854a6d17655f8e3aacfea5e821d90d4f9c53af1e",
+      "mode": "100644",
+      "bytes": 32159
+    },
+    "app/flashcard-demo.ts": {
+      "sha256": "c258092e52d0fbd423dd2daf791ff74921b049b365f7e1ca1d787dc32d101b25",
+      "mode": "100644",
+      "bytes": 4334
+    },
+    "app/flashcard-experience.css": {
+      "sha256": "34515274c39338b8bff1cc761d621199cc167a7da3103847ef2cdb74c4c6afe0",
+      "mode": "100644",
+      "bytes": 4230
+    },
+    "app/flashcard-local.css": {
+      "sha256": "721476acb2ef990b5f7bad76394e0e14e30d8714f017bd3628f2a6bca1837736",
+      "mode": "100644",
+      "bytes": 17924
+    },
+    "app/flashcard-state.ts": {
+      "sha256": "9117f71ceb6cb40a0fa72fa0788dfed5449272fa2e70eae2c926afca76b21a64",
+      "mode": "100644",
+      "bytes": 14508
+    },
+    "app/flashcard-today.css": {
+      "sha256": "0f2ccb0cc2908886c672b29b4735ca43558140e43d7b6445ec73f0b3e023a5d5",
+      "mode": "100644",
+      "bytes": 9704
+    },
+    "app/flashcards-refined.css": {
+      "sha256": "3c47712c18dd83091450ded10d46518fdf103eccfebac17573c34a7a7fbaec18",
+      "mode": "100644",
+      "bytes": 50148
+    },
+    "app/globals.css": {
+      "sha256": "4a22fbb697eaf7ab79701e29fbf2cc228d0e17f0b3ed89bcfe1b9c4573417ca1",
+      "mode": "100644",
+      "bytes": 50175
+    },
+    "app/insight-discovery.css": {
+      "sha256": "13a4af11aaa1077229eb61319a7b844509fa2d1f26411e7337e8a549dcd50fdb",
+      "mode": "100644",
+      "bytes": 6360
+    },
+    "app/insight-discovery.ts": {
+      "sha256": "0ebfff29a253e77c3376c0ece9ad526dc05cdb9c060e202f8109fbfa8db2ba85",
+      "mode": "100644",
+      "bytes": 8116
+    },
+    "app/insight-ledger.ts": {
+      "sha256": "b535d73f2ff55282980bec038d33bb9fb9c91187fc3428eeb624512f0cf38628",
+      "mode": "100644",
+      "bytes": 56382
+    },
+    "app/insight-migration.ts": {
+      "sha256": "dbf982c968f675e2addd989f92b58b6e3cd35d45ff45f238df21c51cfb7b4109",
+      "mode": "100644",
+      "bytes": 35435
+    },
+    "app/insight-panel.css": {
+      "sha256": "92deb8c047262430c47972960053e95788deab4a6da3cd095cc9a83f211714ca",
+      "mode": "100644",
+      "bytes": 76437
+    },
+    "app/insight-recall.ts": {
+      "sha256": "eea19b98bfdf710a74373e8a01ef2ddafeea92ca658ea8da9df3643c56d15d0b",
+      "mode": "100644",
+      "bytes": 771
+    },
+    "app/insight-reports.ts": {
+      "sha256": "863919b5f582532ae3279980a12c0231af2c83b67d8a950d20d9c622a2f26113",
+      "mode": "100644",
+      "bytes": 61978
+    },
+    "app/insight-task-links.ts": {
+      "sha256": "393430a58d2334252b05270445a1993fcdc27fa764e8351c596e40d675f401e6",
+      "mode": "100644",
+      "bytes": 2567
+    },
+    "app/insight-workflow.ts": {
+      "sha256": "3aad86324f9e4d7052e47c5de378d6ba5787be025e095c16643967c89f022955",
+      "mode": "100644",
+      "bytes": 15786
+    },
+    "app/insights.css": {
+      "sha256": "36052794949b038f4c24930e80a86b4ce724e7182057f4fa2dbb40df98524eb3",
+      "mode": "100644",
+      "bytes": 44311
+    },
+    "app/journal-capture.ts": {
+      "sha256": "e4445f67de656cf4629cbff1bdd99efed0d0a1698d61f41c0ab384591aa2b1d4",
+      "mode": "100644",
+      "bytes": 1354
+    },
+    "app/journal-filter.ts": {
+      "sha256": "124b09bbb1dfa2abd79e448e968075ea9de512328fd13c84d4a099e6d4f90476",
+      "mode": "100644",
+      "bytes": 1636
+    },
+    "app/journal-local/JournalDaily.css": {
+      "sha256": "9b99cebbf3b34d04f766665c4b4289e677f5f5986fea0975dc5a0b43203960a7",
+      "mode": "100644",
+      "bytes": 20256
+    },
+    "app/journal-local/JournalDatabase.css": {
+      "sha256": "35c9cdf7a8394a0f38f4040581905523ef3ebf8cbb23a8ca1438dc1820fc040a",
+      "mode": "100644",
+      "bytes": 29711
+    },
+    "app/journal-local/JournalNavigation.tsx": {
+      "sha256": "6078f2587fd9be012c8af55772ab5739619d8acbb91ab9d05b311444db36dac5",
+      "mode": "100644",
+      "bytes": 2324
+    },
+    "app/journal-local/JournalNavigator.tsx": {
+      "sha256": "cc2fae3b2ede8785d81d3f34f5c25a0affc9a9fb13adca8e94c9b9bf64b0065e",
+      "mode": "100644",
+      "bytes": 10594
+    },
+    "app/journal-local/JournalToolbar.css": {
+      "sha256": "f4560ef6e52612a64a6f6d268ef5c80905a4bb6d38d6bffb55ea79a2ba58ae55",
+      "mode": "100644",
+      "bytes": 20808
+    },
+    "app/journal-local/JournalToolbar.tsx": {
+      "sha256": "b32e3e6bfecc9853e2d738833010cf73a8b44b345f2c6926dab814d90ca52765",
+      "mode": "100644",
+      "bytes": 23422
+    },
+    "app/journal-local/JournalViewManager.tsx": {
+      "sha256": "28dad09357fac4ffa5f101adb87cf62f3140a30c499d94428f289cd2d3a3cc05",
+      "mode": "100644",
+      "bytes": 7167
+    },
+    "app/journal-local/JournalViews.tsx": {
+      "sha256": "92e1e9975e947cb17f12a0c758c4da20f01044483d3315386a2c7a2dd3c59535",
+      "mode": "100644",
+      "bytes": 9881
+    },
+    "app/journal-local/JournalWorkspace.css": {
+      "sha256": "0877c83261ac8b8804e90e82ffaec75716bf7a7b2de9c795ec131a39572ea810",
+      "mode": "100644",
+      "bytes": 9348
+    },
+    "app/journal-local/QuickJournal.css": {
+      "sha256": "8811346537553830559252a1ac005b4d95a8faa2077651499ca4b0ca3d93c623",
+      "mode": "100644",
+      "bytes": 4304
+    },
+    "app/layout-data.ts": {
+      "sha256": "b7b7651eed65d884bff1c4d601ecebb2f82748127cc07b53149bf4a0e8961ae8",
+      "mode": "100644",
+      "bytes": 1376
+    },
+    "app/layout.tsx": {
+      "sha256": "b612d16a67fc2939b2df3a3783cd5a9841a7802b5ea4de34b53e47214c7f68a4",
+      "mode": "100644",
+      "bytes": 993
+    },
+    "app/library-browser.css": {
+      "sha256": "67f273b1326f3d3b387cf0bc51be1d1595e8cd9e9df7181953cdad9f99cfefde",
+      "mode": "100644",
+      "bytes": 28321
+    },
+    "app/library-data.ts": {
+      "sha256": "beb444d23bc5bde40f225131d7a8740493698a2c663165465c547814fadbaddc",
+      "mode": "100644",
+      "bytes": 23820
+    },
+    "app/local-folder-source.css": {
+      "sha256": "7d4650a13dc1fd219bc34e8f792e40a761e75bb46608dc43b691465f39e748c9",
+      "mode": "100644",
+      "bytes": 1035
+    },
+    "app/memo-data.ts": {
+      "sha256": "378b18d23b2a565fa64aafa48eb72986cc55a53520f8bc159bcdcf293504d6be",
+      "mode": "100644",
+      "bytes": 3226
+    },
+    "app/memo.css": {
+      "sha256": "6b963ed536e61357333a37862a1300ab67b13a5343a9aeaa3f4369eefd5bb148",
+      "mode": "100644",
+      "bytes": 15255
+    },
+    "app/navigation-layout.css": {
+      "sha256": "c4429dca19b19c3de83e5b18bc0710d7b2c21a662eb7dbb7c1ae66442a9b0a23",
+      "mode": "100644",
+      "bytes": 12137
+    },
+    "app/page.tsx": {
+      "sha256": "f286f8fe4cc7ef532e603aa705d55754470b34d2fe9c7bf73e231b59aca5cf0e",
+      "mode": "100644",
+      "bytes": 82083
+    },
+    "app/pdf-preview-model.ts": {
+      "sha256": "e1f72df40daff0d29d0c63cd3552edbfc47d851a2a5d0bbe3184e0371f178970",
+      "mode": "100644",
+      "bytes": 1198
+    },
+    "app/pdf-preview.css": {
+      "sha256": "e0ea5428976be62cf576990b284c50c90a7dfa0042be09539078f70a5d717e84",
+      "mode": "100644",
+      "bytes": 2054
+    },
+    "app/preview-block-demo.css": {
+      "sha256": "45efaaa772f935afd40c3afd800622e5677e812ec6488c7bdbf4b3b2458cb727",
+      "mode": "100644",
+      "bytes": 3975
+    },
+    "app/preview-theme.css": {
+      "sha256": "ec63207ec95cba72d4c3e49f266d0f007bbf7692ca5c6d83266c0e3be694b215",
+      "mode": "100644",
+      "bytes": 6690
+    },
+    "app/public-practice.ts": {
+      "sha256": "f3743ed06f9c9eb149322d49544f7b2438c29040d9463a43bc1366f3f2426290",
+      "mode": "100644",
+      "bytes": 5317
+    },
+    "app/recent-open.css": {
+      "sha256": "b633f777ec3b22e9351db86c947599cd8e9dcec10cd30968ca6a8367a401a605",
+      "mode": "100644",
+      "bytes": 2257
+    },
+    "app/stage-review.css": {
+      "sha256": "f36826056147d36b6a617747580b0eab62e17326b3d6955a4f1526c24cdd1909",
+      "mode": "100644",
+      "bytes": 6092
+    },
+    "app/tag-assistant.css": {
+      "sha256": "a27f54f6170cec692bf9c658954937716452fb18dd2dfad1c28869dbc8bc0148",
+      "mode": "100644",
+      "bytes": 7186
+    },
+    "app/tag-assistant.ts": {
+      "sha256": "0da24ef37b6b9e4980dd2be556ac8556725dd085dd14593c997ab4cecc92464a",
+      "mode": "100644",
+      "bytes": 13641
+    },
+    "app/tag-task.ts": {
+      "sha256": "ff05abe596065aa93a3e881f92fc604368dfc144fe18cf54b9a5235af26dbbec",
+      "mode": "100644",
+      "bytes": 1121
+    },
+    "app/task-analysis-model.ts": {
+      "sha256": "59338d9dd0c1435d90c95d65b606fd17492d6296675fd1300e3d78ed98299925",
+      "mode": "100644",
+      "bytes": 8590
+    },
+    "app/task-analysis.css": {
+      "sha256": "c36759849332082e92e36c907634b3bce4f276e478738c4df828816277b68599",
+      "mode": "100644",
+      "bytes": 52871
+    },
+    "app/task-data.ts": {
+      "sha256": "89774044dac6d00619e2029d44fd252b795b5da0db24a9dede10256177d8b592",
+      "mode": "100644",
+      "bytes": 2341
+    },
+    "app/task-journal.css": {
+      "sha256": "b389c150aa8ec3c9f570fda364d1508f20127813887af7db81dfe427f6f189de",
+      "mode": "100644",
+      "bytes": 15788
+    },
+    "app/task-local-aligned.css": {
+      "sha256": "a21b7d711bd335aeece387bab4ac73b3f81e00786a5f2034dc011e4399f6e631",
+      "mode": "100644",
+      "bytes": 7858
+    },
+    "app/useDidaTasks.ts": {
+      "sha256": "c80544070f3841168d2aa1edfa72221e0e6cad47ea093390d7a84119845edf8d",
+      "mode": "100644",
+      "bytes": 2613
+    },
+    "cloudflare-env.d.ts": {
+      "sha256": "8b0eca84aa3364cc7ccc43cc3af6beb88dd34ebd410de08690bf094ce39fbcb0",
+      "mode": "100644",
+      "bytes": 99
+    },
+    "components.json": {
+      "sha256": "31f4ca67a4a62572571003d3d5aac85ee6fbfca67a192924bac6b168d95e98fd",
+      "mode": "100644",
+      "bytes": 420
+    },
+    "components/connector-error.tsx": {
+      "sha256": "2d0d04559952ce9c9a327cca499f4b99f35d885cccfce375230e116695d3f155",
+      "mode": "100644",
+      "bytes": 1082
+    },
+    "components/ui/accordion.tsx": {
+      "sha256": "a4f153089ba886dfcf73fac26b5c01ca933fa12fbe88df6fb723912bfffdfbb0",
+      "mode": "100644",
+      "bytes": 2048
+    },
+    "components/ui/alert-dialog.tsx": {
+      "sha256": "9a8d950f2b9b4352d5ebb762fb44d5c28c2d353aa29712071973656a8736e311",
+      "mode": "100644",
+      "bytes": 5439
+    },
+    "components/ui/alert.tsx": {
+      "sha256": "2cc59b5f7bda91c1670884b1bf46bfc8a2a6f226cef184f5762acc037188885b",
+      "mode": "100644",
+      "bytes": 1614
+    },
+    "components/ui/aspect-ratio.tsx": {
+      "sha256": "b1c157886236782cb92d8fbcd4749532aaf6d8aabefd6e157ca40358f902f407",
+      "mode": "100644",
+      "bytes": 274
+    },
+    "components/ui/attachment.tsx": {
+      "sha256": "ae8a25dd1a896d3964e3ef54d97e51221b418cde287dfd794428b89951c5c790",
+      "mode": "100644",
+      "bytes": 6002
+    },
+    "components/ui/avatar.tsx": {
+      "sha256": "58a846bf1617b94b9681921db9b8461d0145f311424663d11678a06b6153cb34",
+      "mode": "100644",
+      "bytes": 2916
+    },
+    "components/ui/badge.tsx": {
+      "sha256": "46a0de5224f6a5d5d63d45246534288518dce888f031064bff925bbc7fe6ad97",
+      "mode": "100644",
+      "bytes": 1776
+    },
+    "components/ui/breadcrumb.tsx": {
+      "sha256": "d4c0831bba2212e778248f54a6ace6ef378df8bba4616d1abf27787a31eabae5",
+      "mode": "100644",
+      "bytes": 2350
+    },
+    "components/ui/bubble.tsx": {
+      "sha256": "870cc0c5cfc8a515053f7e41e706a6bd017a909b45f1305fd3b164a52cc4483b",
+      "mode": "100644",
+      "bytes": 4699
+    },
+    "components/ui/button-group.tsx": {
+      "sha256": "784c89d8ee683e1bc972ae69e6ea8225a7f63abe22aa1b5fc3423ae8a2a399c0",
+      "mode": "100644",
+      "bytes": 2202
+    },
+    "components/ui/button.tsx": {
+      "sha256": "cc36af0f8b5019c33cc039fbf03bb952a513072b15b55b53c592b78af3e5f4c4",
+      "mode": "100644",
+      "bytes": 2392
+    },
+    "components/ui/calendar.tsx": {
+      "sha256": "3855fbe0d3f8ad3a4b93071f98b76a9f6782d46ec8b05f5d2ddbee1e4e39bc84",
+      "mode": "100644",
+      "bytes": 7832
+    },
+    "components/ui/card.tsx": {
+      "sha256": "c48dd3b96be90a7066f1aebf294f0af9d00ebcdc367d5d4aca55429ade570c1c",
+      "mode": "100644",
+      "bytes": 1987
+    },
+    "components/ui/carousel.tsx": {
+      "sha256": "b7ea0dda3903d972c186f739e23da61f547bc83b5a0bf13b16856577846d5fc3",
+      "mode": "100644",
+      "bytes": 5556
+    },
+    "components/ui/chart.tsx": {
+      "sha256": "45aa5ea4a386f4fb5b8869ff4bab3a08cf89255190ee322043baf84c3e950b6a",
+      "mode": "100644",
+      "bytes": 10614
+    },
+    "components/ui/checkbox.tsx": {
+      "sha256": "b23ab9d4deeedf2ac8f512c368361ede681aa383437ef48563a6f9b7dbe95f27",
+      "mode": "100644",
+      "bytes": 1214
+    },
+    "components/ui/collapsible.tsx": {
+      "sha256": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+      "mode": "100644",
+      "bytes": 795
+    },
+    "components/ui/combobox.tsx": {
+      "sha256": "2d68e78b2dc7e38a085f222dede60a80b4f8229a6e91732c484605e204d46735",
+      "mode": "100644",
+      "bytes": 9158
+    },
+    "components/ui/command.tsx": {
+      "sha256": "361193df1e3d64a9e9b5048f045264782fcb387aab3f00f2b805fdcbf538b16a",
+      "mode": "100644",
+      "bytes": 4818
+    },
+    "components/ui/context-menu.tsx": {
+      "sha256": "2cf1fcf59df0649a3e2a126d1df2f639145f6b6bf5689ee54af1f40ab1245017",
+      "mode": "100644",
+      "bytes": 8268
+    },
+    "components/ui/dialog.tsx": {
+      "sha256": "dce39c6adc47d997bd2567f8b7a72f466b0134715105cd42f9194007b8ecdb14",
+      "mode": "100644",
+      "bytes": 4303
+    },
+    "components/ui/direction.tsx": {
+      "sha256": "84ae2ad658207f0e0f367978e5508cd8027cd00c29c41d3d13db21a708c3d1e6",
+      "mode": "100644",
+      "bytes": 506
+    },
+    "components/ui/drawer.tsx": {
+      "sha256": "cb6eaf58eb0757ca91af284e5d925b89a42ad7eb19cb3f44c575a3487aa9350f",
+      "mode": "100644",
+      "bytes": 4255
+    },
+    "components/ui/dropdown-menu.tsx": {
+      "sha256": "98f0dcdae38225b73734aceeb9213dd751fea2c72ea520df31003cd133deac8a",
+      "mode": "100644",
+      "bytes": 8418
+    },
+    "components/ui/empty.tsx": {
+      "sha256": "ae95bdcf367a076ae02e7925f14522a148798f72d9651749c6d55497dba584c0",
+      "mode": "100644",
+      "bytes": 2396
+    },
+    "components/ui/field.tsx": {
+      "sha256": "ba67d76f017ac059fc86cf8c344e0b2991c4322d3619e125498c19b87f6eefbd",
+      "mode": "100644",
+      "bytes": 6159
+    },
+    "components/ui/form.tsx": {
+      "sha256": "315b46bb75ab7d1c6061b5d750aa4bedf6e7a455e15e2d7f9182f053d5972b1e",
+      "mode": "100644",
+      "bytes": 3757
+    },
+    "components/ui/hover-card.tsx": {
+      "sha256": "f5d8df42c59370ec14d61bcc54f7d68e9bb7dfa0d6a872b2f7cffc2aafbf23b8",
+      "mode": "100644",
+      "bytes": 1526
+    },
+    "components/ui/input-group.tsx": {
+      "sha256": "6afbd58fea4c438e6252dc4568bddc122e84ababead4ad5cee50ace01100c9a0",
+      "mode": "100644",
+      "bytes": 5065
+    },
+    "components/ui/input-otp.tsx": {
+      "sha256": "161946daa89f0eda2575b9271c0494e35807c4ffb55598a49f67160c17fec299",
+      "mode": "100644",
+      "bytes": 2254
+    },
+    "components/ui/input.tsx": {
+      "sha256": "8c4612a7c41319ac5049daa3b34b080f9784b6245c17780eb87c127e58e473db",
+      "mode": "100644",
+      "bytes": 962
+    },
+    "components/ui/item.tsx": {
+      "sha256": "6e2144d6d87142dbbe56d568810bf546318c8aa661447ebb0d76ebbf382cb45f",
+      "mode": "100644",
+      "bytes": 4486
+    },
+    "components/ui/kbd.tsx": {
+      "sha256": "6088c3a5432338b1719c17e9b5d0e1fa74fd1f66060f248fc88909d33a82cd13",
+      "mode": "100644",
+      "bytes": 862
+    },
+    "components/ui/label.tsx": {
+      "sha256": "a476e41f08b9de5bd447de66a33d8bc2ad18f2fa6b96c064778bab4b6f439f4c",
+      "mode": "100644",
+      "bytes": 606
+    },
+    "components/ui/marker.tsx": {
+      "sha256": "3d798763f094b2bb5e7ade2d5cd1b9bab498bc8ca7fd4cfaf4e5835bdedc34a0",
+      "mode": "100644",
+      "bytes": 1864
+    },
+    "components/ui/menubar.tsx": {
+      "sha256": "9243af8afcea03703398ccd1c2a8c0a87ad6cbaf2bd272fb609f5b79fe46aebb",
+      "mode": "100644",
+      "bytes": 8389
+    },
+    "components/ui/message-scroller.tsx": {
+      "sha256": "bb7660a248e4e9589c3816c7c1c199ea1381a70d2c8476ae895b567a7a4d86cf",
+      "mode": "100644",
+      "bytes": 3992
+    },
+    "components/ui/message.tsx": {
+      "sha256": "9d2952bf3b641081f09aa2739535e6bbd1be0a4946789752a2c20d8aaef43185",
+      "mode": "100644",
+      "bytes": 2232
+    },
+    "components/ui/native-select.tsx": {
+      "sha256": "007516b111fca8c98a6c40c94ab91bb68cc5b52afce1ed1f5e510c3d86e7347c",
+      "mode": "100644",
+      "bytes": 1995
+    },
+    "components/ui/navigation-menu.tsx": {
+      "sha256": "889d358a77de88e9cb6f39ea4895ea4c76eaf01d731b74e44f1c41e97a78a044",
+      "mode": "100644",
+      "bytes": 6658
+    },
+    "components/ui/pagination.tsx": {
+      "sha256": "374ad135c3d4ff3ec080a0009cd9745cdd0e12faa89d2b0e86074f11e5127fd1",
+      "mode": "100644",
+      "bytes": 2717
+    },
+    "components/ui/popover.tsx": {
+      "sha256": "31c350309ff5d3034e6ecf1b0eda75ba8855bdbf987fc7ad6d71f0ef07c5a447",
+      "mode": "100644",
+      "bytes": 2357
+    },
+    "components/ui/progress.tsx": {
+      "sha256": "c8c26e8f5f041c3cdf4915347dc1d9c022f9448f149990fadcaf303e952fa57d",
+      "mode": "100644",
+      "bytes": 755
+    },
+    "components/ui/radio-group.tsx": {
+      "sha256": "fe5ce39636d0818c2bf9c4eebddff893d1225fa2c81b5fa4bb8cbb39a8c913ce",
+      "mode": "100644",
+      "bytes": 1460
+    },
+    "components/ui/resizable.tsx": {
+      "sha256": "bc63958467aa00557c551bb0d96a5ae4c965c1e1ba2380e595949d933b132f7c",
+      "mode": "100644",
+      "bytes": 1815
+    },
+    "components/ui/scroll-area.tsx": {
+      "sha256": "8bd9d986b2844c9a87de825c6de4787b6739b36c3dc9a05ccf3eb107160e4043",
+      "mode": "100644",
+      "bytes": 1639
+    },
+    "components/ui/select.tsx": {
+      "sha256": "0b796a108a4eb5ba52d9ad938b7aea36dc56ae66c703a6d0a23dbc24f96daff3",
+      "mode": "100644",
+      "bytes": 6353
+    },
+    "components/ui/separator.tsx": {
+      "sha256": "6da346505c8629a4668420d2a5ca48891383bbe0b0ceb14163537c671879427e",
+      "mode": "100644",
+      "bytes": 694
+    },
+    "components/ui/sheet.tsx": {
+      "sha256": "63863cf2df8f8973e52b3459ac9bdbf81be1262dbc70eb53d5271ffb03488e16",
+      "mode": "100644",
+      "bytes": 4188
+    },
+    "components/ui/sidebar.tsx": {
+      "sha256": "4a8d73e7730a2b1fcecfca31299ed26db65c2307b84197a59c6ec7c01c7ad28e",
+      "mode": "100644",
+      "bytes": 21526
+    },
+    "components/ui/skeleton.tsx": {
+      "sha256": "ba48dd5be5a6a1378bd4e011028654b5bf419f1e7d20ee4b9f8330c1264e7239",
+      "mode": "100644",
+      "bytes": 276
+    },
+    "components/ui/slider.tsx": {
+      "sha256": "0e37484f4b416e79ac18c655cac961aefacf6e67085cfc2b320ea8af545635a3",
+      "mode": "100644",
+      "bytes": 1991
+    },
+    "components/ui/sonner.tsx": {
+      "sha256": "13ccc9b0fe4248e622f83a1d3b2f0566b72b5e04162d7d0c8db8945ecc71b55f",
+      "mode": "100644",
+      "bytes": 1034
+    },
+    "components/ui/spinner.tsx": {
+      "sha256": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+      "mode": "100644",
+      "bytes": 331
+    },
+    "components/ui/switch.tsx": {
+      "sha256": "386d4d4deb39f34126f9700fe9bf5393d238485dd94018bba9d154dda84c62ae",
+      "mode": "100644",
+      "bytes": 1408
+    },
+    "components/ui/table.tsx": {
+      "sha256": "20e5a7f224959c6b75802995706a97e9da171f693d4b6b1b436388fcd9df96f3",
+      "mode": "100644",
+      "bytes": 2478
+    },
+    "components/ui/tabs.tsx": {
+      "sha256": "865d0194331b9b2be36723fa79d3575dc83078b4cb941cafee87cb72fc2cff46",
+      "mode": "100644",
+      "bytes": 3782
+    },
+    "components/ui/textarea.tsx": {
+      "sha256": "253cdeb487c73beaaccdf47fc163e36e7d5b7ae6ddf09a4f64998a109a112979",
+      "mode": "100644",
+      "bytes": 759
+    },
+    "components/ui/toggle-group.tsx": {
+      "sha256": "69f643e889e933f05c1439084480d8646f66a161c7d1cf0730ee926382ade35e",
+      "mode": "100644",
+      "bytes": 2308
+    },
+    "components/ui/toggle.tsx": {
+      "sha256": "ba4d0b0a2b2fee75dc36dfc19e32082e721024b919050c97fd5dc70faa924e16",
+      "mode": "100644",
+      "bytes": 1565
+    },
+    "components/ui/tooltip.tsx": {
+      "sha256": "a0784eb77831a799fad7991df4f1b666f876201565a80175e1aa68733574a2e4",
+      "mode": "100644",
+      "bytes": 1830
+    },
+    "db/index.ts": {
+      "sha256": "dc7610b00b918e0ffff1360a63626f16655ced3064b2eaf96095a4101fb14bcd",
+      "mode": "100644",
+      "bytes": 423
+    },
+    "db/schema.ts": {
+      "sha256": "13ddacbf0be50e054d450a6c642b7fdc1aa943fd6b99084711e07e58b600390d",
+      "mode": "100644",
+      "bytes": 169
+    },
+    "docs/assistant-answer-feedback.md": {
+      "sha256": "ceb13b70bd653e30419319cad8a471814d3447539c779f27c290b517b6b3cee8",
+      "mode": "100644",
+      "bytes": 2719
+    },
+    "docs/assistant-automatic-execution.md": {
+      "sha256": "0caf81e76cd4b5178e8aac70388871f6d3002bcccd68ac113a4c20a88b9cdb1c",
+      "mode": "100644",
+      "bytes": 2105
+    },
+    "docs/assistant-default-usage.md": {
+      "sha256": "16267f708e29080e1bd1affe648a4cfd864cda36a52a0d97298ce353c2b2ed03",
+      "mode": "100644",
+      "bytes": 1536
+    },
+    "docs/assistant-local-aligned.md": {
+      "sha256": "46c01006a51b36dfbfad5d01dfbee949e42f3e4b387adbe3caea8d8ad2df96b6",
+      "mode": "100644",
+      "bytes": 3820
+    },
+    "docs/assistant-reference-update.md": {
+      "sha256": "dcda4337d3240c1c31f69ecb2134cc57b616bb91a17377c17b252a72761b5f96",
+      "mode": "100644",
+      "bytes": 2101
+    },
+    "docs/assistant-source-audit.md": {
+      "sha256": "8b03546804114b0ae1ea818030240def42e93d26d78ceb68e62c3ff41e2f8e3b",
+      "mode": "100644",
+      "bytes": 5034
+    },
+    "docs/assistant-usage-review.md": {
+      "sha256": "fe091d813120be596ae9351ba6128d6b82aa021ceb75b982f554f671e04b996f",
+      "mode": "100644",
+      "bytes": 2862
+    },
+    "docs/calendar-theme-prototype.md": {
+      "sha256": "8f50cd5d8dcacc0d91a01a8f1bda02aa4f06153643b0fb2fe112b673b94fcc17",
+      "mode": "100644",
+      "bytes": 4255
+    },
+    "docs/cloud-sync-prototype.md": {
+      "sha256": "f2a4e570da113394bc644c87674e6755d8c45a677b2e887b141fd96b462064dd",
+      "mode": "100644",
+      "bytes": 7411
+    },
+    "docs/flashcard-refinement/review.jpg": {
+      "sha256": "82c01a68a633325aef79ceddb915568ebf1f560231e95eaace92d51a166cc069",
+      "mode": "100644",
+      "bytes": 48109
+    },
+    "docs/flashcard-refinement/today.jpg": {
+      "sha256": "2d6a1be9d7ff0e16b7f0e44305aa3b00e635f83f1ba5ae3de01c6d3bc161d359",
+      "mode": "100644",
+      "bytes": 73172
+    },
+    "docs/flashcards-experience.md": {
+      "sha256": "5a81223b2909f4dbd053de17dc8295b2bad02bee8da85a42dbae0b9683ceb0a4",
+      "mode": "100644",
+      "bytes": 4157
+    },
+    "docs/flashcards-local-alignment.md": {
+      "sha256": "66c78bac3c7d265fad6edbcb013cde3577eebbefa66a64abd47ddc944009e742",
+      "mode": "100644",
+      "bytes": 2047
+    },
+    "docs/insights-dependency-confirmation.md": {
+      "sha256": "11dcb57069925bca0be5c85813b9ea08ac3c5da59ac061635e9c0b6e3658fdee",
+      "mode": "100644",
+      "bytes": 1764
+    },
+    "docs/insights-discovery-prototype.md": {
+      "sha256": "4cca51d8a889f90306488f264492a72ada8d5c02e67f65ee36f9a69708a3537a",
+      "mode": "100644",
+      "bytes": 3374
+    },
+    "docs/journal-controls-prototype.md": {
+      "sha256": "e8ee0b8d0211fc44942fb5252a4f4b9314b82db2b80648f88fd831e0991a4d63",
+      "mode": "100644",
+      "bytes": 6485
+    },
+    "docs/journal-filter-bar-20261116.md": {
+      "sha256": "a05f49fb2c5ae2136580e81ef64b4f79962fd3b52499d9421da376f98fc30242",
+      "mode": "100644",
+      "bytes": 1349
+    },
+    "docs/journal-filter-save-20261116.md": {
+      "sha256": "ebf34002fcb326da65f00239829972c632ee9c07fb4e7c54b1fe7857eb04ce4f",
+      "mode": "100644",
+      "bytes": 1479
+    },
+    "docs/journal-notion-filters-20261116.md": {
+      "sha256": "27a230e2638c59260f3a3327d2d8f589a647514596f9d5ddb7a1dd853ba310d4",
+      "mode": "100644",
+      "bytes": 5897
+    },
+    "docs/journal-toolbar-20261116.md": {
+      "sha256": "b884d8d4a36cf6ddc3b274d6e576aa1a519f58e699801da7170f76f31eda8423",
+      "mode": "100644",
+      "bytes": 2645
+    },
+    "docs/library-browser-prototype.md": {
+      "sha256": "af00b36c79b1a5d118c8c7e3141345620ea260c96ab5e7122ab02bdd0546cba0",
+      "mode": "100644",
+      "bytes": 10905
+    },
+    "docs/navigation-heatmap-prototype.md": {
+      "sha256": "770157b68faf7febcc1af171f3670de5190dd13afa70480dde76ac3405ca4601",
+      "mode": "100644",
+      "bytes": 2765
+    },
+    "docs/preview-theme-prototype.md": {
+      "sha256": "10d5ad9186d0cedaedf0e7a2a83ec4ee0b00c6d61feb245ee407f202e25f7ca9",
+      "mode": "100644",
+      "bytes": 2283
+    },
+    "docs/quick-memo-prototype.md": {
+      "sha256": "b04207b4ce9375911312efe1dec471cca7258fad1bbfd6028a7eb28bde8bd28d",
+      "mode": "100644",
+      "bytes": 2555
+    },
+    "docs/task-analysis-workspace.jpg": {
+      "sha256": "7e66a8cf9afe81ea33e5f704251959951f6f85f70f726f9478a4ed8de546a095",
+      "mode": "100644",
+      "bytes": 74961
+    },
+    "docs/task-analysis-workspace.md": {
+      "sha256": "57a4fae4ffcf63b75695a759575c0b92d60f6f621fd46417019463ec96ab4c59",
+      "mode": "100644",
+      "bytes": 6909
+    },
+    "docs/task-journal-prototype.md": {
+      "sha256": "3f9a10ba2e688506039a01011db473fb52b32f59bc29c5e6dbf3301bbf847450",
+      "mode": "100644",
+      "bytes": 5021
+    },
+    "drizzle.config.ts": {
+      "sha256": "af081f7384aaeb0082cf422e29f139d137ca2f6a57c69b2c37b9fb1f8479867b",
+      "mode": "100644",
+      "bytes": 148
+    },
+    "drizzle/meta/_journal.json": {
+      "sha256": "90cb374e093894d0efce6f1830d873a42aadd8ba49d2f024495e5cb2e1c8c303",
+      "mode": "100644",
+      "bytes": 61
+    },
+    "eslint.config.mjs": {
+      "sha256": "eeda7faabe9560fa9fdb26675b0011fa78461ca7061989732f5da9245b87e315",
+      "mode": "100644",
+      "bytes": 791
+    },
+    "examples/d1/app/api/notes/route.ts": {
+      "sha256": "a3d4a74fd53b7bf53e2df41f169d9d9d44a8b22aeb6d92f4e754956079af8909",
+      "mode": "100644",
+      "bytes": 1700
+    },
+    "examples/d1/db/schema.ts": {
+      "sha256": "d89eabd95716ce404f5f7ca2a254220435be8ddce7c899d7ef461ff22ec80454",
+      "mode": "100644",
+      "bytes": 370
+    },
+    "hooks/use-mobile.ts": {
+      "sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+      "mode": "100644",
+      "bytes": 565
+    },
+    "lib/connector-context.ts": {
+      "sha256": "bbddff68689cb0f6926fecd4b8b96f12f2054277c296e97b0df07d4ad5ece24e",
+      "mode": "100644",
+      "bytes": 612
+    },
+    "lib/connector-contract.mts": {
+      "sha256": "e1a7b24a8793af34b595690d9b1300c897c7321c14f215cedf58ad95799d7c3e",
+      "mode": "100644",
+      "bytes": 5362
+    },
+    "lib/connector-errors.mts": {
+      "sha256": "a22edf13d6873ae832c4a2a0d579fc666c73ec996ef0722d39172649d38f0871",
+      "mode": "100644",
+      "bytes": 2717
+    },
+    "lib/connector-preview.d.ts": {
+      "sha256": "abd69a94f7f61f1359063bb557574faae35e8ff5a028cc4c04b9ee248ef52642",
+      "mode": "100644",
+      "bytes": 433
+    },
+    "lib/connectors.ts": {
+      "sha256": "1c93d747e384c8e17e3e3dd5361b24412babf5eba2a11d2ae7a75f4e0924112c",
+      "mode": "100644",
+      "bytes": 416
+    },
+    "lib/utils.ts": {
+      "sha256": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68",
+      "mode": "100644",
+      "bytes": 177
+    },
+    "next.config.ts": {
+      "sha256": "614bce25b089c3f19b1e17a6346c74b858034040154c6621e7d35303004767cc",
+      "mode": "100644",
+      "bytes": 133
+    },
+    "package.json": {
+      "sha256": "9dc3b3fb45e75d8125571ca78fd170a62bbc0f57521dcd2e53bc84a5a435c377",
+      "mode": "100644",
+      "bytes": 2139
+    },
+    "pnpm-lock.yaml": {
+      "sha256": "095ba6f301ba3997da2c251dfc4b805c220624bdf0921d905eaceee0d1fb29c9",
+      "mode": "100644",
+      "bytes": 345021
+    },
+    "pnpm-workspace.yaml": {
+      "sha256": "4a69dc93a75ff4a33f54c2853d5317c8e7374faab592f3472b5164257bff8066",
+      "mode": "100644",
+      "bytes": 736
+    },
+    "postcss.config.mjs": {
+      "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+      "mode": "100644",
+      "bytes": 94
+    },
+    "public/agent-icons/github.svg": {
+      "sha256": "3bf8cceead820aec50d4ee825a3fd02c5a1cd6665cc9cf4cbf3d9c8861a204bb",
+      "mode": "100644",
+      "bytes": 822
+    },
+    "public/agent-icons/notion.svg": {
+      "sha256": "b17d2a2b592a06252efef522d5205f0c7a958f748d40df1011ed081417e42f85",
+      "mode": "100644",
+      "bytes": 978
+    },
+    "public/brands/deepseek.ico": {
+      "sha256": "30a4420e6e4dcb17fd7de560c5004346c2bc8cd971d2d5f5ee15326603e51321",
+      "mode": "100644",
+      "bytes": 209762
+    },
+    "public/brands/openai.ico": {
+      "sha256": "def0730c050afcd86acd21bd1edf54f0ee3638c9e642f0e4107f7d666bc292a9",
+      "mode": "100644",
+      "bytes": 15086
+    },
+    "public/favicon.svg": {
+      "sha256": "2cf8f2b6fd6e4615165837c647dd6467b2b2eddeee37d925f6211b54cd88e7b9",
+      "mode": "100644",
+      "bytes": 300
+    },
+    "public/hub-insights-cases-design.jpg": {
+      "sha256": "49d0ed934deb7d4447473b4134edf9c02c53f0988b06630e7a7c92fc5d2fb327",
+      "mode": "100644",
+      "bytes": 129154
+    },
+    "public/hub-insights-migration-preview.jpg": {
+      "sha256": "238faf652bdf16076eb2777ede7b5e146274d43bc6e78b9fa8b077c826f7994d",
+      "mode": "100644",
+      "bytes": 114333
+    },
+    "public/hub-insights-navigation-preview.jpg": {
+      "sha256": "a56fe5e4dc2a4b8d7c162a2dba123179b7c7b031ac3a14ab010ec5594b5d2e89",
+      "mode": "100644",
+      "bytes": 86804
+    },
+    "public/hub-insights-r2-preview.jpg": {
+      "sha256": "bd94194057c1dd705d2e4ee557e5dd45f6205b3fdb0b0d28bca9f5ef4913686f",
+      "mode": "100644",
+      "bytes": 101449
+    },
+    "public/hub-insights-reading-design.jpg": {
+      "sha256": "701f33ef2c28cbf6ebc915559f1676452f67d33319c3b14993a63b7b99babac1",
+      "mode": "100644",
+      "bytes": 125272
+    },
+    "public/hub-workspace-preview.jpg": {
+      "sha256": "b88651f134da46e24f8e6ca446642aaa34aa6490dc3e570e26389c6870f5cd70",
+      "mode": "100644",
+      "bytes": 133251
+    },
+    "public/insights-workspace/index.html": {
+      "sha256": "c2efe42dcc5ae10c34c86b948c749f3bf09d14168a8800d6a7935baaf3bd2356",
+      "mode": "100644",
+      "bytes": 64741
+    },
+    "public/insights-workspace/insights.css": {
+      "sha256": "d043614eccddfa9930c21b592d0b11c1fa26d8acec3e7fe81a74f8b3200bab7a",
+      "mode": "100644",
+      "bytes": 7624
+    },
+    "public/insights-workspace/insights.js": {
+      "sha256": "09f0f9051b0b75f33ba26d863cea28f1327652ae695d2bb142fad126a4dc3eb4",
+      "mode": "100644",
+      "bytes": 60833
+    },
+    "public/insights-workspace/utilities.css": {
+      "sha256": "02174ec4bb0f0e448f6a783fde1677759bf289844fb199771a09f55209431c7b",
+      "mode": "100644",
+      "bytes": 23990
+    },
+    "public/reading-workspace/index.html": {
+      "sha256": "170bb508b18524bf2ce8e5feecb8e688278bd0ed462ef3b1351348b08163e4a1",
+      "mode": "100644",
+      "bytes": 15964
+    },
+    "public/reading-workspace/lucide.LICENSE": {
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+      "mode": "100644",
+      "bytes": 880
+    },
+    "public/reading-workspace/lucide.min.js": {
+      "sha256": "11029ba9738a92512a8e424f6dbc42e6c6ae9e655c218a1979bc1cf25d65dea2",
+      "mode": "100644",
+      "bytes": 355936
+    },
+    "public/reading-workspace/reading-utilities.css": {
+      "sha256": "fd817fd22038ec4bb0419701beee9137fc59129a4c5211af9ea79e476ee37809",
+      "mode": "100644",
+      "bytes": 29699
+    },
+    "public/reading-workspace/reading.css": {
+      "sha256": "820c580ea7a8043ee1e848f255e2e7aa0175c31a5771dee5506aac9c3d2d8b51",
+      "mode": "100644",
+      "bytes": 7955
+    },
+    "public/reading-workspace/reading.js": {
+      "sha256": "3ebed24ac59a7fc4e7d39616634035931c37e01221324f09ee7feef3c8d8b9cc",
+      "mode": "100644",
+      "bytes": 130351
+    },
+    "scripts/assistant-answer-check.mjs": {
+      "sha256": "eec1ec20fffed18411309ae94f10bf04dbac503394ab0800205d82c976704797",
+      "mode": "100644",
+      "bytes": 3718
+    },
+    "scripts/assistant-check.mjs": {
+      "sha256": "6fec1abcb7a8f889f513d8589d0b6f9fcfac5a28a1be7c2cc72db84962b0ba6f",
+      "mode": "100644",
+      "bytes": 21187
+    },
+    "scripts/assistant-insert-check.mjs": {
+      "sha256": "eaafc2d2c26ddcfd71fa071921e82a487225c3d22cb63f4b70f82e6a88f106dc",
+      "mode": "100644",
+      "bytes": 1836
+    },
+    "scripts/build-verified.sh": {
+      "sha256": "2ae5329ac860076070c9217a43106a15cb5ecf907a0f7baeb9ef903f76b53c68",
+      "mode": "100755",
+      "bytes": 661
+    },
+    "scripts/calendar-period-check.mjs": {
+      "sha256": "d7c66e36726bff0dc319f7c635fdbb6a8698a4def9278c6deca7653d4adf3c86",
+      "mode": "100644",
+      "bytes": 1397
+    },
+    "scripts/cloud-check.mjs": {
+      "sha256": "1c3647e1678ff6a10568739d495622819b06c63b765b6cbe7b70508c2ae6be1a",
+      "mode": "100644",
+      "bytes": 10645
+    },
+    "scripts/connector-preview/connector-preview-session.mjs": {
+      "sha256": "57224ad185a25115a14fccc68d3217e55b199260c3dd98a2c807beffec1a0a9b",
+      "mode": "100644",
+      "bytes": 6855
+    },
+    "scripts/connector-preview/host-binding.mjs": {
+      "sha256": "9e44ab6864133a5c82f834a5904ebb7d6104cb783c24efba3c0fe1a161182cea",
+      "mode": "100644",
+      "bytes": 7793
+    },
+    "scripts/connector-preview/protocol.mjs": {
+      "sha256": "111e062ebf08d3f180130f5bc3dcb3c1414c1d7be3c032c9d675a61c0c7513a8",
+      "mode": "100644",
+      "bytes": 1781
+    },
+    "scripts/connector-preview/worker.mjs": {
+      "sha256": "bd9c98fc68f29d975fe10508dfc9029bb681dc5789a62861d5c938bdea2064bb",
+      "mode": "100644",
+      "bytes": 618
+    },
+    "scripts/craft-reading-export-check.mjs": {
+      "sha256": "09af53ca2fecb93d244768b761dbf3d56723cc1b72b7333581b1800a249c57d6",
+      "mode": "100644",
+      "bytes": 5651
+    },
+    "scripts/execution-profile.mjs": {
+      "sha256": "2e71116f4d2b70cff8bb70436f8dd5c709ec7ff62893424530f404e0193d3630",
+      "mode": "100644",
+      "bytes": 624
+    },
+    "scripts/flashcard-check.mjs": {
+      "sha256": "6b118a389fc72c14cb4b9e77373c1c403bec9396b05da76c0900472e2392ac00",
+      "mode": "100644",
+      "bytes": 1328
+    },
+    "scripts/flashcard-state-check.mjs": {
+      "sha256": "0dce681bc9baaa6e160770e292033d03d3e07506b2012067255c7a0a42995282",
+      "mode": "100644",
+      "bytes": 12236
+    },
+    "scripts/insight-demo-check.ts": {
+      "sha256": "f2bf5bb0c0a938520dc8341fa24dfb263d761764b12b4324d206031716ae88fc",
+      "mode": "100644",
+      "bytes": 11446
+    },
+    "scripts/insight-discovery-check.mjs": {
+      "sha256": "fd073b6492b1f8b3ebeb5af0c47c58f62797e85c4ce58f9c6857f6a2f8a7bdc0",
+      "mode": "100644",
+      "bytes": 2486
+    },
+    "scripts/insight-ledger-check.ts": {
+      "sha256": "5e2a3742f92542de5a512b040847470d73d920fbbafbdbe3105e36d3d4cb632e",
+      "mode": "100644",
+      "bytes": 19836
+    },
+    "scripts/insights-workspace-tailwind.cjs": {
+      "sha256": "0b199b51c4a9fa10c03a3044cb6c787eb53742ce65aa18e3fb46c65c0005e2f3",
+      "mode": "100644",
+      "bytes": 866
+    },
+    "scripts/install-ci.mjs": {
+      "sha256": "4a5a92d60a08d0ba54effd8373da2da06284312c55b767287c68a0bec7200da7",
+      "mode": "100644",
+      "bytes": 1685
+    },
+    "scripts/install-ci.sh": {
+      "sha256": "10d8764a61be50351dc3496e13588270de7956f0aa5f1189c49cabb2d89fe5c0",
+      "mode": "100755",
+      "bytes": 6783
+    },
+    "scripts/install-pnpm.sh": {
+      "sha256": "a684c02c2b493dfbf262a66252a5cd36f81ca995a4024761728662ae63aa40c0",
+      "mode": "100755",
+      "bytes": 9015
+    },
+    "scripts/journal-filter-check.mjs": {
+      "sha256": "5aa7e49b4847b02b2dec25367b843027a1f473d640a8903c09d5060c9cc586f3",
+      "mode": "100644",
+      "bytes": 5688
+    },
+    "scripts/library-browser-check.mjs": {
+      "sha256": "caf983198eb2744722e5666da9ca6ba8e7e447e20d1a79e8b73bec0d89bf9f19",
+      "mode": "100644",
+      "bytes": 5526
+    },
+    "scripts/memo-check.mjs": {
+      "sha256": "b167a3cadd66ef90053531cdce5ef4644fa3bb5182e086add7dab398defb44d2",
+      "mode": "100644",
+      "bytes": 1326
+    },
+    "scripts/navigation-heat-check.mjs": {
+      "sha256": "e329ae12e482f3f9d2de6d1027c41cf6ec81d700d341342829e138d6bb4a439a",
+      "mode": "100644",
+      "bytes": 1551
+    },
+    "scripts/npm-install.mjs": {
+      "sha256": "9715c6a32d1d4a0289ef6376a0e819c3b6a6416b8a9877733d9fb4339ce626b6",
+      "mode": "100644",
+      "bytes": 7025
+    },
+    "scripts/pnpm-install.mjs": {
+      "sha256": "a83164e344c1947053def83b546be8115deaa827314bbaead7afe6b6451c5cdf",
+      "mode": "100644",
+      "bytes": 10633
+    },
+    "scripts/public-case-check.ts": {
+      "sha256": "4c9601f338283cb724d14e4305e50cbd6987aeca58e4cdd4333476795c10008b",
+      "mode": "100644",
+      "bytes": 7751
+    },
+    "scripts/run-framework.mjs": {
+      "sha256": "9bf9f41a29314cabe0238b8e9c540ec3f7b5a6adafc7c8fb6c3940722d061dca",
+      "mode": "100644",
+      "bytes": 993
+    },
+    "scripts/sites-env.mjs": {
+      "sha256": "21d7bde6acb9f716287e652c1b0e43ae4803d79be367ca2192fcba14740b5338",
+      "mode": "100644",
+      "bytes": 522
+    },
+    "scripts/sites-env.sh": {
+      "sha256": "d18af7b222db748c9de257d5955b9d7f77ec350dab6321f114f0bc44c20388ac",
+      "mode": "100755",
+      "bytes": 1600
+    },
+    "scripts/task-analysis-check.mjs": {
+      "sha256": "f5198b4cccb3e116b80b2bc28ec6db5f82135d105edde3a50167e216d40ef295",
+      "mode": "100644",
+      "bytes": 5730
+    },
+    "scripts/task-journal-check.mjs": {
+      "sha256": "08e5f1f5644fdecbd0e26a4123480a6ea8c4713529d118970c1a6f1825f64f1a",
+      "mode": "100644",
+      "bytes": 4358
+    },
+    "scripts/tool-environment.mjs": {
+      "sha256": "6da99286e0eb7905595ca851e68983bedf94a0f93814819d61f2b1f3a0342ba2",
+      "mode": "100644",
+      "bytes": 791
+    },
+    "scripts/vite/connector-preview-plugin.mjs": {
+      "sha256": "a6a9fe2086e302f94a3f91e3c1a68a45bb3aa07d4a79faf01b14732191eb4e80",
+      "mode": "100644",
+      "bytes": 7211
+    },
+    "scripts/vite/sites-vite-plugin.LICENSE": {
+      "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    "scripts/vite/sites-vite-plugin.ts": {
+      "sha256": "07af20e7097d9ed1d76f7c446d02997550b8fc5ca89668b249e25eabd62c6834",
+      "mode": "100644",
+      "bytes": 7185
+    },
+    "tsconfig.json": {
+      "sha256": "a4c1cc83b63ef9d39641d3babaefffa063dccbbc93338e18017b5013d713163e",
+      "mode": "100644",
+      "bytes": 893
+    },
+    "vendor/shadcn-tailwind-4.13.0.LICENSE.md": {
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+      "mode": "100644",
+      "bytes": 1063
+    },
+    "vendor/shadcn-tailwind-4.13.0.css": {
+      "sha256": "bc7d83425702955b4cb67cb14ede9d603f9d912376d57a2d81d661094d2a782a",
+      "mode": "100644",
+      "bytes": 16041
+    },
+    "vite.config.ts": {
+      "sha256": "ff335e2b110ffea938d6665f5e8e3bfe81e5f974d8c01ffbbd9c58e4ad8e4f12",
+      "mode": "100644",
+      "bytes": 3239
+    },
+    "worker/index.ts": {
+      "sha256": "a0a10229cdda6f5fdb32234e3539007412233bb4938a671866c9295a44a3bdb6",
+      "mode": "100644",
+      "bytes": 1303
+    }
+  },
+  "imported_at": "2026-12-03T09:12:15.585946+00:00"
+}

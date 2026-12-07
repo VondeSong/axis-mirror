@@ -1,0 +1,707 @@
+.craft-export-workbench {
+  --ce-ok: #1f7a4c;
+  --ce-ok-bg: color-mix(in srgb, #1f7a4c 11%, var(--surface));
+  --ce-warn: #9a5d12;
+  --ce-warn-bg: color-mix(in srgb, #c97a16 12%, var(--surface));
+  --ce-danger: #a6322c;
+  --ce-danger-bg: color-mix(in srgb, #c73e36 11%, var(--surface));
+  display: grid;
+  gap: 16px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hub-app[data-theme="black"] .craft-export-workbench,
+.hub-app[data-theme="sage"] .craft-export-workbench {
+  --ce-ok: #67d39b;
+  --ce-warn: #f0b65c;
+  --ce-danger: #f28780;
+}
+
+.craft-export-workbench.is-page {
+  font-size: 14px;
+  padding-top: 10px;
+}
+
+.craft-export-modal-disclosure {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 14px;
+}
+
+.craft-export-modal-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+.craft-export-modal-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.craft-export-modal-disclosure > summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.craft-export-modal-disclosure > summary > small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.craft-export-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.craft-export-header h3,
+.craft-export-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.craft-export-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 64ch;
+}
+
+.craft-export-sample-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.craft-export-spaces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.craft-export-space-btn {
+  display: grid;
+  gap: 6px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.craft-export-space-btn:hover {
+  background: var(--surface-2);
+}
+
+.craft-export-space-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+}
+
+.craft-export-space-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.craft-export-space-top strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.craft-export-space-meta {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.craft-export-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.craft-export-pill[data-tone="ok"] {
+  background: var(--ce-ok-bg);
+  color: var(--ce-ok);
+}
+
+.craft-export-pill[data-tone="warn"] {
+  background: var(--ce-warn-bg);
+  color: var(--ce-warn);
+}
+
+.craft-export-pill[data-tone="danger"] {
+  background: var(--ce-danger-bg);
+  color: var(--ce-danger);
+}
+
+.craft-export-pill[data-tone="neutral"] {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.craft-export-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.craft-export-artifact {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.craft-export-artifact + .craft-export-artifact {
+  border-left: 1px solid var(--line);
+}
+
+.craft-export-artifact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.craft-export-artifact-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.craft-export-artifact-title svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.craft-export-artifact p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.craft-export-path {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.craft-export-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.craft-export-section {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.craft-export-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.craft-export-section-head h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.craft-export-section-head small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.craft-export-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.craft-export-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.craft-export-mode-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.craft-export-mode-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+  color: var(--text);
+  font-weight: 600;
+}
+
+.craft-export-mode-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.craft-export-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.craft-export-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.craft-export-field label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.craft-export-select-wrap {
+  position: relative;
+  display: grid;
+}
+
+.craft-export-select-wrap select {
+  appearance: none;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 34px 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.craft-export-select-chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.craft-export-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.craft-export-guard {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.craft-export-guard[data-tone="ok"] {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.craft-export-guard[data-tone="blocked"] {
+  background: var(--ce-danger-bg);
+  border-color: color-mix(in srgb, var(--ce-danger) 35%, var(--line));
+  color: var(--ce-danger);
+}
+
+.craft-export-guard svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.craft-export-guard > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.craft-export-guard strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.craft-export-guard code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.craft-export-run-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.craft-export-run-note {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 56ch;
+}
+
+.craft-export-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.craft-export-workbench .ce-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.craft-export-workbench .ce-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.craft-export-workbench .ce-btn.ce-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent, #ffffff);
+  font-weight: 600;
+}
+
+.craft-export-workbench .ce-btn.ce-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+}
+
+.craft-export-workbench .ce-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.craft-export-progress {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));
+}
+
+.craft-export-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.craft-export-progress-top > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.craft-export-progress-count {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.craft-export-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.craft-export-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 220ms ease-out;
+}
+
+.craft-export-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.craft-export-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.craft-export-steps li[data-state="active"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.craft-export-steps li[data-state="done"] {
+  color: var(--ce-ok);
+}
+
+.craft-export-result {
+  display: grid;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.craft-export-result[data-kind="complete"] {
+  background: var(--ce-ok-bg);
+  border-color: color-mix(in srgb, var(--ce-ok) 30%, var(--line));
+}
+
+.craft-export-result[data-kind="partial"] {
+  background: var(--ce-warn-bg);
+  border-color: color-mix(in srgb, var(--ce-warn) 34%, var(--line));
+}
+
+.craft-export-result[data-kind="blocked"] {
+  background: var(--ce-danger-bg);
+  border-color: color-mix(in srgb, var(--ce-danger) 35%, var(--line));
+}
+
+.craft-export-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.craft-export-result-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.craft-export-result-title strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.craft-export-result-title p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.craft-export-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.craft-export-metrics div {
+  display: grid;
+  gap: 2px;
+}
+
+.craft-export-metrics dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.craft-export-metrics dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.craft-export-issues {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.craft-export-issues ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.craft-export-issues li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.craft-export-issues li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.craft-export-issues li span {
+  color: var(--muted);
+}
+
+.craft-export-status-line {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.craft-export-boundaries {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.craft-export-workbench :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.craft-export-spin {
+  animation: ce-spin 1.1s linear infinite;
+}
+
+@keyframes ce-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .craft-export-spin {
+    animation: none;
+  }
+  .craft-export-bar > span,
+  .craft-export-space-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .craft-export-spaces,
+  .craft-export-split,
+  .craft-export-fields,
+  .craft-export-steps,
+  .craft-export-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .craft-export-artifact + .craft-export-artifact {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
